@@ -25,7 +25,7 @@ $pythonCmd = if (Test-Path (Join-Path $aiDir ".venv\Scripts\python.exe")) {
 }
 
 Write-Host "1/3 Starting AI Service on http://localhost:8000 ..." -ForegroundColor Green
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$aiDir'; & '$pythonCmd' -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$aiDir'; & '$pythonCmd' -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app"
 
 Write-Host "2/3 Starting Backend API on http://localhost:5001 ..." -ForegroundColor Green
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$beDir'; npm run dev"
