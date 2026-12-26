@@ -29,6 +29,7 @@ import {
   type SubmitMicroQuizResponse,
   type TopicDetailResponse,
 } from '../../../services/api';
+import { MathText } from '../../../components/MathText';
 
 export type StudyModalTarget =
   | { kind: 'topic'; topic: RoadmapTopicDTO }
@@ -304,7 +305,7 @@ export function StudyQuizModal({
       <div key={q.id} className="rounded-2xl border border-white/10 bg-[#0E1117] p-4">
         <div className="flex items-start justify-between gap-3">
           <p className="text-sm font-bold text-[#F8FAFC]">
-            Câu {idx + 1}: {q.promptLaTeX}
+            Câu {idx + 1}: <MathText text={q.promptLaTeX} />
           </p>
           {allowHint && q.hintLaTeX && !locked && (
             <button
@@ -320,7 +321,7 @@ export function StudyQuizModal({
 
         {shownHints[q.id] && q.hintLaTeX && !locked && (
           <p className="mt-2 rounded-xl border border-[#FCD34D]/25 bg-[#FCD34D]/10 px-3 py-2 text-xs text-[#FDE68A]">
-            {q.hintLaTeX}
+            <MathText text={q.hintLaTeX} />
           </p>
         )}
 
@@ -349,7 +350,7 @@ export function StudyQuizModal({
                   onClick={() => setAnswer(q.id, option)}
                   className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors sm:text-sm ${style}`}
                 >
-                  <span>{option}</span>
+                  <MathText text={option} />
                   {locked && isCorrectOpt && (
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2EC492]" />
                   )}
@@ -375,10 +376,20 @@ export function StudyQuizModal({
           <div className="mt-3 space-y-1 rounded-xl bg-[#1B202C] px-3 py-2.5 text-xs text-[#CBD5E1]">
             <p>
               <strong className={resultItem.isCorrect ? 'text-[#2EC492]' : 'text-[#F45D32]'}>
-                {resultItem.isCorrect ? 'Chính xác!' : `Đáp án đúng: ${resultItem.correctAnswerLaTeX}`}
+                {resultItem.isCorrect ? (
+                  'Chính xác!'
+                ) : (
+                  <>
+                    Đáp án đúng: <MathText text={resultItem.correctAnswerLaTeX} />
+                  </>
+                )}
               </strong>
             </p>
-            {resultItem.explanationLaTeX && <p className="text-[#94A3B8]">{resultItem.explanationLaTeX}</p>}
+            {resultItem.explanationLaTeX && (
+              <p className="text-[#94A3B8]">
+                <MathText text={resultItem.explanationLaTeX} />
+              </p>
+            )}
             {resultItem.citation && (
               <p className="inline-flex items-center gap-1 text-[11px] text-[#60A5FA]">
                 <FileText className="h-3 w-3" />
@@ -529,7 +540,7 @@ export function StudyQuizModal({
                         <span>Tóm tắt trọng tâm (AI)</span>
                       </h3>
                       <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#CBD5E1]">
-                        {topicDetail.summaryMarkdownLaTeX}
+                        <MathText text={topicDetail.summaryMarkdownLaTeX} />
                       </p>
                     </div>
 
@@ -542,9 +553,9 @@ export function StudyQuizModal({
                           {topicDetail.keyFormulasLaTeX.map((f, i) => (
                             <li
                               key={i}
-                              className="rounded-xl bg-[#0E1117]/80 px-3 py-2 font-mono text-xs text-white"
+                              className="rounded-xl bg-[#0E1117]/80 px-4 py-2.5 text-sm text-white"
                             >
-                              {f}
+                              <MathText text={f} block />
                             </li>
                           ))}
                         </ul>
@@ -558,15 +569,19 @@ export function StudyQuizModal({
                         </h3>
                         <div className="mt-2.5 space-y-3">
                           {topicDetail.workedExamples.map((ex, i) => (
-                            <div key={i} className="rounded-xl bg-[#1B202C] p-3 text-xs text-[#CBD5E1]">
-                              <p className="font-bold text-white">{ex.problemLaTeX}</p>
-                              <ul className="mt-2 space-y-1 text-[#94A3B8]">
+                            <div key={i} className="rounded-xl bg-[#1B202C] p-3.5 text-xs text-[#CBD5E1] sm:text-sm">
+                              <p className="font-bold text-white">
+                                <MathText text={ex.problemLaTeX} />
+                              </p>
+                              <ul className="mt-2 space-y-1.5 text-[#CBD5E1]">
                                 {ex.stepsLaTeX.map((s, j) => (
-                                  <li key={j}>• {s}</li>
+                                  <li key={j}>
+                                    • <MathText text={s} />
+                                  </li>
                                 ))}
                               </ul>
-                              <p className="mt-2 font-semibold text-[#2EC492]">
-                                Kết quả: {ex.finalAnswerLaTeX}
+                              <p className="mt-2.5 font-semibold text-[#2EC492]">
+                                Kết quả: <MathText text={ex.finalAnswerLaTeX} />
                               </p>
                             </div>
                           ))}
@@ -579,9 +594,11 @@ export function StudyQuizModal({
                         <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#FF8A65]">
                           Lỗi sai thường gặp
                         </h3>
-                        <ul className="mt-2 space-y-1.5 text-xs text-[#FFD1B8]">
+                        <ul className="mt-2 space-y-1.5 text-xs text-[#FFD1B8] sm:text-sm">
                           {topicDetail.commonMistakesLaTeX.map((m, i) => (
-                            <li key={i}>• {m}</li>
+                            <li key={i}>
+                              • <MathText text={m} />
+                            </li>
                           ))}
                         </ul>
                       </div>
@@ -646,7 +663,9 @@ export function StudyQuizModal({
                               : 'border border-white/10 bg-[#1B202C] text-[#F8FAFC]'
                           }`}
                         >
-                          <p className="whitespace-pre-line">{msg.content}</p>
+                          <p className="whitespace-pre-line">
+                            <MathText text={msg.content} />
+                          </p>
                           {msg.citations && msg.citations.length > 0 && (
                             <div className="mt-2 flex flex-wrap gap-1.5 border-t border-white/10 pt-2">
                               {msg.citations.map((c, ci) => (

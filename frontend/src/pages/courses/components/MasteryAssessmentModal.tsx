@@ -21,6 +21,7 @@ import {
 } from '../../../services/api';
 import type { MasteryLevel } from '../../../types/study';
 import { MASTERY_OPTIONS } from './coursesData';
+import { MathText } from '../../../components/MathText';
 
 interface MasteryAssessmentModalProps {
   courseId: string | null;
@@ -362,7 +363,7 @@ export function MasteryAssessmentModal({
                 className="rounded-2xl border border-white/10 bg-[#0E1117] p-4"
               >
                 <p className="text-sm font-bold text-white">
-                  Câu {idx + 1}. {q.promptLaTeX}
+                  Câu {idx + 1}. <MathText text={q.promptLaTeX} />
                 </p>
                 {q.optionsLaTeX && q.optionsLaTeX.length > 0 ? (
                   <div className="mt-3 space-y-2">
@@ -379,7 +380,7 @@ export function MasteryAssessmentModal({
                               : 'border-white/10 bg-[#1B202C] text-[#CBD5E1] hover:border-white/25'
                           }`}
                         >
-                          {opt}
+                          <MathText text={opt} />
                         </button>
                       );
                     })}
@@ -443,7 +444,9 @@ export function MasteryAssessmentModal({
                       Chủ đề #{ev.topicId.slice(0, 8)} — {ev.scorePercent}%
                     </p>
                     {ev.gapSummaryLaTeX && (
-                      <p className="mt-0.5 text-xs text-[#94A3B8]">{ev.gapSummaryLaTeX}</p>
+                      <p className="mt-0.5 text-xs text-[#94A3B8]">
+                        <MathText text={ev.gapSummaryLaTeX} />
+                      </p>
                     )}
                   </div>
                   <span
