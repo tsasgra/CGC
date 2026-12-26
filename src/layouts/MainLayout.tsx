@@ -14,11 +14,18 @@ import {
 import { ProfileModal } from './ProfileModal';
 import {
   PROFILE_UPDATED_EVENT,
-  clearLocalAuthState,
   loadUserProfile,
   saveUserProfile,
   type UserProfile,
 } from './userProfile';
+import {
+  getCurrentAuthSession,
+  subscribeAuthStateChange,
+} from '../services/supabase';
+import {
+  performSignOut,
+  syncSupabaseSessionToLocal,
+} from '../pages/auth/authSession';
 
 const NAV_ITEMS = [
   {
@@ -78,7 +85,22 @@ export function MainLayout() {
     const syncProfile = () => setProfile(loadUserProfile());
     window.addEventListener(PROFILE_UPDATED_EVENT, syncProfile);
     window.addEventListener('storage', syncProfile);
+
+    let active = true;
+    void getCurrentAuthSession().then((session) => {
+      if (!active || !session) return;
+      syncSupabaseSessionToLocal(session);
+      setProfile(loadUserProfile());
+    });
+
+    const unsubscribe = subscribeAuthStateChange((_event, session) => {
+      syncSupabaseSessionToLocal(session);
+      setProfile(loadUserProfile());
+    });
+
     return () => {
+      active = false;
+      unsubscribe();
       window.removeEventListener(PROFILE_UPDATED_EVENT, syncProfile);
       window.removeEventListener('storage', syncProfile);
     };
@@ -105,9 +127,9 @@ export function MainLayout() {
     navigate(path);
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     closeMenus();
-    clearLocalAuthState();
+    await performSignOut();
     navigate('/login');
   };
 
@@ -270,7 +292,7 @@ export function MainLayout() {
           onClose={() => setProfileModalOpen(false)}
           onSaveProfile={handleSaveProfile}
           onNavigate={handleNavigateFromModal}
-          onLogout={handleLogout}
+          onLogout={() => void handleLogout()}
         />
       )}
     </div>

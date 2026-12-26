@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, LogIn, SlidersHorizontal } from 'lucide-react';
 
 export function OnboardingPage() {
   return (
@@ -13,13 +13,22 @@ export function OnboardingPage() {
       <p className="mt-2 max-w-md text-sm text-[#94A3B8]">
         Trang khảo sát đầu vào & lịch rảnh (năm học, mục tiêu điểm, nhịp học, quỹ giờ T2–CN) — nội dung đang được phát triển.
       </p>
-      <Link
-        to="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#3B82F6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>Về Tổng quan</span>
-      </Link>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#3B82F6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Về Tổng quan</span>
+        </Link>
+        <Link
+          to="/login"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0E1117] px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:bg-white/5"
+        >
+          <LogIn className="h-4 w-4 text-[#82ABFF]" />
+          <span>Đi tới Đăng nhập</span>
+        </Link>
+      </div>
     </div>
   );
 }

@@ -1,261 +1,124 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { LayoutGrid, LogIn, LogOut, ShieldCheck, UserPlus } from 'lucide-react';
 import {
-  PROFILE_UPDATED_EVENT,
-  loadUserProfile,
-} from '../../layouts/userProfile';
-import { loadLatestStudyPlan } from '../../services/supabase';
-import { ActivityCalendarCard } from './components/ActivityCalendarCard';
-import { CourseProgressCard } from './components/CourseProgressCard';
-import { DailyBanner } from './components/DailyBanner';
-import { DashboardModals } from './components/DashboardModals';
-import { ExamCountdownCard } from './components/ExamCountdownCard';
-import { GoalCard } from './components/GoalCard';
-import { MasteryCard } from './components/MasteryCard';
-import { StreakCard } from './components/StreakCard';
+  AUTH_SESSION_UPDATED_EVENT,
+  performSignOut,
+  readStoredAuthSession,
+  syncSupabaseSessionToLocal,
+  type StoredAuthSession,
+} from '../auth/authSession';
 import {
-  calcStreak,
-  computeCourseMetrics,
-  createDemoDashboardState,
-  dateKey,
-  loadDashboardState,
-  mergeSyncedStudyPlan,
-  saveDashboardState,
-} from './dashboardData';
-import type { CourseComputedMetrics, DashboardModalState, DashboardState } from './types';
-import './dashboard.css';
+  getCurrentAuthSession,
+  subscribeAuthStateChange,
+} from '../../services/supabase';
 
 export function DashboardPage() {
   const navigate = useNavigate();
-  const [today, setToday] = useState<string>(() => dateKey());
-  const [state, setState] = useState<DashboardState>(() => {
-    const initial = loadDashboardState(dateKey());
-    const profile = loadUserProfile();
-    return { ...initial, studentName: profile.displayName };
-  });
-  const [selectedExamCourseId, setSelectedExamCourseId] = useState<string>('');
-  const [modal, setModal] = useState<DashboardModalState>(null);
-
-  useEffect(() => {
-    const syncName = () => {
-      const profile = loadUserProfile();
-      setState((prev) =>
-        prev.studentName === profile.displayName
-          ? prev
-          : { ...prev, studentName: profile.displayName },
-      );
-    };
-    window.addEventListener(PROFILE_UPDATED_EVENT, syncName);
-    window.addEventListener('storage', syncName);
-    return () => {
-      window.removeEventListener(PROFILE_UPDATED_EVENT, syncName);
-      window.removeEventListener('storage', syncName);
-    };
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setToday(dateKey());
-    }, 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    void loadLatestStudyPlan().then(({ data }) => {
-      if (cancelled || !data) return;
-      setState((prev) => mergeSyncedStudyPlan(prev, data, dateKey()));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    saveDashboardState(state);
-  }, [state]);
-
-  const activitySet = useMemo(() => new Set(state.activityDates), [state.activityDates]);
-  const streakCount = useMemo(() => calcStreak(activitySet, today), [activitySet, today]);
-
-  const activeCourse = useMemo(
-    () =>
-      state.courses.find((c) => c.id === state.selectedCourseId) ??
-      state.courses[0] ??
-      null,
-    [state.courses, state.selectedCourseId],
+  const [session, setSession] = useState<StoredAuthSession | null>(() =>
+    readStoredAuthSession(),
   );
 
-  const metricsByCourse = useMemo(() => {
-    const map: Record<string, CourseComputedMetrics> = {};
-    for (const course of state.courses) {
-      const plan = state.plans[course.id];
-      if (plan) {
-        map[course.id] = computeCourseMetrics(course, plan, today);
-      }
-    }
-    return map;
-  }, [state.courses, state.plans, today]);
+  useEffect(() => {
+    const syncLocal = () => setSession(readStoredAuthSession());
+    window.addEventListener(AUTH_SESSION_UPDATED_EVENT, syncLocal);
+    window.addEventListener('storage', syncLocal);
 
-  const nextCourse = useMemo(() => {
-    if (
-      activeCourse &&
-      activeCourse.nextTopicTitle &&
-      (metricsByCourse[activeCourse.id]?.remainingTopics ?? 0) > 0
-    ) {
-      return activeCourse;
-    }
-    return (
-      state.courses.find(
-        (c) => Boolean(c.nextTopicTitle) && (metricsByCourse[c.id]?.remainingTopics ?? 0) > 0,
-      ) ?? null
-    );
-  }, [activeCourse, metricsByCourse, state.courses]);
-
-  const activeGoal = activeCourse ? (state.plans[activeCourse.id]?.goalScore ?? 8.0) : 8.0;
-
-  const handleSelectCourse = (courseId: string) => {
-    setState((prev) => ({ ...prev, selectedCourseId: courseId }));
-  };
-
-  const handleChangeGoal = (nextGoal: number) => {
-    if (!activeCourse) return;
-    setState((prev) => {
-      const currentPlan = prev.plans[activeCourse.id];
-      if (!currentPlan) return prev;
-      return {
-        ...prev,
-        plans: {
-          ...prev.plans,
-          [activeCourse.id]: {
-            ...currentPlan,
-            goalScore: nextGoal,
-          },
-        },
-      };
+    let active = true;
+    void getCurrentAuthSession().then((sbSession) => {
+      if (!active || !sbSession) return;
+      setSession(syncSupabaseSessionToLocal(sbSession));
     });
-  };
 
-  const handleSaveExamPlan = (courseId: string, examDate: string, dailyMinutes: number) => {
-    setState((prev) => {
-      const currentPlan = prev.plans[courseId];
-      if (!currentPlan) return prev;
-      return {
-        ...prev,
-        plans: {
-          ...prev.plans,
-          [courseId]: {
-            ...currentPlan,
-            examDate,
-            dailyMinutes,
-          },
-        },
-      };
+    const unsubscribe = subscribeAuthStateChange((_event, sbSession) => {
+      setSession(syncSupabaseSessionToLocal(sbSession));
     });
-  };
 
-  const handleToggleStudiedToday = () => {
-    setState((prev) => {
-      const nextSet = new Set(prev.activityDates);
-      if (nextSet.has(today)) {
-        nextSet.delete(today);
-      } else {
-        nextSet.add(today);
-      }
-      return {
-        ...prev,
-        activityDates: [...nextSet],
-      };
-    });
-  };
+    return () => {
+      active = false;
+      unsubscribe();
+      window.removeEventListener(AUTH_SESSION_UPDATED_EVENT, syncLocal);
+      window.removeEventListener('storage', syncLocal);
+    };
+  }, []);
 
-  const handleOpenRoadmap = (courseId?: string) => {
-    const targetId = courseId ?? activeCourse?.id;
-    if (targetId) {
-      setState((prev) => ({ ...prev, selectedCourseId: targetId }));
-    }
-    navigate('/roadmap', { state: targetId ? { courseId: targetId } : undefined });
-  };
-
-  const handleBrowseCourses = () => {
-    navigate('/courses');
-  };
-
-  const handleRestoreDemo = () => {
-    const demo = createDemoDashboardState(today);
-    setState(demo);
-    setSelectedExamCourseId('');
+  const handleLogout = async () => {
+    await performSignOut();
+    setSession(null);
+    navigate('/login');
   };
 
   return (
-    <>
-      <div className="miu-dashboard">
-        <DailyBanner
-          studentName={state.studentName}
-          activeCourse={activeCourse}
-          nextCourse={nextCourse}
-          onContinue={() => handleOpenRoadmap(nextCourse?.id ?? activeCourse?.id)}
-          onBrowseCourses={handleBrowseCourses}
-        />
-
-        <GoalCard
-          courses={state.courses}
-          activeCourse={activeCourse}
-          goalScore={activeGoal}
-          onSelectCourse={handleSelectCourse}
-          onChangeGoal={handleChangeGoal}
-          onOpenRoadmap={() => handleOpenRoadmap(activeCourse?.id)}
-          onBrowseCourses={handleBrowseCourses}
-        />
-
-        <StreakCard
-          activityDays={activitySet}
-          today={today}
-          onOpenStreakModal={() => setModal({ type: 'streak' })}
-        />
-
-        <ActivityCalendarCard
-          activityDays={activitySet}
-          today={today}
-          courses={state.courses}
-          plans={state.plans}
-        />
-
-        <MasteryCard activeCourse={activeCourse} />
-
-        <ExamCountdownCard
-          courses={state.courses}
-          plans={state.plans}
-          metricsByCourse={metricsByCourse}
-          selectedExamCourseId={selectedExamCourseId}
-          onSelectExamCourse={setSelectedExamCourseId}
-          onEditExam={(courseId) => setModal({ type: 'edit-exam', courseId })}
-          onOpenRoadmap={handleOpenRoadmap}
-          onBrowseCourses={handleBrowseCourses}
-        />
-
-        <CourseProgressCard
-          courses={state.courses}
-          selectedCourseId={activeCourse?.id ?? ''}
-          metricsByCourse={metricsByCourse}
-          onOpenCourse={(courseId) => handleOpenRoadmap(courseId)}
-          onAddCourse={handleBrowseCourses}
-          onRestoreDemo={handleRestoreDemo}
-        />
+    <div className="flex min-h-[72vh] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-white/15 bg-[#1B202C]/50 p-8 text-center">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3B82F6]/15 text-[#82ABFF] ring-1 ring-[#3B82F6]/30">
+        <LayoutGrid className="h-7 w-7" />
       </div>
 
-      <DashboardModals
-        modal={modal}
-        today={today}
-        streakCount={streakCount}
-        studiedToday={activitySet.has(today)}
-        courses={state.courses}
-        plans={state.plans}
-        onClose={() => setModal(null)}
-        onSaveExamPlan={handleSaveExamPlan}
-        onToggleStudiedToday={handleToggleStudiedToday}
-      />
-    </>
+      <h1 className="text-2xl font-bold text-white">Tổng quan / Dashboard (Placeholder)</h1>
+      <p className="mt-2 max-w-md text-sm text-[#94A3B8]">
+        Nhánh <code className="rounded-lg bg-[#0E1117] px-2 py-0.5 text-[#3B82F6]">feat/auth</code>{' '}
+        tạm để Dashboard ở dạng Placeholder để tập trung kiểm thử luồng Đăng nhập / Đăng ký.
+        Toàn bộ component Dashboard đã làm vẫn được giữ nguyên trong{' '}
+        <code className="rounded-lg bg-[#0E1117] px-2 py-0.5 text-[#3B82F6]">
+          src/pages/dashboard/components/
+        </code>
+        .
+      </p>
+
+      <div className="mt-6 w-full max-w-md rounded-2xl border border-white/10 bg-[#0E1117] p-4 text-left">
+        {session ? (
+          <div className="space-y-1.5">
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2EC492]">
+              <ShieldCheck className="h-4 w-4" />
+              <span>
+                Đang đăng nhập ({session.provider === 'supabase' ? 'Supabase Auth' : 'Demo'})
+              </span>
+            </p>
+            <p className="text-base font-bold text-white">{session.fullName}</p>
+            <p className="text-xs text-[#94A3B8]">
+              {session.email}
+              {session.username ? ` · @${session.username}` : ''}
+            </p>
+          </div>
+        ) : (
+          <div>
+            <p className="text-sm font-bold text-white">Chưa đăng nhập</p>
+            <p className="mt-1 text-xs text-[#94A3B8]">
+              Hãy đăng nhập hoặc đăng ký tài khoản để kiểm thử phiên xác thực Supabase.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <Link
+          to="/login"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#3B82F6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
+        >
+          <LogIn className="h-4 w-4" />
+          <span>Đi tới Đăng nhập</span>
+        </Link>
+
+        <Link
+          to="/register"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#0E1117] px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:bg-white/5"
+        >
+          <UserPlus className="h-4 w-4 text-[#2EC492]" />
+          <span>Đăng ký</span>
+        </Link>
+
+        {session && (
+          <button
+            type="button"
+            onClick={() => void handleLogout()}
+            className="inline-flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-5 py-2.5 text-sm font-semibold text-red-400 transition-colors hover:bg-red-500/20"
+          >
+            <LogOut className="h-4 w-4" />
+            <span>Đăng xuất</span>
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
