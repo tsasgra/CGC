@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import {
+  PROFILE_UPDATED_EVENT,
+  loadUserProfile,
+} from '../../layouts/userProfile';
 import { loadLatestStudyPlan } from '../../services/supabase';
 import { ActivityCalendarCard } from './components/ActivityCalendarCard';
 import { CourseProgressCard } from './components/CourseProgressCard';
@@ -24,9 +28,30 @@ import './dashboard.css';
 export function DashboardPage() {
   const navigate = useNavigate();
   const [today, setToday] = useState<string>(() => dateKey());
-  const [state, setState] = useState<DashboardState>(() => loadDashboardState(dateKey()));
+  const [state, setState] = useState<DashboardState>(() => {
+    const initial = loadDashboardState(dateKey());
+    const profile = loadUserProfile();
+    return { ...initial, studentName: profile.displayName };
+  });
   const [selectedExamCourseId, setSelectedExamCourseId] = useState<string>('');
   const [modal, setModal] = useState<DashboardModalState>(null);
+
+  useEffect(() => {
+    const syncName = () => {
+      const profile = loadUserProfile();
+      setState((prev) =>
+        prev.studentName === profile.displayName
+          ? prev
+          : { ...prev, studentName: profile.displayName },
+      );
+    };
+    window.addEventListener(PROFILE_UPDATED_EVENT, syncName);
+    window.addEventListener('storage', syncName);
+    return () => {
+      window.removeEventListener(PROFILE_UPDATED_EVENT, syncName);
+      window.removeEventListener('storage', syncName);
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {

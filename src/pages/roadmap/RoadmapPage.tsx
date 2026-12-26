@@ -1,15 +1,26 @@
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Map } from 'lucide-react';
+
 export function RoadmapPage() {
   return (
-    <div className="flex min-h-[75vh] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-white/15 bg-[#1B202C]/40 p-8 text-center">
-      <h1 className="text-xl font-bold text-white">
-        Lộ trình học (Placeholder)
-      </h1>
-      <p className="mt-2 text-sm text-[#94A3B8]">
-        Dev phụ trách Lộ trình học code trong thư mục{' '}
-        <code className="rounded-lg bg-[#1B202C] px-2 py-0.5 text-[#3B82F6]">
+    <div className="flex min-h-[72vh] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-white/15 bg-[#1B202C]/50 p-8 text-center">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3B82F6]/15 text-[#82ABFF] ring-1 ring-[#3B82F6]/30">
+        <Map className="h-7 w-7" />
+      </div>
+      <h1 className="text-2xl font-bold text-white">Lộ trình (Placeholder)</h1>
+      <p className="mt-2 max-w-md text-sm text-[#94A3B8]">
+        Dev phụ trách Lộ trình code trong{' '}
+        <code className="rounded-lg bg-[#0E1117] px-2 py-0.5 text-[#3B82F6]">
           src/pages/roadmap/
         </code>
       </p>
+      <Link
+        to="/"
+        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#3B82F6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        <span>Về Tổng quan</span>
+      </Link>
     </div>
   );
 }
