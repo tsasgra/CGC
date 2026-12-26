@@ -1,14 +1,16 @@
-# <Project Name>
+# MiuLearn (StudyRoadmap)
 
-> One-sentence pitch: Lộ trình ôn thi động cho sinh viên đại học: đánh giá mức độ hiểu theo chương -> tự chia lịch theo ngày thi -> học lý thuyết + quiz -> 1 chạm "Bỏ lỡ / Bù bài" tự cân bằng lại lịch; hỗ trợ cả môn tiền xử lý sẵn lẫn import đề cương bằng AI.
+> One-sentence pitch: Lộ trình ôn thi động cho sinh viên đại học: nhập môn hoặc tải trực tiếp PDF đề cương -> AI bóc tách chương/mục & chia lịch theo ngày thi -> học lý thuyết chuẩn LaTeX/KaTeX + ghi nhớ nhanh -> 1 chạm "Bỏ lỡ / Bù bài" tự cân bằng lại lịch sang ngày ít tải nhất, kết hợp phòng Ôn tập (Quiz nhanh, Đề mẫu, Trắc nghiệm & Tự luận AI).
 
 ## Team
 
-| Name | School | Role |
-| ---- | ------ | ---- |
-|      |        |      |
-|      |        |      |
-|      |        |      |
+| Name | Role |
+| ---- | ---- |
+| Trần Trí Kiên | Frontend |
+| Nguyễn Thanh Tú | Frontend |
+| Nguyễn Anh Tuấn | Backend |
+| Trần Trung Hiếu | AI |
+| Phạm Khánh Ly | Slide |
 
 ## Problem
 
@@ -57,10 +59,11 @@ npm run dev
 
 ## Tech Stack
 
-- **Frontend:** React + TypeScript + Vite
-- **Styling:** Tailwind CSS + Lucide React
-- **Database / Persistence:** Supabase (`study_plans` table with `jsonb`)
-- **AI Integration:** Google Gemini 2.5 Flash API (`@google/genai`)
+- **Frontend:** React + TypeScript + Vite + React Router
+- **Styling & Math Rendering:** Tailwind CSS + Lucide React + KaTeX (LaTeX) + Dark/Light Mode
+- **Backend & AI Service:** Node.js (Express) + Python (FastAPI, Hybrid RAG `pgvector`, SymPy)
+- **Database / Auth / Storage:** Supabase (PostgreSQL, Auth, RLS, Storage `private-docs`)
+- **AI Integration:** Google Gemini (`gemini-3.5-flash-lite` & `gemini-3.5-flash` via `@google/genai`)
 - **Deployment:** Vercel
 
 ## AI Usage (MANDATORY)
@@ -69,17 +72,22 @@ npm run dev
 
 | Tool | Used for |
 | ---- | -------- |
-|      |          |
+| Google Antigravity (Gemini) | Hỗ trợ dựng kiến trúc Frontend/Backend, xây dựng giao diện Dark/Light Bento, render KaTeX LaTeX, đồng bộ schema/RLS Supabase, tích hợp Gemini API và kiểm thử lỗi |
+| Google AI Studio | Thử nghiệm prompt Structured JSON, kiểm tra khả năng đọc PDF multimodal và tối ưu đầu ra LaTeX cho các môn toán đại cương |
 
 ### AI in the Product
-- **Model & Format:** Sử dụng `gemini-2.5-flash` với chế độ Structured JSON (`responseMimeType: "application/json"`) để chuyển văn bản đề cương môn học thành cấu trúc chương, bài học, tóm tắt lý thuyết và câu hỏi quiz (`CourseData`).
-- **Transparency:** Mọi nội dung do AI sinh ra đều được gắn cờ `aiGenerated: true` và hiển thị nhãn **`AI-generated`** rõ ràng trên giao diện.
-- **Human-in-the-loop:** Sau khi AI trích xuất đề cương, người dùng luôn có bước **xem trước, duyệt và chỉnh sửa** chương/bài học trước khi xác nhận tạo lịch ôn thi.
+- **Models & Multimodal Pipeline:** Sử dụng `gemini-3.5-flash-lite` (tác vụ nhanh: trích xuất đề cương, tóm tắt bài học, quiz ghi nhớ, trắc nghiệm) và `gemini-3.5-flash` (tác vụ suy luận sâu: sinh đề tự luận kèm lời giải chi tiết & thang điểm) qua SDK `@google/genai` với chế độ Structured JSON (`responseMimeType: "application/json"`) và Multimodal `inlineData` đọc trực tiếp file PDF/ảnh. Hỗ trợ kết nối dịch vụ `ai-service/` (FastAPI + Hybrid RAG `pgvector` + chấm biểu thức toán học bằng SymPy).
+- **Tính năng ứng dụng AI:**
+  1. **Import & phân tích tài liệu PDF/ảnh/văn bản:** Đọc nội dung đề cương thật, tự bóc tách thành danh sách Chương và Chủ đề học tập rồi lưu vào Supabase (`courses`, `roadmap_topics`, `course_documents`, Storage `private-docs`).
+  2. **Tổng hợp bài học chuẩn LaTeX/KaTeX:** Sinh tóm tắt kiến thức cốt lõi, công thức trọng tâm, ví dụ minh họa từng bước và bài tập ghi nhớ nhanh bám sát từng chủ đề, đồng thời lưu cache vào `roadmap_topics.cached_summary`.
+  3. **Phòng Ôn tập (`/practice`):** Sinh đề **Quiz nhanh**, **Đề Giữa kỳ / Cuối kỳ**, **Đề Trắc nghiệm AI** (theo chương & độ khó) và **Đề Tự luận AI** kèm lời giải chi tiết & thang điểm.
+- **Transparency:** Mọi nội dung do AI sinh ra đều được gắn cờ `aiGenerated: true` và hiển thị nhãn **`AI-generated`** / **`Gemini AI · Live`** rõ ràng trên giao diện.
+- **Human-in-the-loop:** Sau khi AI trích xuất đề cương từ PDF hoặc văn bản, người dùng luôn kiểm tra danh sách chương/chủ đề, tự tick những phần đã học và chọn ngày thi/thời lượng mỗi ngày trước khi xác nhận tạo lộ trình.
 
 ## Pre-existing Code & Templates (MANDATORY)
 
 - Khởi tạo dự án bằng `npm create vite@latest` (template `react-ts`).
-- Thư viện giao diện và biểu tượng mã nguồn mở: **Tailwind CSS** (`tailwindcss`, `@tailwindcss/vite`) và **Lucide Icons** (`lucide-react`).
+- Thư viện giao diện, định tuyến và toán học mã nguồn mở: **Tailwind CSS** (`tailwindcss`, `@tailwindcss/vite`), **Lucide Icons** (`lucide-react`), **React Router** (`react-router-dom`) và **KaTeX** (`katex`).
 - SDK chính thức: `@supabase/supabase-js` và `@google/genai`.
 
 ## Data & Responsibility
