@@ -1,0 +1,28 @@
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.5.0,<3.0.0
+httpx>=0.27.0,<1.0.0
+tenacity>=9.0.0,<10.0.0
+python-dotenv>=1.0.1,<2.0.0
+python-multipart>=0.0.12,<1.0.0
+
+# LLM & Embeddings
+google-genai>=1.0.0,<2.0.0
+
+# Document parsing (PDF, DOCX, Images)
+pymupdf>=1.24.0,<2.0.0
+python-docx>=1.1.2,<2.0.0
+pillow>=10.4.0,<12.0.0
+
+# Math symbolic grading
+sympy>=1.13.0,<2.0.0
+
+# Vector DB & Supabase (optional direct psycopg + REST client)
+supabase>=2.9.0,<3.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+pgvector>=0.3.5,<1.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0
+pytest-asyncio>=0.24.0,<1.0.0

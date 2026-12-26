@@ -1,0 +1,636 @@
+{
+  "id": "11111111-1111-4111-8111-111111111103",
+  "code": "GT2",
+  "title": "Giải tích 2",
+  "symbol": "∂",
+  "accentColor": "#059669",
+  "subject": "Toán đại cương",
+  "description": "Giải tích 2 (MI1121 — HUST): Tích phân bội (kép, bội ba), Tích phân phụ thuộc tham số, Tích phân đường, Tích phân mặt và Lý thuyết trường véc tơ.",
+  "pdfUrl": "https://storage.miulearn.local/shared-pdfs/giai-tich-2.pdf",
+  "storagePath": "shared-pdfs/giai-tich-2.pdf",
+  "chapters": [
+    {
+      "id": "gt2-ch1",
+      "code": "1",
+      "title": "Chương 1. Tích phân bội",
+      "order": 1,
+      "topics": [
+        {
+          "id": "gt2-1.1",
+          "code": "1.1",
+          "title": "Tích phân kép trong tọa độ Đề-các và đổi thứ tự lấy tích phân",
+          "estimatedMinutes": 40,
+          "prerequisites": [],
+          "sourcePages": [],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Tích phân kép** $\\iint_D f(x, y)\\,dx\\,dy$ trên miền chính quy $D = \\{(x,y) \\mid a \\le x \\le b, \\; y_1(x) \\le y \\le y_2(x)\\}$ được đưa về tích phân lặp theo **định lý Fubini**. Khi nguyên hàm theo biến trong không sơ cấp (vd $e^{y^2}, \\frac{\\sin y}{y}$), bắt buộc phải **vẽ miền $D$ và đổi thứ tự lấy tích phân**.",
+          "keyFormulasLaTeX": [
+            "\\iint_D f(x, y)\\,dx\\,dy = \\int_a^b dx \\int_{y_1(x)}^{y_2(x)} f(x, y)\\,dy",
+            "\\iint_D f(x, y)\\,dx\\,dy = \\int_c^d dy \\int_{x_1(y)}^{x_2(y)} f(x, y)\\,dx"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Đổi thứ tự và tính $I = \\int_0^1 dx \\int_x^1 e^{y^2}\\,dy$.",
+              "stepsLaTeX": [
+                "Miền $D$: $0 \\le x \\le 1, x \\le y \\le 1$ (tam giác trên đường $y = x$). Viết lại theo $y$: $0 \\le y \\le 1, 0 \\le x \\le y$.",
+                "Đổi thứ tự: $I = \\int_0^1 dy \\int_0^y e^{y^2}\\,dx = \\int_0^1 y e^{y^2}\\,dy$.",
+                "Đặt $u = y^2 \\implies du = 2y\\,dy$: $I = \\left.\\frac{1}{2}e^{y^2}\\right|_0^1 = \\frac{e - 1}{2}$."
+              ],
+              "finalAnswerLaTeX": "$I = \\frac{e - 1}{2}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Đổi thứ tự tích phân bằng cách chỉ hoán đổi hai dấu tích phân mà không vẽ lại miền $D$ để tìm cận mới."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST (MI1121): Định lý Fubini và kỹ thuật đổi thứ tự tích phân kép."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-1.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Miền $D: 0 \\le x \\le 1,\\; x \\le y \\le 1$ khi đổi thứ tự viết theo $y$ trước là gì?",
+              "optionsLaTeX": ["$0 \\le y \\le 1,\\; 0 \\le x \\le y$", "$0 \\le y \\le 1,\\; y \\le x \\le 1$", "$0 \\le y \\le x,\\; 0 \\le x \\le 1$", "$x \\le y \\le 1,\\; 0 \\le x \\le 1$"],
+              "hintLaTeX": "Vẽ tam giác có đỉnh $(0,0), (0,1), (1,1)$ rồi chiếu xuống trục $Oy$.",
+              "correctAnswerLaTeX": "$0 \\le y \\le 1,\\; 0 \\le x \\le y$",
+              "explanationLaTeX": "Khi $y$ chạy từ $0$ đến $1$, hoành độ $x$ chạy từ trục $Oy$ ($x=0$) đến đường $x = y$."
+            },
+            {
+              "id": "q-gt2-1.1-2",
+              "type": "fill_blank",
+              "promptLaTeX": "Tính tích phân kép $\\iint_{[0,1]\\times[0,2]} (2x + y)\\,dx\\,dy$ (nhập một số nguyên).",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Tích phân trên hình chữ nhật: $\\int_0^1 dx \\int_0^2 (2x + y)\\,dy$.",
+              "correctAnswerLaTeX": "4",
+              "explanationLaTeX": "$\\int_0^2 (2x + y)\\,dy = 4x + 2$; tiếp theo $\\int_0^1 (4x + 2)\\,dx = 2 + 2 = 4$."
+            },
+            {
+              "id": "q-gt2-1.1-3",
+              "type": "true_false",
+              "promptLaTeX": "Tích phân kép của hàm $f(x,y) = 1$ trên miền $D$ bằng đúng diện tích của miền $D$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Nhớ ý nghĩa hình học của $\\iint_D 1\\,dx\\,dy$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "$S(D) = \\iint_D dx\\,dy$."
+            }
+          ]
+        },
+        {
+          "id": "gt2-1.2",
+          "code": "1.2",
+          "title": "Đổi biến trong tích phân kép và tọa độ cực",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt2-1.1"],
+          "sourcePages": [],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Khi đổi biến $x = x(u,v), y = y(u,v)$, phải nhân thêm trị tuyệt đối **định thức Jacobi** $|J| = \\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|$. Trường hợp hay thi nhất là **tọa độ cực** $x = r\\cos\\varphi, y = r\\sin\\varphi$ với $|J| = r$ (áp dụng khi miền $D$ là hình tròn, hình quạt, vành khuyên hoặc hàm dưới dấu tích phân chứa $x^2 + y^2$).",
+          "keyFormulasLaTeX": [
+            "\\iint_D f(x,y)\\,dx\\,dy = \\iint_{D'} f(x(u,v), y(u,v)) \\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right| du\\,dv",
+            "x = r\\cos\\varphi, \\; y = r\\sin\\varphi \\implies dx\\,dy = r\\,dr\\,d\\varphi"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính $I = \\iint_D (x^2 + y^2)\\,dx\\,dy$ với $D = \\{(x,y) \\mid x^2 + y^2 \\le 4\\}$.",
+              "stepsLaTeX": [
+                "Chuyển sang tọa độ cực: $0 \\le \\varphi \\le 2\\pi$, $0 \\le r \\le 2$, $x^2 + y^2 = r^2$, $dx\\,dy = r\\,dr\\,d\\varphi$.",
+                "Tính tích phân: $I = \\int_0^{2\\pi} d\\varphi \\int_0^2 r^3\\,dr = 2\\pi \\cdot \\left.\\frac{r^4}{4}\\right|_0^2 = 2\\pi \\cdot 4 = 8\\pi$."
+              ],
+              "finalAnswerLaTeX": "$I = 8\\pi$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên nhân thêm thừa số Jacobi $r$ khi chuyển sang tọa độ cực."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST: Công thức đổi biến tổng quát và tọa độ cực."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-1.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Định thức Jacobi $|J|$ khi đổi sang tọa độ cực $x = r\\cos\\varphi, y = r\\sin\\varphi$ là gì?",
+              "optionsLaTeX": ["$r$", "$r^2$", "$1$", "$r\\sin\\varphi$"],
+              "hintLaTeX": "Tính định thức $\\begin{vmatrix} \\cos\\varphi & -r\\sin\\varphi \\\\ \\sin\\varphi & r\\cos\\varphi \\end{vmatrix}$.",
+              "correctAnswerLaTeX": "$r$",
+              "explanationLaTeX": "$J = r\\cos^2\\varphi + r\\sin^2\\varphi = r \\ge 0$."
+            },
+            {
+              "id": "q-gt2-1.2-2",
+              "type": "mcq",
+              "promptLaTeX": "Giá trị của $\\iint_{x^2+y^2 \\le 1} e^{-(x^2+y^2)}\\,dx\\,dy$ bằng bao nhiêu?",
+              "optionsLaTeX": ["$\\pi(1 - e^{-1})$", "$2\\pi(1 - e^{-1})$", "$\\pi e^{-1}$", "$\\frac{\\pi}{2}(1 - e^{-1})$"],
+              "hintLaTeX": "Chuyển sang tọa độ cực $2\\pi \\int_0^1 r e^{-r^2}\\,dr$.",
+              "correctAnswerLaTeX": "$\\pi(1 - e^{-1})$",
+              "explanationLaTeX": "$2\\pi \\left[-\\frac{1}{2}e^{-r^2}\\right]_0^1 = \\pi(1 - e^{-1})$."
+            },
+            {
+              "id": "q-gt2-1.2-3",
+              "type": "true_false",
+              "promptLaTeX": "Với đường tròn lệch tâm $x^2 + y^2 \\le 2x$, cận bán kính trong tọa độ cực là $0 \\le r \\le 2\\cos\\varphi$ và $-\\frac{\\pi}{2} \\le \\varphi \\le \\frac{\\pi}{2}$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Thay $x = r\\cos\\varphi$ và $x^2 + y^2 = r^2$ vào bất đẳng thức $r^2 \\le 2r\\cos\\varphi$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Vì $r \\ge 0$, điều kiện $r \\le 2\\cos\\varphi$ đòi hỏi $\\cos\\varphi \\ge 0 \\iff \\varphi \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$."
+            }
+          ]
+        },
+        {
+          "id": "gt2-1.3",
+          "code": "1.3",
+          "title": "Tích phân bội ba trong tọa độ trụ và tọa độ cầu",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt2-1.2"],
+          "sourcePages": [],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Tích phân bội ba $\\iiint_V f(x,y,z)\\,dx\\,dy\\,dz$ thường đổi sang **tọa độ trụ** ($x = r\\cos\\varphi, y = r\\sin\\varphi, z = z$, $|J| = r$) cho miền trụ/paraboloid/nón, hoặc **tọa độ cầu** ($x = r\\sin\\theta\\cos\\varphi, y = r\\sin\\theta\\sin\\varphi, z = r\\cos\\theta$, $|J| = r^2\\sin\\theta$) cho miền cầu/nón đối xứng tâm.",
+          "keyFormulasLaTeX": [
+            "dx\\,dy\\,dz = r\\,dr\\,d\\varphi\\,dz \\quad (\\text{Tọa độ trụ})",
+            "dx\\,dy\\,dz = r^2\\sin\\theta\\,dr\\,d\\theta\\,d\\varphi \\quad (\\text{Tọa độ cầu}, \\; 0 \\le \\theta \\le \\pi)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính $I = \\iiint_V (x^2 + y^2 + z^2)\\,dx\\,dy\\,dz$ với $V$ là hình cầu $x^2 + y^2 + z^2 \\le R^2$.",
+              "stepsLaTeX": [
+                "Chuyển sang tọa độ cầu: $0 \\le \\varphi \\le 2\\pi$, $0 \\le \\theta \\le \\pi$, $0 \\le r \\le R$, $x^2+y^2+z^2 = r^2$.",
+                "Tách tích phân: $I = \\left(\\int_0^{2\\pi} d\\varphi\\right)\\left(\\int_0^\\pi \\sin\\theta\\,d\\theta\\right)\\left(\\int_0^R r^4\\,dr\\right) = (2\\pi)(2)\\left(\\frac{R^5}{5}\\right)$."
+              ],
+              "finalAnswerLaTeX": "$I = \\frac{4\\pi R^5}{5}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm phạm vi góc kinh độ $\\varphi \\in [0, 2\\pi]$ với góc cực $\\theta \\in [0, \\pi]$ trong tọa độ cầu.",
+            "Quên yếu tố $\\sin\\theta$ trong Jacobi tọa độ cầu $r^2\\sin\\theta$."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST: Tọa độ trụ và tọa độ cầu trong tích phân bội ba."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-1.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Yếu tố thể tích $dV$ trong tọa độ cầu $(r, \\theta, \\varphi)$ là biểu thức nào?",
+              "optionsLaTeX": ["$r^2 \\sin\\theta\\,dr\\,d\\theta\\,d\\varphi$", "$r \\sin\\theta\\,dr\\,d\\theta\\,d\\varphi$", "$r^2 \\cos\\theta\\,dr\\,d\\theta\\,d\\varphi$", "$r\\,dr\\,d\\theta\\,d\\varphi$"],
+              "hintLaTeX": "Nhớ công thức Jacobi chuẩn cho hệ tọa độ cầu với $\\theta$ là góc hợp với tia $Oz^+$.",
+              "correctAnswerLaTeX": "$r^2 \\sin\\theta\\,dr\\,d\\theta\\,d\\varphi$",
+              "explanationLaTeX": "Định thức Jacobi trong tọa độ cầu bằng $r^2 \\sin\\theta$."
+            },
+            {
+              "id": "q-gt2-1.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Miền $V: x^2 + y^2 \\le 4,\\; 0 \\le z \\le 3$ phù hợp nhất với hệ tọa độ nào?",
+              "optionsLaTeX": ["Tọa độ trụ", "Tọa độ cầu", "Tọa độ Đề-các thuần túy", "Tọa độ cực 2D"],
+              "hintLaTeX": "Quan sát đáy là hình tròn và chiều cao $z$ chạy giữa hai mặt phẳng.",
+              "correctAnswerLaTeX": "Tọa độ trụ",
+              "explanationLaTeX": "Miền là hình trụ tròn đứng nên tọa độ trụ cho cận hằng số $0 \\le r \\le 2, 0 \\le \\varphi \\le 2\\pi, 0 \\le z \\le 3$."
+            },
+            {
+              "id": "q-gt2-1.3-3",
+              "type": "true_false",
+              "promptLaTeX": "Trong tọa độ cầu, bán cầu trên $z \\ge 0$ ứng với phạm vi góc $0 \\le \\theta \\le \\frac{\\pi}{2}$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Kiểm tra dấu của $z = r\\cos\\theta$ khi $\\theta \\in [0, \\frac{\\pi}{2}]$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "$z = r\\cos\\theta \\ge 0 \\iff 0 \\le \\theta \\le \\frac{\\pi}{2}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gt2-ch2",
+      "code": "2",
+      "title": "Chương 2. Tích phân phụ thuộc tham số và Tích phân đường",
+      "order": 2,
+      "topics": [
+        {
+          "id": "gt2-2.1",
+          "code": "2.1",
+          "title": "Tích phân phụ thuộc tham số và công thức Leibniz",
+          "estimatedMinutes": 35,
+          "prerequisites": ["gt2-1.1"],
+          "sourcePages": [],
+          "isExamFocus": false,
+          "summaryMarkdownLaTeX": "Hàm $I(y) = \\int_{\\alpha(y)}^{\\beta(y)} f(x, y)\\,dx$ khả vi theo tham số $y$ khi $f, f'_y$ liên tục và $\\alpha, \\beta$ khả vi. **Công thức Leibniz** giúp tính đạo hàm $I'(y)$ trực tiếp dưới dấu tích phân mà không cần tìm nguyên hàm sơ cấp trước.",
+          "keyFormulasLaTeX": [
+            "I'(y) = \\int_{\\alpha(y)}^{\\beta(y)} f'_y(x, y)\\,dx + f(\\beta(y), y)\\beta'(y) - f(\\alpha(y), y)\\alpha'(y)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính đạo hàm $I'(y)$ với $I(y) = \\int_0^{y^2} \\cos(xy)\\,dx$.",
+              "stepsLaTeX": [
+                "Áp dụng công thức Leibniz với $\\alpha(y) = 0, \\beta(y) = y^2, f(x,y) = \\cos(xy)$.",
+                "Ta có $f'_y = -x\\sin(xy)$, $\\beta'(y) = 2y$, $\\alpha'(y) = 0$.",
+                "Suy ra $I'(y) = \\int_0^{y^2} (-x\\sin(xy))\\,dx + 2y\\cos(y^3)$."
+              ],
+              "finalAnswerLaTeX": "$I'(y) = 2y\\cos(y^3) - \\int_0^{y^2} x\\sin(xy)\\,dx$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên hai số hạng đạo hàm cận $+f(\\beta(y), y)\\beta'(y) - f(\\alpha(y), y)\\alpha'(y)$ khi cận tích phân phụ thuộc $y$."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST: Đạo hàm dưới dấu tích phân theo công thức Leibniz."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-2.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Cho $I(y) = \\int_0^1 e^{xy}\\,dx$. Biểu thức $I'(y)$ bằng gì?",
+              "optionsLaTeX": ["$\\int_0^1 x e^{xy}\\,dx$", "$\\int_0^1 y e^{xy}\\,dx$", "$\\int_0^1 e^{xy}\\,dx$", "$e^y$"],
+              "hintLaTeX": "Hai cận là hằng số nên chỉ cần lấy đạo hàm riêng của $e^{xy}$ theo $y$ dưới dấu tích phân.",
+              "correctAnswerLaTeX": "$\\int_0^1 x e^{xy}\\,dx$",
+              "explanationLaTeX": "$(e^{xy})'_y = x e^{xy}$, suy ra $I'(y) = \\int_0^1 x e^{xy}\\,dx$."
+            },
+            {
+              "id": "q-gt2-2.1-2",
+              "type": "mcq",
+              "promptLaTeX": "Cho $F(y) = \\int_0^{2y} \\sin(t^2)\\,dt$. Đạo hàm $F'(y)$ bằng gì?",
+              "optionsLaTeX": ["$2\\sin(4y^2)$", "$\\sin(4y^2)$", "$2y\\sin(4y^2)$", "$\\cos(4y^2)$"],
+              "hintLaTeX": "Hàm dưới dấu tích phân không chứa $y$; chỉ áp dụng phần đạo hàm cận trên $\\beta(y) = 2y$.",
+              "correctAnswerLaTeX": "$2\\sin(4y^2)$",
+              "explanationLaTeX": "$F'(y) = \\sin((2y)^2) \\cdot (2y)' = 2\\sin(4y^2)$."
+            },
+            {
+              "id": "q-gt2-2.1-3",
+              "type": "true_false",
+              "promptLaTeX": "Khi cận dưới $\\alpha(y)$ phụ thuộc $y$, số hạng tương ứng trong công thức Leibniz mang dấu trừ.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Xem lại dấu của $- f(\\alpha(y), y)\\alpha'(y)$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Công thức Leibniz có $+f(\\beta,y)\\beta'(y) - f(\\alpha,y)\\alpha'(y)$."
+            }
+          ]
+        },
+        {
+          "id": "gt2-2.2",
+          "code": "2.2",
+          "title": "Tích phân đường loại 1 và tích phân đường loại 2",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt2-1.1"],
+          "sourcePages": [],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Tích phân đường loại 1** $\\int_C f(x,y)\\,ds$ không phụ thuộc chiều cung (dùng tính khối lượng dây), với $ds = \\sqrt{(x'(t))^2 + (y'(t))^2}\\,dt$ và cận luôn lấy từ nhỏ đến lớn. **Tích phân đường loại 2** $\\int_{\\widehat{AB}} P\\,dx + Q\\,dy$ phụ thuộc chiều đi của cung (đổi chiều thì đổi dấu), tính bằng cách tham số hóa $x(t), y(t)$ từ điểm đầu $t_A$ đến điểm cuối $t_B$.",
+          "keyFormulasLaTeX": [
+            "\\int_C f(x,y)\\,ds = \\int_a^b f(x(t), y(t))\\sqrt{(x'(t))^2 + (y'(t))^2}\\,dt \\quad (a < b)",
+            "\\int_{\\widehat{AB}} P\\,dx + Q\\,dy = \\int_{t_A}^{t_B} \\left[P(x(t),y(t))x'(t) + Q(x(t),y(t))y'(t)\\right]dt"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính $I = \\int_C (x + y)\\,ds$ với $C$ là đoạn thẳng nối $A(0,0)$ và $B(3,4)$.",
+              "stepsLaTeX": [
+                "Tham số hóa đoạn $AB$: $x = 3t, y = 4t$ với $t \\in [0, 1]$.",
+                "Tính vi phân cung: $ds = \\sqrt{3^2 + 4^2}\\,dt = 5\\,dt$.",
+                "Thay vào tích phân: $I = \\int_0^1 (3t + 4t) \\cdot 5\\,dt = 35 \\int_0^1 t\\,dt = \\frac{35}{2}$."
+              ],
+              "finalAnswerLaTeX": "$I = \\frac{35}{2}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Đổi dấu tích phân đường loại 1 khi đổi chiều đi (loại 1 KHÔNG phụ thuộc hướng cung; chỉ loại 2 mới đổi dấu)."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST: Tích phân đường loại 1 (độ dài cung ds) và loại 2 (công của lực)."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-2.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Với đường tròn $x = R\\cos t, y = R\\sin t$, vi phân cung $ds$ bằng biểu thức nào?",
+              "optionsLaTeX": ["$R\\,dt$", "$R^2\\,dt$", "$2\\pi R\\,dt$", "$\\sqrt{R}\\,dt$"],
+              "hintLaTeX": "Tính $\\sqrt{(-R\\sin t)^2 + (R\\cos t)^2}\\,dt$.",
+              "correctAnswerLaTeX": "$R\\,dt$",
+              "explanationLaTeX": "$ds = \\sqrt{R^2\\sin^2 t + R^2\\cos^2 t}\\,dt = R\\,dt$."
+            },
+            {
+              "id": "q-gt2-2.2-2",
+              "type": "true_false",
+              "promptLaTeX": "Tích phân đường loại 2 sẽ đổi dấu khi ta đảo ngược chiều đi trên cung $AB$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Khi đổi chiều đi từ $B$ về $A$, cận tích phân theo $t$ đảo ngược từ $t_B$ về $t_A$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "$\\int_{\\widehat{BA}} P\\,dx + Q\\,dy = -\\int_{\\widehat{AB}} P\\,dx + Q\\,dy$."
+            },
+            {
+              "id": "q-gt2-2.2-3",
+              "type": "fill_blank",
+              "promptLaTeX": "Tính tích phân đường loại 2 $I = \\int_C y\\,dx$ dọc theo đường $y = 2x$ từ $(0,0)$ đến $(2,4)$.",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Thay $y = 2x$ và tính $\\int_0^2 2x\\,dx$.",
+              "correctAnswerLaTeX": "4",
+              "explanationLaTeX": "$I = \\int_0^2 2x\\,dx = \\left. x^2 \\right|_0^2 = 4$."
+            }
+          ]
+        },
+        {
+          "id": "gt2-2.3",
+          "code": "2.3",
+          "title": "Công thức Green và tích phân không phụ thuộc đường đi",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt2-2.2", "gt2-1.2"],
+          "sourcePages": [],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Công thức Green** liên kết tích phân đường loại 2 trên biên kín định hướng dương (ngược chiều kim đồng hồ) $C = \\partial D^+$ với tích phân kép trên miền $D$: $\\oint_C P\\,dx + Q\\,dy = \\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)dx\\,dy$. Trên miền đơn liên, tích phân đường loại 2 **không phụ thuộc đường đi** khi và chỉ khi $Q'_x = P'_y$; khi đó tồn tại hàm thế $U(x,y)$ sao cho $dU = P\\,dx + Q\\,dy$ và $\\int_A^B = U(B) - U(A)$.",
+          "keyFormulasLaTeX": [
+            "\\oint_{\\partial D^+} P\\,dx + Q\\,dy = \\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)dx\\,dy",
+            "\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y} \\implies \\int_A^B P\\,dx + Q\\,dy = U(B) - U(A)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Dùng công thức Green tính $I = \\oint_C (x^2 - y)\\,dx + (x + y^3)\\,dy$ với $C$ là đường tròn $x^2 + y^2 = 9$ định hướng dương.",
+              "stepsLaTeX": [
+                "Xác định $P = x^2 - y \\implies P'_y = -1$ và $Q = x + y^3 \\implies Q'_x = 1$.",
+                "Áp dụng Green: $I = \\iint_{x^2+y^2 \\le 9} (1 - (-1))\\,dx\\,dy = 2 \\cdot S(D)$.",
+                "Diện tích hình tròn bán kính $R = 3$ là $9\\pi$, suy ra $I = 18\\pi$."
+              ],
+              "finalAnswerLaTeX": "$I = 18\\pi$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Viết ngược dấu thành $\\frac{\\partial P}{\\partial y} - \\frac{\\partial Q}{\\partial x}$ hoặc quên đổi dấu khi đường cong $C$ định hướng âm (cùng chiều kim đồng hồ)."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST: Công thức Green và điều kiện vi phân toàn phần."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-2.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Biểu thức đúng dưới dấu tích phân kép trong công thức Green cho $\\oint_{\\partial D^+} P\\,dx + Q\\,dy$ là gì?",
+              "optionsLaTeX": ["$\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}$", "$\\frac{\\partial P}{\\partial x} - \\frac{\\partial Q}{\\partial y}$", "$\\frac{\\partial P}{\\partial y} - \\frac{\\partial Q}{\\partial x}$", "$\\frac{\\partial Q}{\\partial y} + \\frac{\\partial P}{\\partial x}$"],
+              "hintLaTeX": "Nhớ thứ tự chéo: đạo hàm $Q$ theo $x$ trừ đạo hàm $P$ theo $y$.",
+              "correctAnswerLaTeX": "$\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}$",
+              "explanationLaTeX": "Công thức Green chuẩn: $\\oint_{\\partial D^+} P\\,dx + Q\\,dy = \\iint_D (Q'_x - P'_y)\\,dx\\,dy$."
+            },
+            {
+              "id": "q-gt2-2.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Tích phân $\\int_A^B 2xy\\,dx + (x^2 + 3y^2)\\,dy$ có phụ thuộc đường đi trên $\\mathbb{R}^2$ không?",
+              "optionsLaTeX": ["Không phụ thuộc đường đi vì $Q'_x = P'_y = 2x$", "Có phụ thuộc đường đi", "Chỉ đúng khi $A = B$", "Không xác định"],
+              "hintLaTeX": "Tính $P'_y$ và $Q'_x$ rồi so sánh.",
+              "correctAnswerLaTeX": "Không phụ thuộc đường đi vì $Q'_x = P'_y = 2x$",
+              "explanationLaTeX": "Ta có $P'_y = 2x = Q'_x$ trên miền đơn liên $\\mathbb{R}^2$, với hàm thế $U = x^2 y + y^3$."
+            },
+            {
+              "id": "q-gt2-2.3-3",
+              "type": "true_false",
+              "promptLaTeX": "Nếu đường cong kín $C$ đi theo chiều kim đồng hồ (hướng âm), khi áp dụng công thức Green cần thêm dấu trừ phía trước tích phân kép.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Chiều dương quy ước là ngược chiều kim đồng hồ (miền $D$ nằm bên trái).",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Đảo ngược hướng biên kín làm đổi dấu tích phân đường loại 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gt2-ch3",
+      "code": "3",
+      "title": "Chương 3. Tích phân mặt và Lý thuyết trường",
+      "order": 3,
+      "topics": [
+        {
+          "id": "gt2-3.1",
+          "code": "3.1",
+          "title": "Tích phân mặt loại 1 và tích phân mặt loại 2",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt2-1.2", "gt2-2.2"],
+          "sourcePages": [],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Tích phân mặt loại 1** $\\iint_S f(x,y,z)\\,dS$ không phụ thuộc hướng mặt; nếu mặt có phương trình $z = z(x,y)$ thì $dS = \\sqrt{1 + (z'_x)^2 + (z'_y)^2}\\,dx\\,dy$. **Tích phân mặt loại 2** (thông lượng trường véc tơ) $\\iint_S P\\,dy\\,dz + Q\\,dz\\,dx + R\\,dx\\,dy$ phụ thuộc hướng pháp tuyến đơn vị $\\vec{n}$ của mặt $S$.",
+          "keyFormulasLaTeX": [
+            "dS = \\sqrt{1 + (z'_x)^2 + (z'_y)^2}\\,dx\\,dy",
+            "\\iint_S R(x,y,z)\\,dx\\,dy = \\pm \\iint_{D_{xy}} R(x, y, z(x,y))\\,dx\\,dy \\quad (+ \\text{ nếu } \\cos\\gamma > 0)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính diện tích phần mặt phẳng $z = 2x + 2y$ nằm phía trên hình vuông $D = [0,1] \\times [0,1]$.",
+              "stepsLaTeX": [
+                "Tính các đạo hàm riêng: $z'_x = 2, z'_y = 2 \\implies dS = \\sqrt{1 + 4 + 4}\\,dx\\,dy = 3\\,dx\\,dy$.",
+                "Tính tích phân: $S = \\iint_D 3\\,dx\\,dy = 3 \\cdot 1 = 3$."
+              ],
+              "finalAnswerLaTeX": "$S = 3$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên kiểm tra dấu của $\\cos\\gamma$ (hướng lên trên hay xuống dưới) khi chiếu tích phân mặt loại 2 xuống $Oxy$."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST: Tích phân mặt loại 1 và tích phân mặt loại 2."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-3.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Cho mặt phẳng $z = x + y$. Vi phân diện tích mặt $dS$ bằng gì?",
+              "optionsLaTeX": ["$\\sqrt{3}\\,dx\\,dy$", "$\\sqrt{2}\\,dx\\,dy$", "$3\\,dx\\,dy$", "$dx\\,dy$"],
+              "hintLaTeX": "Tính $\\sqrt{1 + (z'_x)^2 + (z'_y)^2}\\,dx\\,dy$.",
+              "correctAnswerLaTeX": "$\\sqrt{3}\\,dx\\,dy$",
+              "explanationLaTeX": "$z'_x = 1, z'_y = 1 \\implies dS = \\sqrt{1 + 1 + 1}\\,dx\\,dy = \\sqrt{3}\\,dx\\,dy$."
+            },
+            {
+              "id": "q-gt2-3.1-2",
+              "type": "true_false",
+              "promptLaTeX": "Tích phân mặt loại 1 không phụ thuộc vào việc chọn phía trên hay phía dưới của mặt cong $S$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "So sánh tính định hướng giữa tích phân mặt loại 1 và loại 2.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Tích phân mặt loại 1 tính theo vi phân diện tích $dS > 0$ nên không phụ thuộc định hướng."
+            },
+            {
+              "id": "q-gt2-3.1-3",
+              "type": "mcq",
+              "promptLaTeX": "Khi tính $\\iint_S R\\,dx\\,dy$ với mặt $S$ hướng xuống dưới (góc giữa pháp tuyến và $Oz^+$ là góc tù), dấu trước tích phân kép trên $D_{xy}$ là gì?",
+              "optionsLaTeX": ["Dấu trừ ($-$)", "Dấu cộng ($+$)", "Luôn bằng $0$", "Không phụ thuộc dấu"],
+              "hintLaTeX": "Góc tù tương ứng với $\\cos\\gamma < 0$.",
+              "correctAnswerLaTeX": "Dấu trừ ($-$)",
+              "explanationLaTeX": "Khi pháp tuyến hướng xuống dưới ($\\cos\\gamma < 0$), cần đặt dấu trừ trước $\\iint_{D_{xy}}$."
+            }
+          ]
+        },
+        {
+          "id": "gt2-3.2",
+          "code": "3.2",
+          "title": "Công thức Ostrogradsky (Gauss) và công thức Stokes",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt2-3.1", "gt2-1.3"],
+          "sourcePages": [],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Công thức Ostrogradsky (Gauss)** chuyển tích phân mặt loại 2 trên mặt kín hướng ra ngoài $S = \\partial V^+$ thành tích phân bội ba: $\\oiint_S P\\,dy\\,dz + Q\\,dz\\,dx + R\\,dx\\,dy = \\iiint_V (P'_x + Q'_y + R'_z)\\,dV$. **Công thức Stokes** liên kết lưu số trên biên kín $C$ của mặt cong hở $S$ với thông lượng của $\\operatorname{rot}\\vec{F}$ qua $S$.",
+          "keyFormulasLaTeX": [
+            "\\oiint_{\\partial V^+} P\\,dy\\,dz + Q\\,dz\\,dx + R\\,dx\\,dy = \\iiint_V \\left(\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}\\right)dx\\,dy\\,dz",
+            "\\oint_C P\\,dx + Q\\,dy + R\\,dz = \\iint_S \\operatorname{rot}\\vec{F} \\cdot \\vec{n}\\,dS"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính thông lượng $\\Phi = \\oiint_S x\\,dy\\,dz + 2y\\,dz\\,dx + 3z\\,dx\\,dy$ qua mặt cầu đơn vị $S: x^2 + y^2 + z^2 = 1$ hướng ra ngoài.",
+              "stepsLaTeX": [
+                "Tính divergence: $P'_x + Q'_y + R'_z = 1 + 2 + 3 = 6$.",
+                "Áp dụng công thức Ostrogradsky: $\\Phi = \\iiint_V 6\\,dV = 6 \\cdot V(\\text{cầu } R=1) = 6 \\cdot \\frac{4\\pi}{3} = 8\\pi$."
+              ],
+              "finalAnswerLaTeX": "$\\Phi = 8\\pi$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Áp dụng công thức Ostrogradsky cho mặt **hở** mà quên thêm mặt nắp đóng kín rồi trừ lại tích phân qua mặt nắp đó."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST: Định lý Ostrogradsky–Gauss và định lý Stokes."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-3.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Thông lượng $\\oiint_S x\\,dy\\,dz + 2y\\,dz\\,dx + 3z\\,dx\\,dy$ qua mặt cầu đơn vị $R = 1$ hướng ra ngoài bằng bao nhiêu?",
+              "optionsLaTeX": ["$8\\pi$", "$4\\pi$", "$6\\pi$", "$12\\pi$"],
+              "hintLaTeX": "Dùng Ostrogradsky với $P'_x + Q'_y + R'_z = 6$ và thể tích hình cầu đơn vị $\\frac{4\\pi}{3}$.",
+              "correctAnswerLaTeX": "$8\\pi$",
+              "explanationLaTeX": "$\\Phi = 6 \\cdot \\frac{4\\pi}{3} = 8\\pi$."
+            },
+            {
+              "id": "q-gt2-3.2-2",
+              "type": "true_false",
+              "promptLaTeX": "Nếu mặt kín $S$ hướng vào trong thì công thức Ostrogradsky cần thêm dấu trừ phía trước tích phân bội ba.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Định lý chuẩn quy ước pháp tuyến hướng ra ngoài khối $V$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Đảo hướng pháp tuyến từ ngoài vào trong làm đổi dấu tích phân mặt loại 2."
+            },
+            {
+              "id": "q-gt2-3.2-3",
+              "type": "mcq",
+              "promptLaTeX": "Công thức nào chuyển tích phân đường loại 2 trên đường cong kín trong không gian $\\mathbb{R}^3$ thành tích phân mặt loại 2?",
+              "optionsLaTeX": ["Công thức Stokes", "Công thức Ostrogradsky", "Công thức Fubini", "Công thức Leibniz"],
+              "hintLaTeX": "Định lý tổng quát hóa công thức Green lên không gian 3 chiều.",
+              "correctAnswerLaTeX": "Công thức Stokes",
+              "explanationLaTeX": "Công thức Stokes liên hệ tích phân đường kín trong $\\mathbb{R}^3$ với thông lượng của $\\operatorname{rot}\\vec{F}$ qua mặt căng trên đường đó."
+            }
+          ]
+        },
+        {
+          "id": "gt2-3.3",
+          "code": "3.3",
+          "title": "Trường véc tơ: Gradient, Divergence và Rotor",
+          "estimatedMinutes": 35,
+          "prerequisites": ["gt2-3.2"],
+          "sourcePages": [],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Ba toán tử vi phân cơ bản của lý thuyết trường: **Gradient** của trường vô hướng $\\operatorname{grad} u = (u'_x, u'_y, u'_z)$ chỉ hướng tăng nhanh nhất; **Divergence** của trường véc tơ $\\vec{F} = (P, Q, R)$ là đại lượng vô hướng $\\operatorname{div}\\vec{F} = P'_x + Q'_y + R'_z$ (trường ống khi $\\operatorname{div}\\vec{F} = 0$); **Rotor** là trường véc tơ $\\operatorname{rot}\\vec{F} = (R'_y - Q'_z, P'_z - R'_x, Q'_x - P'_y)$ (trường thế khi $\\operatorname{rot}\\vec{F} = \\vec{0}$).",
+          "keyFormulasLaTeX": [
+            "\\operatorname{grad} u = \\left(\\frac{\\partial u}{\\partial x}, \\frac{\\partial u}{\\partial y}, \\frac{\\partial u}{\\partial z}\\right)",
+            "\\operatorname{div}\\vec{F} = \\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}",
+            "\\operatorname{rot}\\vec{F} = \\left(\\frac{\\partial R}{\\partial y} - \\frac{\\partial Q}{\\partial z}, \\; \\frac{\\partial P}{\\partial z} - \\frac{\\partial R}{\\partial x}, \\; \\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính $\\operatorname{div}\\vec{F}$ và $\\operatorname{rot}\\vec{F}$ với $\\vec{F} = (xy, yz, zx)$.",
+              "stepsLaTeX": [
+                "Tính divergence: $\\operatorname{div}\\vec{F} = (xy)'_x + (yz)'_y + (zx)'_z = y + z + x$.",
+                "Tính từng thành phần của rotor: $R'_y - Q'_z = 0 - y = -y$, $P'_z - R'_x = 0 - z = -z$, $Q'_x - P'_y = 0 - x = -x$."
+              ],
+              "finalAnswerLaTeX": "$\\operatorname{div}\\vec{F} = x + y + z$; $\\operatorname{rot}\\vec{F} = (-y, -z, -x)$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm lẫn kết quả $\\operatorname{div}\\vec{F}$ (là số vô hướng) với $\\operatorname{rot}\\vec{F}$ (là véc tơ 3 chiều)."
+          ],
+          "citations": [
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Giáo trình chuẩn Giải tích 2 HUST: Toán tử grad, div, rot, trường thế và trường ống."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt2-3.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Trường véc tơ $\\vec{F}$ trên $\\mathbb{R}^3$ là **trường thế** khi và chỉ khi điều kiện nào thỏa mãn?",
+              "optionsLaTeX": ["$\\operatorname{rot}\\vec{F} = \\vec{0}$", "$\\operatorname{div}\\vec{F} = 0$", "$\\operatorname{grad}\\vec{F} = 0$", "$\\vec{F} = \\vec{0}$"],
+              "hintLaTeX": "Nhớ hằng đẳng thức $\\operatorname{rot}(\\operatorname{grad} u) = \\vec{0}$.",
+              "correctAnswerLaTeX": "$\\operatorname{rot}\\vec{F} = \\vec{0}$",
+              "explanationLaTeX": "Trên miền đơn liên $\\mathbb{R}^3$, $\\vec{F} = \\operatorname{grad} u \\iff \\operatorname{rot}\\vec{F} = \\vec{0}$."
+            },
+            {
+              "id": "q-gt2-3.3-2",
+              "type": "fill_blank",
+              "promptLaTeX": "Tính $\\operatorname{div}\\vec{F}$ tại $(1, 1, 1)$ với $\\vec{F} = (x^2, y^2, z^2)$ (nhập một số nguyên).",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Tính $P'_x + Q'_y + R'_z = 2x + 2y + 2z$ rồi thay $(1, 1, 1)$.",
+              "correctAnswerLaTeX": "6",
+              "explanationLaTeX": "$\\operatorname{div}\\vec{F} = 2x + 2y + 2z$, tại $(1,1,1)$ bằng $6$."
+            },
+            {
+              "id": "q-gt2-3.3-3",
+              "type": "true_false",
+              "promptLaTeX": "Với mọi trường véc tơ khả vi cấp 2 liên tục, ta luôn có $\\operatorname{div}(\\operatorname{rot}\\vec{F}) = 0$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Các đạo hàm riêng hỗn hợp cấp 2 bằng nhau nên tự triệt tiêu khi cộng lại.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Đây là đồng nhất thức giải tích véc tơ cơ bản: $\\operatorname{div}(\\operatorname{rot}\\vec{F}) \\equiv 0$."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
