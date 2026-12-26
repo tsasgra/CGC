@@ -1,0 +1,987 @@
+{
+  "id": "11111111-1111-4111-8111-111111111101",
+  "code": "GT1",
+  "title": "Giải tích 1",
+  "symbol": "∫",
+  "accentColor": "#2563EB",
+  "subject": "Toán đại cương",
+  "description": "Giải tích 1 (MI1111 — HUST): Phép tính vi phân hàm một biến, Phép tính tích phân hàm một biến và Hàm số nhiều biến số.",
+  "pdfUrl": "https://storage.miulearn.local/shared-pdfs/giai-tich-1.pdf",
+  "storagePath": "shared-pdfs/giai-tich-1.pdf",
+  "chapters": [
+    {
+      "id": "gt1-ch1",
+      "code": "1",
+      "title": "Chương 1. Phép tính vi phân hàm một biến",
+      "order": 1,
+      "topics": [
+        {
+          "id": "gt1-1.1",
+          "code": "1.1",
+          "title": "Giới hạn hàm số, VCB tương đương và quy tắc L'Hôpital",
+          "estimatedMinutes": 40,
+          "prerequisites": [],
+          "sourcePages": [1, 2, 3, 4],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Để tính giới hạn hàm số, thực hiện quy trình 3 bước: **(1)** Thay số trực tiếp để nhận diện 7 dạng vô định ($\\frac{0}{0}, \\frac{\\infty}{\\infty}, \\infty - \\infty, 0\\cdot\\infty, 1^\\infty, 0^0, \\infty^0$); **(2)** Xử lý sơ bộ (nhân liên hợp khử căn, ngắt bỏ VCB bậc cao khi $x \\to 0$ hoặc VCL bậc thấp khi $x \\to \\infty$); **(3)** Chọn kỹ thuật tối ưu: thay thế **VCB tương đương** (chỉ áp dụng trong tích/thương), **quy tắc L'Hôpital**, **khai triển Maclaurin**, **nguyên lý kẹp** hoặc **logarit hóa** cho dạng $u^v$.",
+          "keyFormulasLaTeX": [
+            "\\sin x \\sim x, \\quad \\tan x \\sim x, \\quad 1 - \\cos x \\sim \\frac{x^2}{2} \\quad (x \\to 0)",
+            "e^x - 1 \\sim x, \\quad \\ln(1+x) \\sim x, \\quad (1+x)^\\alpha - 1 \\sim \\alpha x \\quad (x \\to 0)",
+            "\\lim_{x \\to x_0} \\frac{f(x)}{g(x)} = \\lim_{x \\to x_0} \\frac{f'(x)}{g'(x)} \\quad \\left(\\text{dạng } \\frac{0}{0} \\text{ hoặc } \\frac{\\infty}{\\infty}\\right)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính giới hạn $L = \\lim_{x \\to 0} \\left(\\frac{\\ln(1+x)}{x}\\right)^{\\frac{1}{x}}$.",
+              "stepsLaTeX": [
+                "Nhận dạng vô định $1^\\infty$. Logarit hóa: đặt $L = e^K$ với $K = \\lim_{x \\to 0} \\frac{\\ln\\left(\\frac{\\ln(1+x)}{x}\\right)}{x}$.",
+                "Do $\\frac{\\ln(1+x)}{x} - 1 \\to 0$ khi $x \\to 0$, áp dụng VCB $\\ln(1+u) \\sim u$: $K = \\lim_{x \\to 0} \\frac{\\ln(1+x) - x}{x^2}$.",
+                "Khai triển Maclaurin $\\ln(1+x) = x - \\frac{x^2}{2} + o(x^2)$ thu được $K = \\lim_{x \\to 0} \\frac{-\\frac{1}{2}x^2 + o(x^2)}{x^2} = -\\frac{1}{2}$."
+              ],
+              "finalAnswerLaTeX": "$L = e^{-1/2}$"
+            },
+            {
+              "problemLaTeX": "Tính giới hạn $L = \\lim_{x \\to 0} \\frac{\\tan x - \\sin x}{x^3}$.",
+              "stepsLaTeX": [
+                "Vì mẫu có bậc 3 và tử là hiệu hai VCB triệt tiêu ở bậc 1, khai triển Maclaurin đến bậc 3: $\\tan x = x + \\frac{x^3}{3} + o(x^3)$ và $\\sin x = x - \\frac{x^3}{6} + o(x^3)$.",
+                "Lấy hiệu tử số: $\\tan x - \\sin x = \\left(\\frac{1}{3} + \\frac{1}{6}\\right)x^3 + o(x^3) = \\frac{1}{2}x^3 + o(x^3)$.",
+                "Chia cho $x^3$ và lấy giới hạn khi $x \\to 0$."
+              ],
+              "finalAnswerLaTeX": "$L = \\frac{1}{2}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Thay thế VCB tương đương trong **tổng hoặc hiệu** làm triệt tiêu số hạng bậc thấp (ví dụ thay $\\tan x - \\sin x \\sim x - x = 0$ là sai).",
+            "Áp dụng quy tắc L'Hôpital khi biểu thức chưa ở dạng vô định $\\frac{0}{0}$ hoặc $\\frac{\\infty}{\\infty}$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Bài tập phân dạng Ch.1, trang 1–4",
+              "fileName": "GT1 - Chương 1 - Bài tập phân dạng.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "LƯU Ý QUAN TRỌNG: Chỉ được thay thế VCB trong phương trình TÍCH hoặc THƯƠNG. Tuyệt đối không dùng trong tổng/hiệu nếu 2 số hạng triệt tiêu nhau."
+            },
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Hệ thống hóa 7 dạng vô định và bảng vô cùng bé tương đương chuẩn Giải tích 1 HUST."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-1.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Tính giới hạn $L = \\lim_{x \\to 0} \\frac{1 - \\cos 2x}{x \\ln(1 + 3x)}$.",
+              "optionsLaTeX": ["$\\frac{2}{3}$", "$\\frac{1}{3}$", "$\\frac{4}{3}$", "$0$"],
+              "hintLaTeX": "Tử và mẫu đều là tích/thương của các VCB khi $x \\to 0$. Hãy áp dụng $1 - \\cos u \\sim \\frac{u^2}{2}$ và $\\ln(1+v) \\sim v$.",
+              "correctAnswerLaTeX": "$\\frac{2}{3}$",
+              "explanationLaTeX": "Khi $x \\to 0$: $1 - \\cos 2x \\sim \\frac{(2x)^2}{2} = 2x^2$ và $x\\ln(1+3x) \\sim 3x^2$, suy ra $L = \\frac{2x^2}{3x^2} = \\frac{2}{3}$."
+            },
+            {
+              "id": "q-gt1-1.1-2",
+              "type": "mcq",
+              "promptLaTeX": "Tính $L = \\lim_{x \\to 0} \\frac{\\tan x - \\sin x}{x^3}$.",
+              "optionsLaTeX": ["$0$", "$\\frac{1}{6}$", "$\\frac{1}{2}$", "$1$"],
+              "hintLaTeX": "Không được thay VCB trực tiếp trong hiệu $\\tan x - \\sin x$. Hãy khai triển Maclaurin đến bậc 3.",
+              "correctAnswerLaTeX": "$\\frac{1}{2}$",
+              "explanationLaTeX": "Ta có $\\tan x = x + \\frac{x^3}{3} + o(x^3)$ và $\\sin x = x - \\frac{x^3}{6} + o(x^3)$, suy ra $\\frac{\\tan x - \\sin x}{x^3} \\to \\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}$."
+            },
+            {
+              "id": "q-gt1-1.1-3",
+              "type": "true_false",
+              "promptLaTeX": "Có thể luôn thay thế vô cùng bé tương đương trực tiếp trong một hiệu hai hàm số khi tính giới hạn.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Nhớ lại lưu ý quan trọng ở trang 1 của Bài tập phân dạng Chương 1.",
+              "correctAnswerLaTeX": "Sai",
+              "explanationLaTeX": "Chỉ thay thế VCB tương đương trong tích/thương; trong tổng/hiệu nếu hai số hạng đầu triệt tiêu nhau sẽ cho kết quả sai."
+            },
+            {
+              "id": "q-gt1-1.1-4",
+              "type": "fill_blank",
+              "promptLaTeX": "Tính giá trị giới hạn $\\lim_{x \\to 0} \\frac{\\sin(6x)}{2x}$ (nhập một số nguyên).",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Dùng VCB tương đương $\\sin(6x) \\sim 6x$ khi $x \\to 0$.",
+              "correctAnswerLaTeX": "3",
+              "explanationLaTeX": "Khi $x \\to 0$, $\\frac{\\sin 6x}{2x} \\sim \\frac{6x}{2x} = 3$."
+            }
+          ]
+        },
+        {
+          "id": "gt1-1.2",
+          "code": "1.2",
+          "title": "Hàm số liên tục và phân loại điểm gián đoạn",
+          "estimatedMinutes": 35,
+          "prerequisites": ["gt1-1.1"],
+          "sourcePages": [5, 6, 7],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Hàm số $f(x)$ liên tục tại $x_0$ khi và chỉ khi tồn tại hữu hạn giới hạn trái, giới hạn phải và bằng giá trị hàm: $\\lim_{x \\to x_0^-} f(x) = \\lim_{x \\to x_0^+} f(x) = f(x_0)$. Nếu không liên tục tại $x_0$, ta phân loại: **gián đoạn loại 1 bỏ được** (hai giới hạn một phía bằng nhau và hữu hạn nhưng khác $f(x_0)$), **gián đoạn loại 1 bước nhảy** (cả hai hữu hạn nhưng khác nhau), và **gián đoạn loại 2** (ít nhất một giới hạn một phía bằng $\\pm\\infty$ hoặc không tồn tại).",
+          "keyFormulasLaTeX": [
+            "\\lim_{x \\to x_0^-} f(x) = \\lim_{x \\to x_0^+} f(x) = f(x_0)",
+            "\\text{Bước nhảy tại } x_0: \\; h = f(x_0^+) - f(x_0^-)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tìm tham số $a$ để hàm số $f(x) = \\begin{cases} \\frac{e^{2x} - 1}{x}, & x \\ne 0 \\\\ a, & x = 0 \\end{cases}$ liên tục tại $x = 0$.",
+              "stepsLaTeX": [
+                "Tính giới hạn của $f(x)$ khi $x \\to 0$: $\\lim_{x \\to 0} \\frac{e^{2x} - 1}{x} = \\lim_{x \\to 0} \\frac{2x}{x} = 2$.",
+                "Điều kiện để hàm liên tục tại $x = 0$ là $f(0) = \\lim_{x \\to 0} f(x) \\implies a = 2$."
+              ],
+              "finalAnswerLaTeX": "$a = 2$"
+            },
+            {
+              "problemLaTeX": "Phân loại điểm gián đoạn $x = 0$ của hàm số $g(x) = \\arctan\\left(\\frac{1}{x}\\right)$.",
+              "stepsLaTeX": [
+                "Tính giới hạn phải: $\\lim_{x \\to 0^+} \\arctan\\left(\\frac{1}{x}\\right) = \\frac{\\pi}{2}$.",
+                "Tính giới hạn trái: $\\lim_{x \\to 0^-} \\arctan\\left(\\frac{1}{x}\\right) = -\\frac{\\pi}{2}$.",
+                "Hai giới hạn một phía đều hữu hạn nhưng khác nhau, bước nhảy $h = \\pi$."
+              ],
+              "finalAnswerLaTeX": "$x = 0$ là điểm gián đoạn loại 1 (có bước nhảy $h = \\pi$)."
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên tách giới hạn trái $x \\to x_0^-$ và giới hạn phải $x \\to x_0^+$ đối với hàm chứa $|x - x_0|$, $e^{1/x}$ hoặc $\\arctan(1/x)$.",
+            "Nhầm điểm gián đoạn bỏ được thành hàm số liên tục khi đề chưa định nghĩa $f(x_0)$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Bài tập phân dạng Ch.1, trang 6",
+              "fileName": "GT1 - Chương 1 - Bài tập phân dạng.pdf",
+              "pageNumber": 6,
+              "scope": "shared",
+              "excerpt": "Xét tính liên tục và phân loại điểm gián đoạn bằng cách tính giới hạn trái và giới hạn phải tại điểm nghi ngờ."
+            },
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Phân loại đầy đủ điểm gián đoạn loại 1 (bỏ được, bước nhảy) và loại 2 theo giáo trình Giải tích 1."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-1.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Điểm $x = 0$ của hàm $f(x) = \\frac{\\sin 3x}{x}$ (không xác định tại $0$) là điểm gián đoạn loại nào?",
+              "optionsLaTeX": ["Loại 1 bỏ được", "Loại 1 bước nhảy", "Loại 2", "Hàm liên tục tại 0"],
+              "hintLaTeX": "Tính hai giới hạn một phía khi $x \\to 0^+$ và $x \\to 0^-$ rồi so sánh.",
+              "correctAnswerLaTeX": "Loại 1 bỏ được",
+              "explanationLaTeX": "Vì $\\lim_{x \\to 0^-} f(x) = \\lim_{x \\to 0^+} f(x) = 3$ hữu hạn nhưng $f(0)$ chưa xác định, $x = 0$ là điểm gián đoạn loại 1 bỏ được."
+            },
+            {
+              "id": "q-gt1-1.2-2",
+              "type": "mcq",
+              "promptLaTeX": "Điểm $x = 0$ của hàm $g(x) = e^{1/x}$ thuộc loại điểm gián đoạn nào?",
+              "optionsLaTeX": ["Loại 1 bỏ được", "Loại 1 bước nhảy", "Loại 2", "Liên tục phải tại 0"],
+              "hintLaTeX": "Xét riêng $\\lim_{x \\to 0^+} e^{1/x}$ và $\\lim_{x \\to 0^-} e^{1/x}$.",
+              "correctAnswerLaTeX": "Loại 2",
+              "explanationLaTeX": "Do $\\lim_{x \\to 0^+} e^{1/x} = +\\infty$ (không hữu hạn), điểm $x = 0$ là điểm gián đoạn loại 2."
+            },
+            {
+              "id": "q-gt1-1.2-3",
+              "type": "fill_blank",
+              "promptLaTeX": "Tìm $m$ để hàm $f(x) = \\begin{cases} 2x + m, & x \\ge 1 \\\\ x^2 + 4, & x < 1 \\end{cases}$ liên tục tại $x = 1$.",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Cho giới hạn trái tại $x = 1$ bằng giá trị $f(1)$.",
+              "correctAnswerLaTeX": "3",
+              "explanationLaTeX": "$\\lim_{x \\to 1^-} (x^2 + 4) = 5 = f(1) = 2(1) + m \\implies m = 3$."
+            }
+          ]
+        },
+        {
+          "id": "gt1-1.3",
+          "code": "1.3",
+          "title": "Đạo hàm, quy tắc tính đạo hàm và vi phân cấp cao",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt1-1.2"],
+          "sourcePages": [10, 11, 12],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Đạo hàm của $f(x)$ tại $x_0$ là giới hạn $f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{f(x_0+\\Delta x)-f(x_0)}{\\Delta x}$. Nắm vững **quy tắc tổng, tích, thương**, **đạo hàm hàm hợp** (Chain Rule), **đạo hàm hàm ngược** và **công thức Leibniz** cho đạo hàm cấp cao của tích hai hàm số. Vi phân cấp 1 là $dy = f'(x)\\,dx$ và được dùng để tính gần đúng tuyến tính.",
+          "keyFormulasLaTeX": [
+            "(uv)' = u'v + uv', \\qquad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}",
+            "[f(g(x))]' = f'(g(x)) \\cdot g'(x), \\qquad dy = f'(x)\\,dx",
+            "(uv)^{(n)} = \\sum_{k=0}^{n} C_n^k u^{(k)} v^{(n-k)} \\quad (\\text{Công thức Leibniz})"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính đạo hàm của hàm số $y = x^2 \\sin x$ và vi phân $dy$.",
+              "stepsLaTeX": [
+                "Đặt $u = x^2 \\implies u' = 2x$ và $v = \\sin x \\implies v' = \\cos x$.",
+                "Áp dụng quy tắc tích $(uv)' = u'v + uv'$: $y' = 2x\\sin x + x^2\\cos x$.",
+                "Suy ra vi phân cấp 1: $dy = (2x\\sin x + x^2\\cos x)\\,dx$."
+              ],
+              "finalAnswerLaTeX": "$y' = 2x\\sin x + x^2\\cos x$; $dy = (2x\\sin x + x^2\\cos x)\\,dx$"
+            },
+            {
+              "problemLaTeX": "Tính đạo hàm cấp $n$ của hàm số $y = x^2 e^x$ bằng công thức Leibniz.",
+              "stepsLaTeX": [
+                "Đặt $u = x^2$ (đạo hàm cấp $\\ge 3$ bằng $0$) và $v = e^x$ (có $v^{(k)} = e^x$ với mọi $k$).",
+                "Áp dụng Leibniz: $y^{(n)} = C_n^0 x^2 e^x + C_n^1 (2x) e^x + C_n^2 (2) e^x$.",
+                "Rút gọn: $y^{(n)} = [x^2 + 2nx + n(n-1)]e^x$."
+              ],
+              "finalAnswerLaTeX": "$y^{(n)} = (x^2 + 2nx + n^2 - n)e^x$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm quy tắc tích thành $(uv)' = u'v'$ hoặc quên dấu trừ trong $(\\cos x)' = -\\sin x$.",
+            "Quên viết $dx$ khi yêu cầu tìm vi phân $dy$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Giải đề cương Ch.1, trang 15",
+              "fileName": "Giải đề cương chương 1.pdf",
+              "pageNumber": 15,
+              "scope": "shared",
+              "excerpt": "Tính đạo hàm cấp cao của tích hai hàm bằng công thức Leibniz và vi phân cấp 1, cấp 2."
+            },
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Hệ thống quy tắc đạo hàm tổng, tích, thương, hàm hợp và vi phân chuẩn HUST."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-1.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Với $y = x \\cos x$, biểu thức nào là $y'$?",
+              "optionsLaTeX": ["$-\\sin x$", "$x\\sin x$", "$\\cos x - x\\sin x$", "$\\cos x + x\\sin x$"],
+              "hintLaTeX": "Tách thành tích hai thừa số $u = x$ và $v = \\cos x$. Nhớ kiểm tra dấu khi đạo hàm $\\cos x$.",
+              "correctAnswerLaTeX": "$\\cos x - x\\sin x$",
+              "explanationLaTeX": "Áp dụng $(uv)' = u'v + uv'$ với $u' = 1$, $v' = -\\sin x$, ta được $y' = \\cos x - x\\sin x$."
+            },
+            {
+              "id": "q-gt1-1.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Đạo hàm của hàm hợp $y = \\ln(x^2 + 1)$ là biểu thức nào?",
+              "optionsLaTeX": ["$\\frac{1}{x^2+1}$", "$\\frac{2x}{x^2+1}$", "$\\frac{x}{x^2+1}$", "$2x\\ln(x^2+1)$"],
+              "hintLaTeX": "Áp dụng $(\\ln u)' = \\frac{u'}{u}$ với $u = x^2 + 1$.",
+              "correctAnswerLaTeX": "$\\frac{2x}{x^2+1}$",
+              "explanationLaTeX": "Đặt $u = x^2 + 1 \\implies u' = 2x$, do đó $y' = \\frac{2x}{x^2+1}$."
+            },
+            {
+              "id": "q-gt1-1.3-3",
+              "type": "fill_blank",
+              "promptLaTeX": "Tính đạo hàm $y'$ của $y = x^3 + 2x$ (nhập biểu thức theo $x$).",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Áp dụng $(x^n)' = n x^{n-1}$ cho từng số hạng.",
+              "correctAnswerLaTeX": "3*x^2 + 2",
+              "explanationLaTeX": "Ta có $(x^3)' = 3x^2$ và $(2x)' = 2$, suy ra $y' = 3x^2 + 2$."
+            }
+          ]
+        },
+        {
+          "id": "gt1-1.4",
+          "code": "1.4",
+          "title": "Định lý giá trị trung bình, khai triển Taylor–Maclaurin và khảo sát hàm số",
+          "estimatedMinutes": 40,
+          "prerequisites": ["gt1-1.3"],
+          "sourcePages": [2, 3, 14, 18],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Các định lý cơ bản của phép tính vi phân gồm **Rolle**, **Lagrange** ($f(b) - f(a) = f'(c)(b-a)$) và **Cauchy**. **Công thức Taylor** với phần dư Peano cho phép xấp xỉ đa thức hàm khả vi cấp $n$ quanh điểm $x_0$ (đặc biệt tại $x_0 = 0$ gọi là **khai triển Maclaurin**), là công cụ mạnh nhất để khử dạng vô định bậc cao và tính gần đúng.",
+          "keyFormulasLaTeX": [
+            "f(b) - f(a) = f'(c)(b - a), \\quad c \\in (a, b)",
+            "f(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(0)}{k!} x^k + o(x^n) \\quad (\\text{Maclaurin})",
+            "e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + o(x^3), \\quad \\sin x = x - \\frac{x^3}{6} + o(x^3)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Viết khai triển Maclaurin đến cấp 3 (phần dư Peano) của $f(x) = \\ln(1 + x)$.",
+              "stepsLaTeX": [
+                "Tính các đạo hàm tại $0$: $f(0) = 0$, $f'(0) = 1$, $f''(0) = -1$, $f'''(0) = 2$.",
+                "Thay vào công thức Maclaurin: $f(x) = 0 + \\frac{1}{1!}x + \\frac{-1}{2!}x^2 + \\frac{2}{3!}x^3 + o(x^3)$."
+              ],
+              "finalAnswerLaTeX": "$\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm dấu đan xen trong khai triển $\\ln(1+x)$ hoặc quên giai thừa $k!$ ở mẫu số.",
+            "Khai triển thiếu bậc so với bậc của mẫu số khi tính giới hạn."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Bài tập phân dạng Ch.1, trang 2–4",
+              "fileName": "GT1 - Chương 1 - Bài tập phân dạng.pdf",
+              "pageNumber": 2,
+              "scope": "shared",
+              "excerpt": "Khai triển Maclaurin đến cấp mấy? Dựa trên bậc của mẫu số để quyết định. Sử dụng định lý Lagrange cho hiệu hai hàm cùng cấu trúc."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-1.4-1",
+              "type": "mcq",
+              "promptLaTeX": "Khai triển Maclaurin đến bậc 3 của $\\sin x$ là biểu thức nào?",
+              "optionsLaTeX": ["$x - \\frac{x^3}{6} + o(x^3)$", "$x + \\frac{x^3}{6} + o(x^3)$", "$x - \\frac{x^3}{3} + o(x^3)$", "$1 - \\frac{x^2}{2} + o(x^3)$"],
+              "hintLaTeX": "Nhớ $\\sin x$ là hàm lẻ và có dấu đan xen với mẫu số là $3! = 6$.",
+              "correctAnswerLaTeX": "$x - \\frac{x^3}{6} + o(x^3)$",
+              "explanationLaTeX": "Với $f(x) = \\sin x$: $f(0)=0, f'(0)=1, f''(0)=0, f'''(0)=-1 \\implies \\sin x = x - \\frac{x^3}{3!} + o(x^3)$."
+            },
+            {
+              "id": "q-gt1-1.4-2",
+              "type": "mcq",
+              "promptLaTeX": "Hệ số của $x^2$ trong khai triển Maclaurin của $\\cos x$ bằng bao nhiêu?",
+              "optionsLaTeX": ["$-\\frac{1}{2}$", "$\\frac{1}{2}$", "$-1$", "$0$"],
+              "hintLaTeX": "Tính $\\frac{f''(0)}{2!}$ với $f(x) = \\cos x$.",
+              "correctAnswerLaTeX": "$-\\frac{1}{2}$",
+              "explanationLaTeX": "Ta có $(\\cos x)'' = -\\cos x$, tại $0$ bằng $-1$, chia cho $2!$ cho hệ số $-\\frac{1}{2}$."
+            },
+            {
+              "id": "q-gt1-1.4-3",
+              "type": "true_false",
+              "promptLaTeX": "Theo định lý Lagrange, nếu $f$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$ thì tồn tại $c \\in (a,b)$ sao cho $f'(c) = \\frac{f(b)-f(a)}{b-a}$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Kiểm tra lại hai giả thiết liên tục trên đoạn đóng và khả vi trên khoảng mở của định lý Lagrange.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Đây chính là phát biểu chuẩn của định lý giá trị trung bình Lagrange."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gt1-ch2",
+      "code": "2",
+      "title": "Chương 2. Phép tính tích phân hàm một biến",
+      "order": 2,
+      "topics": [
+        {
+          "id": "gt1-2.1",
+          "code": "2.1",
+          "title": "Tích phân bất định và các phương pháp tính nguyên hàm",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt1-1.3"],
+          "sourcePages": [1, 2, 3, 4, 5],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Hàm $F(x)$ là nguyên hàm của $f(x)$ trên $(a,b)$ nếu $F'(x) = f(x)$. Tích phân bất định là họ nguyên hàm $\\int f(x)\\,dx = F(x) + C$. Hai phương pháp chủ đạo: **đổi biến số** ($t = u(x)$ hoặc $x = \\varphi(t)$) và **tích phân từng phần** ($\\int u\\,dv = uv - \\int v\\,du$) với quy tắc chọn $u$: *Nhất lô (logarit/lượng giác ngược), nhì đa (đa thức), tam lượng (lượng giác), tứ mũ (hàm mũ)*.",
+          "keyFormulasLaTeX": [
+            "\\int x^\\alpha\\,dx = \\frac{x^{\\alpha+1}}{\\alpha+1} + C \\; (\\alpha \\ne -1), \\qquad \\int \\frac{dx}{x} = \\ln|x| + C",
+            "\\int \\frac{dx}{a^2 + x^2} = \\frac{1}{a}\\arctan\\frac{x}{a} + C, \\qquad \\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\arcsin\\frac{x}{a} + C",
+            "\\int u\\,dv = uv - \\int v\\,du"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính tích phân bất định $I_1 = \\int \\frac{x}{\\sqrt{x^2 + 1}}\\,dx$.",
+              "stepsLaTeX": [
+                "Đặt $t = \\sqrt{x^2 + 1} \\implies t^2 = x^2 + 1 \\implies t\\,dt = x\\,dx$.",
+                "Thay vào tích phân: $I_1 = \\int \\frac{t\\,dt}{t} = \\int dt = t + C$.",
+                "Trả về biến cũ $x$: $I_1 = \\sqrt{x^2 + 1} + C$."
+              ],
+              "finalAnswerLaTeX": "$I_1 = \\sqrt{x^2 + 1} + C$"
+            },
+            {
+              "problemLaTeX": "Tính $I = \\int (x^2 + x)\\sin x\\,dx$ bằng tích phân từng phần.",
+              "stepsLaTeX": [
+                "Đặt $u = x^2 + x \\implies du = (2x+1)\\,dx$; $dv = \\sin x\\,dx \\implies v = -\\cos x$.",
+                "Ta có $I = -(x^2+x)\\cos x + \\int (2x+1)\\cos x\\,dx = -(x^2+x)\\cos x + \\sin x + 2\\int x\\cos x\\,dx$.",
+                "Tính tiếp $\\int x\\cos x\\,dx = x\\sin x + \\cos x + C$, thay vào thu gọn."
+              ],
+              "finalAnswerLaTeX": "$I = -(x^2 + x)\\cos x + 2x\\sin x + 2\\cos x + \\sin x + C$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên hằng số tích phân $+C$ hoặc quên dấu giá trị tuyệt đối trong $\\ln|x|$.",
+            "Chọn ngược $u$ và $dv$ trong tích phân từng phần làm bậc đa thức tăng lên."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Lý thuyết 2.1 Tích phân bất định, trang 1–5",
+              "fileName": "Lý thuyết + Bài tập minh họa - 2.1 Tích phân bất định.pdf",
+              "pageNumber": 3,
+              "scope": "shared",
+              "excerpt": "Ví dụ 1: Tính I1 = ∫ x/√(x²+1) dx bằng phương pháp đổi biến t = √(x²+1); Mẹo chọn u: Nhất lô, nhì đa, tam lượng, tứ mũ."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-2.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Khi tính $\\int x \\ln x\\,dx$ bằng tích phân từng phần, nên chọn $u$ là hàm nào?",
+              "optionsLaTeX": ["$u = \\ln x$", "$u = x$", "$u = x\\ln x$", "$u = 1$"],
+              "hintLaTeX": "Nhớ quy tắc ưu tiên đặt $u$: Nhất lô, nhì đa, tam lượng, tứ mũ.",
+              "correctAnswerLaTeX": "$u = \\ln x$",
+              "explanationLaTeX": "Hàm logarit được ưu tiên số 1 để đạo hàm khử logarit: $u = \\ln x \\implies du = \\frac{dx}{x}$."
+            },
+            {
+              "id": "q-gt1-2.1-2",
+              "type": "mcq",
+              "promptLaTeX": "Nguyên hàm $\\int \\frac{dx}{4 + x^2}$ bằng biểu thức nào?",
+              "optionsLaTeX": ["$\\frac{1}{2}\\arctan\\frac{x}{2} + C$", "$\\arctan\\frac{x}{2} + C$", "$\\frac{1}{4}\\arctan\\frac{x}{2} + C$", "$\\ln(4 + x^2) + C$"],
+              "hintLaTeX": "Áp dụng công thức $\\int \\frac{dx}{a^2 + x^2} = \\frac{1}{a}\\arctan\\frac{x}{a} + C$ với $a = 2$.",
+              "correctAnswerLaTeX": "$\\frac{1}{2}\\arctan\\frac{x}{2} + C$",
+              "explanationLaTeX": "Với $a^2 = 4 \\implies a = 2$, kết quả là $\\frac{1}{2}\\arctan\\frac{x}{2} + C$."
+            },
+            {
+              "id": "q-gt1-2.1-3",
+              "type": "mcq",
+              "promptLaTeX": "Kết quả của $\\int x e^x\\,dx$ là gì?",
+              "optionsLaTeX": ["$(x - 1)e^x + C$", "$(x + 1)e^x + C$", "$x e^x + C$", "$\\frac{x^2}{2}e^x + C$"],
+              "hintLaTeX": "Đặt $u = x$, $dv = e^x\\,dx$ rồi áp dụng $\\int u\\,dv = uv - \\int v\\,du$.",
+              "correctAnswerLaTeX": "$(x - 1)e^x + C$",
+              "explanationLaTeX": "$\\int x e^x\\,dx = x e^x - \\int e^x\\,dx = (x - 1)e^x + C$."
+            }
+          ]
+        },
+        {
+          "id": "gt1-2.2",
+          "code": "2.2",
+          "title": "Tích phân xác định và công thức Newton–Leibniz",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt1-2.1"],
+          "sourcePages": [1, 2, 3],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Nếu $f(x)$ liên tục trên $[a, b]$ (hoặc bị chặn và đơn điệu, hoặc có hữu hạn điểm gián đoạn) thì $f$ khả tích trên $[a, b]$. **Công thức Newton–Leibniz** kết nối trực tiếp tích phân xác định với nguyên hàm: $\\int_a^b f(x)\\,dx = F(b) - F(a)$. Ngoài ra, tích phân xác định còn dùng tính giới hạn tổng tích phân Riemann và có hai kỹ thuật cốt lõi là đổi biến (nhớ đổi cận!) và tích phân từng phần.",
+          "keyFormulasLaTeX": [
+            "\\int_a^b f(x)\\,dx = F(b) - F(a)",
+            "\\lim_{n \\to \\infty} \\frac{b-a}{n} \\sum_{i=0}^{n-1} f\\left(a + \\frac{b-a}{n}i\\right) = \\int_a^b f(x)\\,dx",
+            "\\int_a^b u\\,dv = \\left. uv \\right|_a^b - \\int_a^b v\\,du"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính tích phân xác định $I = \\int_1^e (x \\ln x)^2\\,dx$.",
+              "stepsLaTeX": [
+                "Áp dụng từng phần lần 1: đặt $u = (\\ln x)^2 \\implies du = \\frac{2\\ln x}{x}\\,dx$; $dv = x^2\\,dx \\implies v = \\frac{x^3}{3}$.",
+                "Thu được $I = \\left.\\frac{x^3}{3}(\\ln x)^2\\right|_1^e - \\frac{2}{3}\\int_1^e x^2\\ln x\\,dx = \\frac{e^3}{3} - \\frac{2}{3}\\int_1^e x^2\\ln x\\,dx$.",
+                "Từng phần lần 2: $\\frac{2}{3}\\int_1^e x^2\\ln x\\,dx = \\left.\\frac{2x^3}{9}\\ln x\\right|_1^e - \\frac{2}{9}\\int_1^e x^2\\,dx = \\frac{4e^3 + 2}{27}$."
+              ],
+              "finalAnswerLaTeX": "$I = \\frac{5e^3 - 2}{27}$"
+            },
+            {
+              "problemLaTeX": "Dùng định nghĩa tích phân xác định tính giới hạn $L = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} \\frac{1}{n + i}$.",
+              "stepsLaTeX": [
+                "Đưa về tổng Riemann: $L = \\lim_{n \\to \\infty} \\frac{1}{n}\\sum_{i=1}^{n} \\frac{1}{1 + \\frac{i}{n}}$.",
+                "Nhận dạng $a = 0, b = 1, f(x) = \\frac{1}{1 + x}$, suy ra $L = \\int_0^1 \\frac{dx}{1 + x} = \\left.\\ln(1+x)\\right|_0^1$."
+              ],
+              "finalAnswerLaTeX": "$L = \\ln 2$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Đổi biến trong tích phân xác định nhưng **quên đổi cận tích phân** tương ứng với biến mới.",
+            "Quên tách khoảng khi trong biểu thức tích phân có dấu giá trị tuyệt đối $|f(x)|$ (ví dụ $|\\ln x|$ đổi dấu tại $x = 1$)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Lý thuyết Tích phân xác định, trang 1–3",
+              "fileName": "Lý thuyết + Bài tập minh họa - 2.4 Ứng dụng tích phân.pdf",
+              "pageNumber": 2,
+              "scope": "shared",
+              "excerpt": "Công thức Newton–Leibniz, tổng Riemann và Ví dụ 2 tính ∫₁ᵉ (x ln x)² dx = (5e³ - 2)/27."
+            },
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Bài tập phân dạng Ch.2, trang 4",
+              "fileName": "GT1 - Chương 2 - Bài tập phân dạng.pdf",
+              "pageNumber": 4,
+              "scope": "shared",
+              "excerpt": "Các dạng tích phân xác định, phép đổi biến lượng giác và hàm chẵn lẻ trên đoạn đối xứng."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-2.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Tính giá trị tích phân $\\int_0^\\pi \\sin x\\,dx$.",
+              "optionsLaTeX": ["$0$", "$1$", "$2$", "$-2$"],
+              "hintLaTeX": "Tìm nguyên hàm của $\\sin x$ (chú ý dấu trừ) rồi áp dụng Newton–Leibniz từ $0$ đến $\\pi$.",
+              "correctAnswerLaTeX": "$2$",
+              "explanationLaTeX": "$\\left[-\\cos x\\right]_0^\\pi = (-\\cos\\pi) - (-\\cos 0) = 1 - (-1) = 2$."
+            },
+            {
+              "id": "q-gt1-2.2-2",
+              "type": "mcq",
+              "promptLaTeX": "Giá trị của $\\int_{-2}^{2} x^3 \\cos x\\,dx$ bằng bao nhiêu?",
+              "optionsLaTeX": ["$0$", "$4$", "$8$", "$16$"],
+              "hintLaTeX": "Kiểm tra tính chẵn lẻ của hàm dưới dấu tích phân trên đoạn đối xứng $[-2, 2]$.",
+              "correctAnswerLaTeX": "$0$",
+              "explanationLaTeX": "Hàm $f(x) = x^3\\cos x$ là hàm lẻ và liên tục trên $[-2,2]$ nên tích phân bằng $0$."
+            },
+            {
+              "id": "q-gt1-2.2-3",
+              "type": "fill_blank",
+              "promptLaTeX": "Tính giá trị của $\\int_1^e \\frac{2}{x}\\,dx$ (nhập một số nguyên).",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Nguyên hàm của $\\frac{1}{x}$ trên $[1, e]$ là $\\ln x$; nhớ $\\ln e = 1$ và $\\ln 1 = 0$.",
+              "correctAnswerLaTeX": "2",
+              "explanationLaTeX": "$\\int_1^e \\frac{2}{x}\\,dx = \\left. 2\\ln x \\right|_1^e = 2(1 - 0) = 2$."
+            }
+          ]
+        },
+        {
+          "id": "gt1-2.3",
+          "code": "2.3",
+          "title": "Tích phân suy rộng loại 1 và loại 2",
+          "estimatedMinutes": 40,
+          "prerequisites": ["gt1-2.2"],
+          "sourcePages": [1, 2, 3, 4],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Tích phân suy rộng loại 1** có cận vô hạn: $\\int_a^{+\\infty} f(x)\\,dx = \\lim_{A \\to +\\infty} \\int_a^A f(x)\\,dx$. **Tích phân suy rộng loại 2** có điểm kỳ dị (hàm không bị chặn tại một đầu mút). Để xét sự hội tụ của tích phân hàm dương, sử dụng **tiêu chuẩn so sánh** và **thay thế tương đương VCB/VCL** đối chiếu với hai tích phân chuẩn $\\alpha$.",
+          "keyFormulasLaTeX": [
+            "\\int_a^{+\\infty} \\frac{dx}{x^\\alpha} \\text{ hội tụ} \\iff \\alpha > 1 \\quad (a > 0)",
+            "\\int_a^b \\frac{dx}{(b - x)^\\alpha} \\text{ hội tụ} \\iff \\alpha < 1",
+            "f(x) \\sim g(x) > 0 \\implies \\int_a^{+\\infty} f(x)\\,dx \\text{ và } \\int_a^{+\\infty} g(x)\\,dx \\text{ cùng tính chất hội tụ}"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Xét sự hội tụ và tính tích phân suy rộng $I = \\int_{-\\infty}^{0} x e^x\\,dx$.",
+              "stepsLaTeX": [
+                "Tìm nguyên hàm: $\\int x e^x\\,dx = (x - 1)e^x + C$.",
+                "Lấy giới hạn: $I = \\lim_{A \\to -\\infty} \\left[(x-1)e^x\\right]_A^0 = \\lim_{A \\to -\\infty} \\left[-1 - (A-1)e^A\\right]$.",
+                "Áp dụng L'Hôpital: $\\lim_{A \\to -\\infty} \\frac{A-1}{e^{-A}} = \\lim_{A \\to -\\infty} \\frac{1}{-e^{-A}} = 0$."
+              ],
+              "finalAnswerLaTeX": "Tích phân hội tụ và $I = -1$"
+            },
+            {
+              "problemLaTeX": "Xét sự hội tụ của tích phân $J = \\int_1^{+\\infty} \\frac{dx}{\\sqrt{x + x^3}}$.",
+              "stepsLaTeX": [
+                "Hàm $f(x) = \\frac{1}{\\sqrt{x + x^3}} > 0$ liên tục trên $[1, +\\infty)$.",
+                "Khi $x \\to +\\infty$: $\\frac{1}{\\sqrt{x + x^3}} \\sim \\frac{1}{\\sqrt{x^3}} = \\frac{1}{x^{3/2}}$.",
+                "Do $\\int_1^{+\\infty} \\frac{dx}{x^{3/2}}$ hội tụ ($\\alpha = \\frac{3}{2} > 1$), theo tiêu chuẩn so sánh $J$ hội tụ."
+              ],
+              "finalAnswerLaTeX": "Tích phân $J$ hội tụ."
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm lẫn điều kiện hội tụ giữa cận vô hạn ($\\alpha > 1$) và điểm kỳ dị hữu hạn ($\\alpha < 1$).",
+            "Dùng tiêu chuẩn so sánh dạng tương đương cho hàm đổi dấu (chỉ áp dụng khi hàm giữ nguyên dấu)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Lý thuyết 2.3 Tích phân suy rộng, trang 1–3",
+              "fileName": "Lý thuyết + Bài tập minh họa - 2.3 Tích phân suy rộng.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "Ví dụ 1: ∫_{-∞}^0 x e^x dx = -1; Định lý 1–2: Tiêu chuẩn so sánh và VCB/VCL tương đương; Ví dụ 2: ∫_1^{+∞} dx/√(x+x³)."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-2.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Tích phân suy rộng $\\int_1^{+\\infty} \\frac{dx}{x^\\alpha}$ hội tụ khi và chỉ khi nào?",
+              "optionsLaTeX": ["$\\alpha > 1$", "$\\alpha \\ge 1$", "$\\alpha < 1$", "$0 < \\alpha < 1$"],
+              "hintLaTeX": "Nhớ đây là tích phân suy rộng loại 1 (cận tiến ra $+\\infty$).",
+              "correctAnswerLaTeX": "$\\alpha > 1$",
+              "explanationLaTeX": "Với cận $+\\infty$, $\\int_1^{+\\infty} x^{-\\alpha}\\,dx$ hội tụ khi và chỉ khi $\\alpha > 1$."
+            },
+            {
+              "id": "q-gt1-2.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Tích phân suy rộng loại 2 $\\int_0^1 \\frac{dx}{\\sqrt{x}}$ có tính chất gì?",
+              "optionsLaTeX": ["Hội tụ và bằng $2$", "Hội tụ và bằng $1$", "Phân kỳ ra $+\\infty$", "Không xác định"],
+              "hintLaTeX": "Viết $\\frac{1}{\\sqrt{x}} = \\frac{1}{x^{1/2}}$ và kiểm tra điều kiện $\\alpha < 1$ tại điểm kỳ dị $x = 0$.",
+              "correctAnswerLaTeX": "Hội tụ và bằng $2$",
+              "explanationLaTeX": "Vì $\\alpha = \\frac{1}{2} < 1$, tích phân hội tụ và $\\lim_{\\varepsilon \\to 0^+} \\left[2\\sqrt{x}\\right]_\\varepsilon^1 = 2$."
+            },
+            {
+              "id": "q-gt1-2.3-3",
+              "type": "true_false",
+              "promptLaTeX": "Tích phân $\\int_1^{+\\infty} \\frac{dx}{x^2 + 1}$ phân kỳ.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Khi $x \\to +\\infty$, so sánh $\\frac{1}{x^2 + 1}$ với $\\frac{1}{x^2}$ hoặc tính trực tiếp bằng $\\arctan x$.",
+              "correctAnswerLaTeX": "Sai",
+              "explanationLaTeX": "Ta có $\\int_1^{+\\infty} \\frac{dx}{x^2+1} = \\frac{\\pi}{2} - \\frac{\\pi}{4} = \\frac{\\pi}{4}$ (hội tụ)."
+            }
+          ]
+        },
+        {
+          "id": "gt1-2.4",
+          "code": "2.4",
+          "title": "Ứng dụng hình học của tích phân xác định",
+          "estimatedMinutes": 40,
+          "prerequisites": ["gt1-2.2"],
+          "sourcePages": [1, 2, 3, 4],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Tích phân xác định được ứng dụng để tính **diện tích hình phẳng** (hệ tọa độ Đề-các, tham số, tọa độ cực), **thể tích vật thể** (theo thiết diện $S(x)$ hoặc vật thể tròn xoay quanh trục $Ox, Oy$), **độ dài cung phẳng** và **diện tích mặt tròn xoay**. Tận dụng tính đối xứng chẵn/lẻ giúp rút ngắn đáng kể phép tính.",
+          "keyFormulasLaTeX": [
+            "S(D) = \\int_a^b |f_1(x) - f_2(x)|\\,dx, \\qquad S_{\\text{cực}} = \\frac{1}{2}\\int_\\alpha^\\beta |r_2^2(\\varphi) - r_1^2(\\varphi)|\\,d\\varphi",
+            "V_{Ox} = \\pi \\int_a^b [f(x)]^2\\,dx, \\qquad V_{Oy} = 2\\pi \\int_a^b x|f(x)|\\,dx",
+            "L = \\int_a^b \\sqrt{1 + [y'(x)]^2}\\,dx"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính diện tích hình phẳng giới hạn bởi parabol $y = x^2 + 4$ và đường thẳng $x - y + 4 = 0$.",
+              "stepsLaTeX": [
+                "Tìm hoành độ giao điểm: $x^2 + 4 = x + 4 \\iff x(x - 1) = 0 \\iff x = 0$ hoặc $x = 1$.",
+                "Trên $[0, 1]$, ta có $x + 4 \\ge x^2 + 4$, nên $S = \\int_0^1 (x - x^2)\\,dx$.",
+                "Tính tích phân: $S = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$."
+              ],
+              "finalAnswerLaTeX": "$S = \\frac{1}{6}$"
+            },
+            {
+              "problemLaTeX": "Tính thể tích vật thể tròn xoay khi quay hình phẳng giới hạn bởi $y = \\sqrt{x}$, $y = 0$, $x = 0$, $x = 4$ quanh trục $Ox$.",
+              "stepsLaTeX": [
+                "Áp dụng công thức thể tích tròn xoay quanh $Ox$: $V = \\pi \\int_0^4 (\\sqrt{x})^2\\,dx = \\pi \\int_0^4 x\\,dx$.",
+                "Tính tích phân: $V = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$."
+              ],
+              "finalAnswerLaTeX": "$V = 8\\pi$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên hệ số $\\frac{1}{2}$ trong công thức diện tích tọa độ cực $S = \\frac{1}{2}\\int r^2(\\varphi)\\,d\\varphi$.",
+            "Quên hệ số $\\pi$ hoặc quên bình phương $f(x)$ trong công thức thể tích tròn xoay quanh $Ox$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Lý thuyết Ứng dụng tích phân xác định, trang 1–3",
+              "fileName": "Lý thuyết + Bài tập minh họa - 2.2 Tích phân xác định.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "I. Tính diện tích hình phẳng (Đề-các, tham số, tọa độ cực) — Ví dụ 1a: Parabol y = x²+4 và x - y + 4 = 0 cho S = 1/6; II. Tính thể tích vật thể."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-2.4-1",
+              "type": "mcq",
+              "promptLaTeX": "Công thức tính diện tích hình phẳng giới hạn bởi $r = r(\\varphi)$ với $\\varphi \\in [\\alpha, \\beta]$ trong tọa độ cực là gì?",
+              "optionsLaTeX": ["$\\frac{1}{2}\\int_\\alpha^\\beta r^2(\\varphi)\\,d\\varphi$", "$\\int_\\alpha^\\beta r^2(\\varphi)\\,d\\varphi$", "$\\pi\\int_\\alpha^\\beta r^2(\\varphi)\\,d\\varphi$", "$\\frac{1}{2}\\int_\\alpha^\\beta r(\\varphi)\\,d\\varphi$"],
+              "hintLaTeX": "Gợi nhớ công thức diện tích hình quạt tròn $\\frac{1}{2} R^2 \\Delta\\varphi$.",
+              "correctAnswerLaTeX": "$\\frac{1}{2}\\int_\\alpha^\\beta r^2(\\varphi)\\,d\\varphi$",
+              "explanationLaTeX": "Trong tọa độ cực, vi phân diện tích là $dS = \\frac{1}{2}r^2(\\varphi)\\,d\\varphi$."
+            },
+            {
+              "id": "q-gt1-2.4-2",
+              "type": "mcq",
+              "promptLaTeX": "Diện tích hình phẳng giới hạn bởi $y = x^2$ và $y = x$ trên $[0, 1]$ bằng bao nhiêu?",
+              "optionsLaTeX": ["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$"],
+              "hintLaTeX": "Tính $\\int_0^1 (x - x^2)\\,dx$.",
+              "correctAnswerLaTeX": "$\\frac{1}{6}$",
+              "explanationLaTeX": "$S = \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$."
+            },
+            {
+              "id": "q-gt1-2.4-3",
+              "type": "mcq",
+              "promptLaTeX": "Thể tích vật thể tròn xoay sinh bởi $y = f(x) \\ge 0$ trên $[a,b]$ khi quay quanh trục $Ox$ được tính bằng công thức nào?",
+              "optionsLaTeX": ["$\\pi \\int_a^b [f(x)]^2\\,dx$", "$2\\pi \\int_a^b [f(x)]^2\\,dx$", "$\\pi \\int_a^b f(x)\\,dx$", "$2\\pi \\int_a^b x f(x)\\,dx$"],
+              "hintLaTeX": "Mỗi lát cắt vuông góc với $Ox$ là một hình tròn bán kính $R = f(x)$ có diện tích $\\pi R^2$.",
+              "correctAnswerLaTeX": "$\\pi \\int_a^b [f(x)]^2\\,dx$",
+              "explanationLaTeX": "Diện tích thiết diện tại $x$ là $S(x) = \\pi [f(x)]^2$, suy ra $V = \\pi \\int_a^b [f(x)]^2\\,dx$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gt1-ch3",
+      "code": "3",
+      "title": "Chương 3. Hàm số nhiều biến số",
+      "order": 3,
+      "topics": [
+        {
+          "id": "gt1-3.1",
+          "code": "3.1",
+          "title": "Giới hạn và tính liên tục của hàm nhiều biến",
+          "estimatedMinutes": 35,
+          "prerequisites": ["gt1-1.2"],
+          "sourcePages": [1, 2],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Hàm $z = f(x, y)$ có giới hạn $l$ khi $(x, y) \\to (x_0, y_0)$ nếu $f(x_n, y_n) \\to l$ với **mọi** dãy điểm tiến tới $(x_0, y_0)$. Để chứng minh **tồn tại giới hạn**, dùng nguyên lý kẹp hoặc đổi biến/tọa độ cực. Để chứng minh **không tồn tại giới hạn**, chỉ cần chọn 2 phương tiếp cận khác nhau (ví dụ $y = kx$ hoặc $x = ky^3$) cho hai giới hạn khác nhau.",
+          "keyFormulasLaTeX": [
+            "\\lim_{(x,y) \\to (x_0, y_0)} f(x, y) = f(x_0, y_0) \\quad (\\text{Liên tục tại } M_0)",
+            "0 \\le |f(x,y) - l| \\le g(x,y) \\to 0 \\implies \\lim_{(x,y) \\to M_0} f(x,y) = l"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Chứng minh không tồn tại giới hạn $\\lim_{(x,y) \\to (0,0)} \\frac{x^2}{x^2 + y^2}$.",
+              "stepsLaTeX": [
+                "Cho $(x,y) \\to (0,0)$ dọc theo đường thẳng $y = kx$ ($x \\ne 0$).",
+                "Khi đó $\\lim_{x \\to 0} \\frac{x^2}{x^2 + k^2 x^2} = \\frac{1}{1 + k^2}$, phụ thuộc vào hệ số góc $k$.",
+                "Do các phương khác nhau cho giá trị giới hạn khác nhau nên giới hạn không tồn tại."
+              ],
+              "finalAnswerLaTeX": "Không tồn tại giới hạn tại $(0,0)$."
+            },
+            {
+              "problemLaTeX": "Tính $L = \\lim_{(x,y) \\to (0,0)} \\frac{x^4}{x^2 + y^2}$.",
+              "stepsLaTeX": [
+                "Ta có đánh giá: $0 \\le \\frac{x^4}{x^2 + y^2} \\le \\frac{x^4}{x^2} = x^2$.",
+                "Khi $(x, y) \\to (0, 0)$ thì $x^2 \\to 0$. Theo nguyên lý giới hạn kẹp suy ra $L = 0$."
+              ],
+              "finalAnswerLaTeX": "$L = 0$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Thử vài đường thẳng $y = kx$ đều ra cùng một số rồi vội kết luận giới hạn tồn tại (có thể vẫn khác nhau theo đường cong parabol $y = kx^2$)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Lý thuyết tuần 9 (Hàm nhiều biến), trang 1–2",
+              "fileName": "GT1 - Chương 3 - Lý thuyết tuần 9 - Giới hạn_liên tục hàm nhiều biến.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "Bài tập 1: Xét giới hạn x²/(x²+y²) theo phương y = kx và x⁴/(x²+y²) bằng nguyên lý kẹp."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-3.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Để chứng minh $\\lim_{(x,y)\\to(0,0)} \\frac{xy}{x^2 + y^2}$ không tồn tại, cách làm ngắn nhất là gì?",
+              "optionsLaTeX": ["Xét theo đường thẳng $y = kx$ thấy giới hạn bằng $\\frac{k}{1+k^2}$ phụ thuộc $k$", "Dùng nguyên lý kẹp với $x^2$", "Thay trực tiếp $x = 0, y = 0$", "Lấy đạo hàm riêng theo $x$"],
+              "hintLaTeX": "Thay $y = kx$ vào phân thức và rút gọn $x^2$.",
+              "correctAnswerLaTeX": "Xét theo đường thẳng $y = kx$ thấy giới hạn bằng $\\frac{k}{1+k^2}$ phụ thuộc $k$",
+              "explanationLaTeX": "Theo $y = kx$, biểu thức bằng $\\frac{k}{1+k^2}$ thay đổi theo $k$ nên không có giới hạn duy nhất."
+            },
+            {
+              "id": "q-gt1-3.1-2",
+              "type": "mcq",
+              "promptLaTeX": "Tính $\\lim_{(x,y) \\to (0,0)} \\frac{\\sin(x + y^2)}{\\ln(1 + x + y^2)}$.",
+              "optionsLaTeX": ["$1$", "$0$", "$2$", "Không tồn tại"],
+              "hintLaTeX": "Đặt $t = x + y^2 \\to 0$ rồi dùng VCB tương đương một biến.",
+              "correctAnswerLaTeX": "$1$",
+              "explanationLaTeX": "Đặt $t = x + y^2 \\to 0$, ta có $\\lim_{t \\to 0} \\frac{\\sin t}{\\ln(1+t)} = \\lim_{t \\to 0} \\frac{t}{t} = 1$."
+            },
+            {
+              "id": "q-gt1-3.1-3",
+              "type": "true_false",
+              "promptLaTeX": "Nếu $\\lim_{x\\to 0} f(x, kx) = 0$ với mọi đường thẳng $y = kx$, thì chắc chắn tồn tại $\\lim_{(x,y)\\to(0,0)} f(x,y) = 0$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Thử nghĩ đến hàm $f(x,y) = \\frac{x^2 y}{x^4 + y^2}$ khi tiếp cận theo đường cong $y = x^2$.",
+              "correctAnswerLaTeX": "Sai",
+              "explanationLaTeX": "Tiếp cận theo mọi đường thẳng chỉ là điều kiện cần, chưa đủ — có thể tồn tại đường cong cho giới hạn khác."
+            }
+          ]
+        },
+        {
+          "id": "gt1-3.2",
+          "code": "3.2",
+          "title": "Đạo hàm riêng, vi phân toàn phần, hàm hợp và hàm ẩn",
+          "estimatedMinutes": 45,
+          "prerequisites": ["gt1-3.1", "gt1-1.3"],
+          "sourcePages": [1, 2, 3],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Khi tính **đạo hàm riêng** theo một biến, xem các biến còn lại là hằng số. Nếu các đạo hàm riêng liên tục tại $M_0$ thì hàm khả vi và có **vi phân toàn phần** $dz = f'_x\\,dx + f'_y\\,dy$, vi phân cấp hai $d^2z = f''_{xx}dx^2 + 2f''_{xy}dx\\,dy + f''_{yy}dy^2$ (với $f''_{xy} = f''_{yx}$ theo định lý Schwarz). Với **hàm ẩn** $F(x,y)=0$ ($F'_y \\ne 0$), ta có $y'(x) = -\\frac{F'_x}{F'_y}$.",
+          "keyFormulasLaTeX": [
+            "dz = \\frac{\\partial f}{\\partial x}\\,dx + \\frac{\\partial f}{\\partial y}\\,dy",
+            "d^2 z = f''_{xx}\\,dx^2 + 2 f''_{xy}\\,dx\\,dy + f''_{yy}\\,dy^2",
+            "F(x, y) = 0 \\implies y'(x) = -\\frac{F'_x}{F'_y}, \\qquad F(x, y, z) = 0 \\implies z'_x = -\\frac{F'_x}{F'_z}"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính các đạo hàm riêng cấp 1 của hàm số $z = y^2 \\sin\\left(\\frac{x}{y}\\right)$ ($y \\ne 0$).",
+              "stepsLaTeX": [
+                "Coi $y$ là hằng số, lấy đạo hàm theo $x$: $z'_x = y^2 \\cos\\left(\\frac{x}{y}\\right) \\cdot \\frac{1}{y} = y\\cos\\left(\\frac{x}{y}\\right)$.",
+                "Coi $x$ là hằng số, dùng quy tắc tích theo $y$: $z'_y = 2y\\sin\\left(\\frac{x}{y}\\right) + y^2\\cos\\left(\\frac{x}{y}\\right)\\cdot\\left(-\\frac{x}{y^2}\\right)$."
+              ],
+              "finalAnswerLaTeX": "$z'_x = y\\cos\\frac{x}{y}$; $z'_y = 2y\\sin\\frac{x}{y} - x\\cos\\frac{x}{y}$"
+            },
+            {
+              "problemLaTeX": "Cho phương trình hàm ẩn $x^2 + y^2 + xy - 3 = 0$. Tính $y'(x)$ tại điểm $(1, 1)$.",
+              "stepsLaTeX": [
+                "Đặt $F(x,y) = x^2 + y^2 + xy - 3$. Tính $F'_x = 2x + y$ và $F'_y = 2y + x$.",
+                "Tại $(1,1)$: $F'_x(1,1) = 3$ và $F'_y(1,1) = 3 \\ne 0$.",
+                "Áp dụng công thức hàm ẩn: $y'(1) = -\\frac{F'_x(1,1)}{F'_y(1,1)} = -\\frac{3}{3} = -1$."
+              ],
+              "finalAnswerLaTeX": "$y'(1) = -1$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên dấu trừ trong công thức đạo hàm hàm ẩn $y' = -\\frac{F'_x}{F'_y}$.",
+            "Viết sai hệ số $2$ của số hạng hỗn hợp $2 f''_{xy}\\,dx\\,dy$ trong vi phân toàn phần cấp 2."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Lý thuyết tuần 10 (Đạo hàm riêng & Vi phân), trang 1–3",
+              "fileName": "GT1 - Chương 3 - Lý thuyết tuần 10 - Đạo hàm_ vi phân hàm hiều biến.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "Định nghĩa đạo hàm riêng, Vi phân toàn phần dz = f'_x dx + f'_y dy, Hàm hợp, Hàm ẩn y' = -F'_x/F'_y và vi phân cấp cao."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-3.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Cho hàm $z = x^3 y + 2y^2$. Đạo hàm riêng $z'_x$ bằng biểu thức nào?",
+              "optionsLaTeX": ["$3x^2 y$", "$3x^2 y + 4y$", "$x^3 + 4y$", "$3x^2$"],
+              "hintLaTeX": "Khi lấy đạo hàm riêng theo $x$, xem $y$ là hằng số (nên đạo hàm của $2y^2$ bằng $0$).",
+              "correctAnswerLaTeX": "$3x^2 y$",
+              "explanationLaTeX": "Xem $y$ là hằng số: $(x^3 y)'_x = 3x^2 y$ và $(2y^2)'_x = 0$."
+            },
+            {
+              "id": "q-gt1-3.2-2",
+              "type": "mcq",
+              "promptLaTeX": "Với phương trình hàm ẩn $F(x, y) = 0$ ($F'_y \\ne 0$), công thức tính $y'(x)$ là gì?",
+              "optionsLaTeX": ["$-\\frac{F'_x}{F'_y}$", "$\\frac{F'_x}{F'_y}$", "$-\\frac{F'_y}{F'_x}$", "$\\frac{F'_y}{F'_x}$"],
+              "hintLaTeX": "Lấy vi phân toàn phần $F'_x\\,dx + F'_y\\,dy = 0$ rồi rút tỷ số $\\frac{dy}{dx}$.",
+              "correctAnswerLaTeX": "$-\\frac{F'_x}{F'_y}$",
+              "explanationLaTeX": "Từ $F'_x\\,dx + F'_y\\,dy = 0 \\implies y'(x) = \\frac{dy}{dx} = -\\frac{F'_x}{F'_y}$."
+            },
+            {
+              "id": "q-gt1-3.2-3",
+              "type": "true_false",
+              "promptLaTeX": "Đối với hàm hai biến, chỉ cần tồn tại cả hai đạo hàm riêng $f'_x(M_0)$ và $f'_y(M_0)$ là đủ kết luận hàm khả vi tại $M_0$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Xem lại mục II (Vi phân toàn phần) trong Lý thuyết tuần 10.",
+              "correctAnswerLaTeX": "Sai",
+              "explanationLaTeX": "Sự tồn tại đạo hàm riêng là chưa đủ để hàm nhiều biến khả vi; cần thêm điều kiện các đạo hàm riêng liên tục tại $M_0$."
+            }
+          ]
+        },
+        {
+          "id": "gt1-3.3",
+          "code": "3.3",
+          "title": "Cực trị tự do của hàm nhiều biến",
+          "estimatedMinutes": 35,
+          "prerequisites": ["gt1-3.2"],
+          "sourcePages": [1, 2],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Quy trình tìm **cực trị tự do** của hàm $z = f(x, y)$: **(1)** Giải hệ phương trình điểm dừng $\\begin{cases} f'_x(x,y) = 0 \\\\ f'_y(x,y) = 0 \\end{cases}$; **(2)** Tại mỗi điểm dừng $M_0$, tính $A = f''_{xx}(M_0)$, $B = f''_{xy}(M_0)$, $C = f''_{yy}(M_0)$ và xét biệt thức $\\Delta = B^2 - AC$ (hoặc $AC - B^2$). Nếu $B^2 - AC < 0$: cực tiểu khi $A > 0$, cực đại khi $A < 0$; nếu $B^2 - AC > 0$: không là cực trị (điểm yên ngựa); nếu $B^2 - AC = 0$: xét trực tiếp theo định nghĩa.",
+          "keyFormulasLaTeX": [
+            "\\begin{cases} f'_x(x_0, y_0) = 0 \\\\ f'_y(x_0, y_0) = 0 \\end{cases}",
+            "\\Delta = B^2 - AC \\quad \\text{với } A = f''_{xx}(M_0), \\; B = f''_{xy}(M_0), \\; C = f''_{yy}(M_0)",
+            "\\Delta < 0 \\text{ và } A > 0 \\implies \\text{Cực tiểu}; \\qquad \\Delta < 0 \\text{ và } A < 0 \\implies \\text{Cực đại}"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tìm cực trị tự do của hàm số $z = 4x^3 + 6x^2 - 4xy - y^2 - 8x + 2$.",
+              "stepsLaTeX": [
+                "Giải hệ điểm dừng: $\\begin{cases} z'_x = 12x^2 + 12x - 4y - 8 = 0 \\\\ z'_y = -4x - 2y = 0 \\end{cases} \\implies y = -2x$, thu được $M\\left(\\frac{1}{3}, -\\frac{2}{3}\\right)$ và $N(-2, 4)$.",
+                "Tính đạo hàm cấp hai: $z''_{xx} = 24x + 12$, $z''_{xy} = -4$, $z''_{yy} = -2$.",
+                "Tại $M\\left(\\frac{1}{3}, -\\frac{2}{3}\\right)$: $A = 20, B = -4, C = -2 \\implies B^2 - AC = 16 + 40 = 56 > 0$ (không phải cực trị).",
+                "Tại $N(-2, 4)$: $A = -36 < 0, B = -4, C = -2 \\implies B^2 - AC = 16 - 72 = -56 < 0 \\implies N(-2, 4)$ là điểm cực đại."
+              ],
+              "finalAnswerLaTeX": "Hàm đạt cực đại tại $N(-2, 4)$; $M\\left(\\frac{1}{3}, -\\frac{2}{3}\\right)$ không phải cực trị."
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm dấu của tiêu chuẩn giữa $\\Delta = B^2 - AC < 0$ và $D = AC - B^2 > 0$.",
+            "Kết luận vội điểm dừng là cực trị khi $B^2 - AC = 0$ mà chưa kiểm tra dấu của $f(M) - f(M_0)$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Lý thuyết tuần 11 (Cực trị hàm nhiều biến), trang 1–2",
+              "fileName": "GT1 - Chương 3 - Lý thuyết tuần 11 - Cực trị hàm nhiều biến.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "Điều kiện cần và đủ cho cực trị tự do theo Δ = B² - AC và Ví dụ 1a: z = 4x³ + 6x² - 4xy - y² - 8x + 2."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-3.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Tại điểm dừng $M_0$ có $A = 6, B = 0, C = 8$. Kết luận nào đúng?",
+              "optionsLaTeX": ["$M_0$ là điểm cực tiểu", "$M_0$ là điểm cực đại", "$M_0$ không phải cực trị", "Chưa đủ dữ kiện kết luận"],
+              "hintLaTeX": "Tính $\\Delta = B^2 - AC$ rồi kiểm tra dấu của $A$.",
+              "correctAnswerLaTeX": "$M_0$ là điểm cực tiểu",
+              "explanationLaTeX": "$\\Delta = 0^2 - 6 \\cdot 8 = -48 < 0$ và $A = 6 > 0$ nên $M_0$ là điểm cực tiểu ngặt."
+            },
+            {
+              "id": "q-gt1-3.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Tại điểm dừng $M_0$ có $A = 2, B = 3, C = 1$. Điểm $M_0$ là gì?",
+              "optionsLaTeX": ["Không phải điểm cực trị", "Điểm cực tiểu", "Điểm cực đại", "Điểm gián đoạn"],
+              "hintLaTeX": "Tính $B^2 - AC$ và xem nó dương hay âm.",
+              "correctAnswerLaTeX": "Không phải điểm cực trị",
+              "explanationLaTeX": "$B^2 - AC = 9 - 2 = 7 > 0$ nên $M_0$ không phải điểm cực trị."
+            },
+            {
+              "id": "q-gt1-3.3-3",
+              "type": "fill_blank",
+              "promptLaTeX": "Tìm hoành độ $x_0$ của điểm dừng duy nhất của hàm $z = x^2 + y^2 - 6x + 4y + 1$.",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Giải phương trình $z'_x = 0$.",
+              "correctAnswerLaTeX": "3",
+              "explanationLaTeX": "$z'_x = 2x - 6 = 0 \\implies x_0 = 3$."
+            }
+          ]
+        },
+        {
+          "id": "gt1-3.4",
+          "code": "3.4",
+          "title": "Cực trị có điều kiện và phương pháp nhân tử Lagrange",
+          "estimatedMinutes": 40,
+          "prerequisites": ["gt1-3.3"],
+          "sourcePages": [2, 3],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Để tìm **cực trị của hàm $f(x, y)$ với điều kiện ràng buộc $\\varphi(x, y) = 0$**, lập **hàm Lagrange** $L(x, y, \\lambda) = f(x, y) + \\lambda\\varphi(x, y)$. Giải hệ 3 phương trình $L'_x = 0, L'_y = 0, L'_\\lambda = 0$ để tìm điểm dừng $(x_0, y_0, \\lambda_0)$. Sau đó xét dấu của vi phân cấp hai $d^2L(x_0, y_0, \\lambda_0)$ với điều kiện vi phân ràng buộc $\\varphi'_x\\,dx + \\varphi'_y\\,dy = 0$: nếu $d^2L > 0$ là cực tiểu, nếu $d^2L < 0$ là cực đại có điều kiện.",
+          "keyFormulasLaTeX": [
+            "L(x, y, \\lambda) = f(x, y) + \\lambda \\varphi(x, y)",
+            "\\begin{cases} L'_x = 0 \\\\ L'_y = 0 \\\\ \\varphi(x, y) = 0 \\end{cases}",
+            "d^2 L = L''_{xx}\\,dx^2 + 2 L''_{xy}\\,dx\\,dy + L''_{yy}\\,dy^2 \\quad \\text{với } \\varphi'_x\\,dx + \\varphi'_y\\,dy = 0"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tìm cực trị của hàm $z = x^2 + y^2$ với điều kiện $3x - 4y = 5$.",
+              "stepsLaTeX": [
+                "Lập hàm Lagrange: $L(x, y, \\lambda) = x^2 + y^2 + \\lambda(3x - 4y - 5)$.",
+                "Giải hệ: $\\begin{cases} 2x + 3\\lambda = 0 \\\\ 2y - 4\\lambda = 0 \\\\ 3x - 4y - 5 = 0 \\end{cases} \\implies x = \\frac{3}{5}, \\; y = -\\frac{4}{5}, \\; \\lambda = -\\frac{2}{5}$.",
+                "Tính vi phân cấp 2 tại $M\\left(\\frac{3}{5}, -\\frac{4}{5}\\right)$: $d^2 L = 2\\,dx^2 + 2\\,dy^2 > 0$ với mọi $(dx, dy) \\ne (0,0)$."
+              ],
+              "finalAnswerLaTeX": "Hàm đạt cực tiểu có điều kiện tại $M\\left(\\frac{3}{5}, -\\frac{4}{5}\\right)$ với $z_{\\min} = 1$."
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên thế ràng buộc vi phân $\\varphi'_x\\,dx + \\varphi'_y\\,dy = 0$ vào biểu thức $d^2L$ khi $L''_{xx}, L''_{yy}$ không cùng dấu.",
+            "Chưa biến đổi điều kiện về dạng chuẩn $\\varphi(x,y) = 0$ trước khi lập hàm Lagrange."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Lý thuyết tuần 11 (Cực trị có điều kiện), trang 2–3",
+              "fileName": "GT1 - Chương 3 - Lý thuyết tuần 11 - Cực trị hàm nhiều biến.pdf",
+              "pageNumber": 3,
+              "scope": "shared",
+              "excerpt": "Ví dụ 2: Tìm cực trị có điều kiện z = x² + y² với điều kiện 3x - 4y = 5 bằng hàm Lagrange."
+            },
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Giải tích 1 · Giải đề cương Ch.3, trang 18",
+              "fileName": "Giải tích 1 - Chương 3 - Giải đề cương.pdf",
+              "pageNumber": 18,
+              "scope": "shared",
+              "excerpt": "Ứng dụng phương pháp nhân tử Lagrange tìm giá trị lớn nhất, nhỏ nhất trên miền đóng."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-gt1-3.4-1",
+              "type": "mcq",
+              "promptLaTeX": "Khi tìm cực trị của $f(x,y)$ với điều kiện $g(x,y) = c$, hàm Lagrange được lập đúng là gì?",
+              "optionsLaTeX": ["$L(x,y,\\lambda) = f(x,y) + \\lambda(g(x,y) - c)$", "$L(x,y,\\lambda) = f(x,y) \\cdot g(x,y)$", "$L(x,y,\\lambda) = f(x,y) + g(x,y)$", "$L(x,y,\\lambda) = \\lambda f(x,y) - c$"],
+              "hintLaTeX": "Đưa ràng buộc về dạng $\\varphi(x,y) = g(x,y) - c = 0$ rồi cộng $\\lambda\\varphi(x,y)$ vào hàm mục tiêu.",
+              "correctAnswerLaTeX": "$L(x,y,\\lambda) = f(x,y) + \\lambda(g(x,y) - c)$",
+              "explanationLaTeX": "Hàm Lagrange chuẩn có dạng $L = f(x,y) + \\lambda\\varphi(x,y)$ với $\\varphi(x,y) = g(x,y) - c$."
+            },
+            {
+              "id": "q-gt1-3.4-2",
+              "type": "mcq",
+              "promptLaTeX": "Giá trị cực tiểu của $z = x^2 + y^2$ với điều kiện $3x - 4y = 5$ là bao nhiêu?",
+              "optionsLaTeX": ["$1$", "$5$", "$\\frac{1}{5}$", "$25$"],
+              "hintLaTeX": "Từ Ví dụ 2 (trang 3), thay điểm cực tiểu $\\left(\\frac{3}{5}, -\\frac{4}{5}\\right)$ vào $x^2 + y^2$.",
+              "correctAnswerLaTeX": "$1$",
+              "explanationLaTeX": "$z_{\\min} = \\left(\\frac{3}{5}\\right)^2 + \\left(-\\frac{4}{5}\\right)^2 = \\frac{9 + 16}{25} = 1$."
+            },
+            {
+              "id": "q-gt1-3.4-3",
+              "type": "true_false",
+              "promptLaTeX": "Nếu $d^2L(x_0, y_0, \\lambda_0) < 0$ với mọi $(dx, dy) \\ne (0,0)$ thỏa mãn điều kiện vi phân ràng buộc, thì $(x_0, y_0)$ là điểm cực đại có điều kiện.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Nhớ quy tắc dấu vi phân cấp hai $d^2L$: âm là cực đại, dương là cực tiểu.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Theo điều kiện đủ của cực trị có điều kiện, $d^2L < 0$ trên không gian tiếp tuyến cho cực đại có điều kiện."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

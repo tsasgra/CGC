@@ -1,0 +1,1140 @@
+{
+  "id": "11111111-1111-4111-8111-111111111102",
+  "code": "DS",
+  "title": "Đại số",
+  "symbol": "Σ",
+  "accentColor": "#7C3AED",
+  "subject": "Toán đại cương",
+  "description": "Đại số tuyến tính (MI1141 — HUST): Logic–Tập hợp–Số phức, Ma trận–Định thức–Hệ PTTT, Không gian véc tơ, Ánh xạ tuyến tính, Dạng toàn phương & Không gian Euclid.",
+  "pdfUrl": "https://storage.miulearn.local/shared-pdfs/dai-so.pdf",
+  "storagePath": "shared-pdfs/dai-so.pdf",
+  "chapters": [
+    {
+      "id": "ds-ch1",
+      "code": "1",
+      "title": "Chương 1. Tập hợp, Logic, Ánh xạ và Số phức",
+      "order": 1,
+      "topics": [
+        {
+          "id": "ds-1.1",
+          "code": "1.1",
+          "title": "Mệnh đề logic, bảng chân lý và tương đương logic",
+          "estimatedMinutes": 30,
+          "prerequisites": [],
+          "sourcePages": [1, 2, 3],
+          "isExamFocus": false,
+          "summaryMarkdownLaTeX": "Mệnh đề logic nhận một trong hai giá trị chân lý $1$ (Đúng) hoặc $0$ (Sai). Các phép toán cơ bản gồm phủ định $\\overline{A}$, hội $A \\wedge B$, tuyển $A \\vee B$, kéo theo $A \\to B \\equiv \\overline{A} \\vee B$ và tương đương $A \\leftrightarrow B$. Sử dụng **bảng giá trị chân lý** hoặc **các luật logic** (De Morgan, phân phối, phản chứng) để chứng minh hai biểu thức tương đương logic.",
+          "keyFormulasLaTeX": [
+            "A \\to B \\iff \\overline{A} \\vee B",
+            "\\overline{A \\wedge B} \\iff \\overline{A} \\vee \\overline{B}, \\qquad \\overline{A \\vee B} \\iff \\overline{A} \\wedge \\overline{B}",
+            "\\overline{\\forall x \\in X, P(x)} \\iff \\exists x \\in X, \\overline{P(x)}"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Chứng minh hai mệnh đề $(p \\to q) \\to q$ và $p \\vee q$ tương đương logic.",
+              "stepsLaTeX": [
+                "Áp dụng $A \\to B \\equiv \\overline{A} \\vee B$ hai lần: $(p \\to q) \\to q \\equiv \\overline{(\\overline{p} \\vee q)} \\vee q$.",
+                "Áp dụng luật De Morgan: $(p \\wedge \\overline{q}) \\vee q \\equiv (p \\vee q) \\wedge (\\overline{q} \\vee q)$.",
+                "Vì $\\overline{q} \\vee q \\equiv 1$, thu được $(p \\vee q) \\wedge 1 \\equiv p \\vee q$."
+              ],
+              "finalAnswerLaTeX": "$(p \\to q) \\to q \\iff p \\vee q$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm rằng khi $A$ sai thì $A \\to B$ sai (thực tế $0 \\to 0$ và $0 \\to 1$ đều có giá trị chân lý bằng $1$).",
+            "Quên đổi lượng từ $\\forall \\leftrightarrow \\exists$ khi phủ định hàm mệnh đề."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài tập phân dạng Ch.1, trang 1–3",
+              "fileName": "Đại số - Chương 1 - Bài tập phân dạng.pdf",
+              "pageNumber": 2,
+              "scope": "shared",
+              "excerpt": "Câu 4: Chứng minh (p → q) → q và p ∨ q là tương đương logic bằng các luật logic."
+            },
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Tổng hợp hệ thống phép toán mệnh đề, luật De Morgan và phủ định lượng từ."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-1.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Mệnh đề \"Nếu $2020$ là số lẻ thì nó chia hết cho $3$\" có giá trị chân lý là gì?",
+              "optionsLaTeX": ["Đúng ($1$)", "Sai ($0$)", "Không phải mệnh đề", "Phụ thuộc vào giả thiết"],
+              "hintLaTeX": "Xác định giá trị chân lý của giả thiết $A$ và kết luận $B$ trong $A \\to B$.",
+              "correctAnswerLaTeX": "Đúng ($1$)",
+              "explanationLaTeX": "Cả $A$ và $B$ đều sai ($0$), mà $0 \\to 0$ có giá trị chân lý là $1$ (Đúng)."
+            },
+            {
+              "id": "q-ds-1.1-2",
+              "type": "mcq",
+              "promptLaTeX": "Biểu thức nào sau đây tương đương logic với $A \\to B$?",
+              "optionsLaTeX": ["$\\overline{A} \\vee B$", "$A \\vee \\overline{B}$", "$\\overline{A} \\wedge B$", "$B \\to A$"],
+              "hintLaTeX": "Phép kéo theo $A \\to B$ chỉ sai khi $A$ đúng và $B$ sai.",
+              "correctAnswerLaTeX": "$\\overline{A} \\vee B$",
+              "explanationLaTeX": "Theo luật biến đổi kéo theo cơ bản: $A \\to B \\iff \\overline{A} \\vee B$."
+            },
+            {
+              "id": "q-ds-1.1-3",
+              "type": "true_false",
+              "promptLaTeX": "Phủ định của mệnh đề $\\forall x \\in \\mathbb{R},\\, x^2 \\ge 0$ là $\\exists x \\in \\mathbb{R},\\, x^2 < 0$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Khi phủ định cần đổi $\\forall$ thành $\\exists$ và phủ định vị từ $x^2 \\ge 0$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Phủ định của $\\forall$ là $\\exists$ và phủ định của $\\ge 0$ là $< 0$."
+            }
+          ]
+        },
+        {
+          "id": "ds-1.2",
+          "code": "1.2",
+          "title": "Ánh xạ: Đơn ánh, toàn ánh, song ánh và ánh xạ ngược",
+          "estimatedMinutes": 35,
+          "prerequisites": ["ds-1.1"],
+          "sourcePages": [6, 7, 8],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Cho ánh xạ $f: X \\to Y$. $f$ là **đơn ánh** nếu $f(x_1) = f(x_2) \\implies x_1 = x_2$; là **toàn ánh** nếu với mọi $y \\in Y$ tồn tại $x \\in X$ sao cho $f(x) = y$; là **song ánh** nếu vừa đơn ánh vừa toàn ánh. Ánh xạ $f$ có **ánh xạ ngược** $f^{-1}: Y \\to X$ khi và chỉ khi $f$ là song ánh.",
+          "keyFormulasLaTeX": [
+            "f \\text{ đơn ánh} \\iff \\forall x_1, x_2 \\in X: f(x_1) = f(x_2) \\implies x_1 = x_2",
+            "f \\text{ toàn ánh} \\iff f(X) = Y",
+            "(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Xét tính đơn ánh, toàn ánh của $f: \\mathbb{R} \\to \\mathbb{R}$, $f(x) = 2x - 3$ và tìm $f^{-1}$.",
+              "stepsLaTeX": [
+                "Đơn ánh: $f(x_1) = f(x_2) \\iff 2x_1 - 3 = 2x_2 - 3 \\implies x_1 = x_2$.",
+                "Toàn ánh: với mọi $y \\in \\mathbb{R}$, phương trình $2x - 3 = y$ có nghiệm $x = \\frac{y+3}{2} \\in \\mathbb{R}$.",
+                "Vậy $f$ là song ánh và $f^{-1}(y) = \\frac{y+3}{2}$."
+              ],
+              "finalAnswerLaTeX": "$f$ là song ánh; $f^{-1}(x) = \\frac{x+3}{2}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên kiểm tra tập nguồn và tập đích (cùng công thức $f(x) = x^2$ nhưng từ $\\mathbb{R} \\to \\mathbb{R}$ không đơn ánh, còn từ $[0, +\\infty) \\to [0, +\\infty)$ lại là song ánh)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài tập phân dạng Ch.1, trang 7",
+              "fileName": "Đại số - Chương 1 - Bài tập phân dạng.pdf",
+              "pageNumber": 7,
+              "scope": "shared",
+              "excerpt": "Các dạng bài tập kiểm tra đơn ánh, toàn ánh, song ánh và tìm tập ảnh/tập nghịch ảnh."
+            },
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Tóm tắt định nghĩa đơn ánh, toàn ánh, song ánh và công thức ánh xạ hợp ngược."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-1.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Ánh xạ $f: \\mathbb{R} \\to \\mathbb{R}$ xác định bởi $f(x) = x^2 + 1$ có tính chất nào?",
+              "optionsLaTeX": ["Không đơn ánh, không toàn ánh", "Đơn ánh nhưng không toàn ánh", "Toàn ánh nhưng không đơn ánh", "Song ánh"],
+              "hintLaTeX": "Thử $f(1)$ với $f(-1)$ và kiểm tra xem có $x$ nào để $f(x) = 0$ không.",
+              "correctAnswerLaTeX": "Không đơn ánh, không toàn ánh",
+              "explanationLaTeX": "$f(1) = f(-1) = 2$ nên không đơn ánh; $f(x) \\ge 1$ nên giá trị $0$ không có tạo ảnh (không toàn ánh)."
+            },
+            {
+              "id": "q-ds-1.2-2",
+              "type": "mcq",
+              "promptLaTeX": "Ánh xạ $f: X \\to Y$ có ánh xạ ngược $f^{-1}: Y \\to X$ khi và chỉ khi nào?",
+              "optionsLaTeX": ["$f$ là song ánh", "$f$ chỉ cần đơn ánh", "$f$ chỉ cần toàn ánh", "$X = Y$"],
+              "hintLaTeX": "Mỗi phần tử $y \\in Y$ phải có duy nhất một tạo ảnh $x \\in X$.",
+              "correctAnswerLaTeX": "$f$ là song ánh",
+              "explanationLaTeX": "Điều kiện cần và đủ để tồn tại ánh xạ ngược là $f$ vừa đơn ánh vừa toàn ánh (song ánh)."
+            },
+            {
+              "id": "q-ds-1.2-3",
+              "type": "true_false",
+              "promptLaTeX": "Nếu $f, g$ đều là song ánh thì $(g \\circ f)^{-1} = g^{-1} \\circ f^{-1}$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Chú ý thứ tự đảo ngược khi lấy nghịch đảo của phép hợp thành.",
+              "correctAnswerLaTeX": "Sai",
+              "explanationLaTeX": "Công thức đúng phải đảo thứ tự: $(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$."
+            }
+          ]
+        },
+        {
+          "id": "ds-1.3",
+          "code": "1.3",
+          "title": "Số phức, dạng lượng giác và công thức Moivre",
+          "estimatedMinutes": 35,
+          "prerequisites": ["ds-1.2"],
+          "sourcePages": [12, 13, 14, 15],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Số phức $z = a + bi$ ($i^2 = -1$) có mô-đun $r = |z| = \\sqrt{a^2 + b^2}$ và argument $\\varphi$, viết dưới **dạng lượng giác** $z = r(\\cos\\varphi + i\\sin\\varphi)$. **Công thức Moivre** giúp tính nhanh lũy thừa bậc cao và khai căn bậc $n$ của số phức (luôn có đúng $n$ căn bậc $n$ phân biệt khi $z \\ne 0$).",
+          "keyFormulasLaTeX": [
+            "z = r(\\cos\\varphi + i\\sin\\varphi) \\implies z^n = r^n(\\cos n\\varphi + i\\sin n\\varphi)",
+            "\\sqrt[n]{z} = \\sqrt[n]{r}\\left(\\cos\\frac{\\varphi + 2k\\pi}{n} + i\\sin\\frac{\\varphi + 2k\\pi}{n}\\right), \\quad k = 0, 1, \\dots, n-1"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính $z = (1 + i)^8$ bằng công thức Moivre.",
+              "stepsLaTeX": [
+                "Chuyển sang dạng lượng giác: $1 + i = \\sqrt{2}\\left(\\cos\\frac{\\pi}{4} + i\\sin\\frac{\\pi}{4}\\right)$.",
+                "Áp dụng Moivre: $(1 + i)^8 = (\\sqrt{2})^8\\left(\\cos 2\\pi + i\\sin 2\\pi\\right) = 16(1 + 0i) = 16$."
+              ],
+              "finalAnswerLaTeX": "$(1 + i)^8 = 16$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Xác định sai góc phần tư của argument $\\varphi$ khi phần thực $a < 0$.",
+            "Bỏ sót nghiệm khi khai căn bậc $n$ (phải chạy đủ $k = 0, 1, \\dots, n-1$)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài tập phân dạng Ch.1, trang 13–15",
+              "fileName": "Đại số - Chương 1 - Bài tập phân dạng.pdf",
+              "pageNumber": 13,
+              "scope": "shared",
+              "excerpt": "Bài tập dạng lượng giác số phức, công thức Moivre và giải phương trình bậc cao trên trường số phức."
+            },
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Tóm tắt công thức Moivre và khai căn bậc n số phức."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-1.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Mô-đun của số phức $z = 3 - 4i$ bằng bao nhiêu?",
+              "optionsLaTeX": ["$5$", "$7$", "$25$", "$1$"],
+              "hintLaTeX": "Áp dụng $|a + bi| = \\sqrt{a^2 + b^2}$.",
+              "correctAnswerLaTeX": "$5$",
+              "explanationLaTeX": "$|3 - 4i| = \\sqrt{3^2 + (-4)^2} = \\sqrt{25} = 5$."
+            },
+            {
+              "id": "q-ds-1.3-2",
+              "type": "fill_blank",
+              "promptLaTeX": "Tính giá trị của $(1 + i)^8$ (nhập một số nguyên).",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Viết $1 + i = \\sqrt{2}(\\cos\\frac{\\pi}{4} + i\\sin\\frac{\\pi}{4})$ rồi áp dụng công thức Moivre.",
+              "correctAnswerLaTeX": "16",
+              "explanationLaTeX": "$(1+i)^8 = (\\sqrt{2})^8 (\\cos 2\\pi + i\\sin 2\\pi) = 16$."
+            },
+            {
+              "id": "q-ds-1.3-3",
+              "type": "mcq",
+              "promptLaTeX": "Phương trình $z^4 = 16$ có bao nhiêu nghiệm phân biệt trên tập số phức $\\mathbb{C}$?",
+              "optionsLaTeX": ["$4$", "$2$", "$1$", "$8$"],
+              "hintLaTeX": "Mọi số phức khác $0$ luôn có đúng $n$ căn bậc $n$ phân biệt.",
+              "correctAnswerLaTeX": "$4$",
+              "explanationLaTeX": "Có đúng 4 nghiệm là $2, -2, 2i, -2i$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-ch2",
+      "code": "2",
+      "title": "Chương 2. Ma trận, Định thức và Hệ phương trình tuyến tính",
+      "order": 2,
+      "topics": [
+        {
+          "id": "ds-2.1",
+          "code": "2.1",
+          "title": "Ma trận, các phép toán và ma trận nghịch đảo",
+          "estimatedMinutes": 40,
+          "prerequisites": [],
+          "sourcePages": [1, 2, 3],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Phép nhân ma trận $AB$ thực hiện được khi số cột của $A$ bằng số hàng của $B$ và **không có tính giao hoán** ($AB \\ne BA$ nói chung). Ma trận vuông $A$ khả nghịch khi và chỉ khi $\\det(A) \\ne 0$. Tìm $A^{-1}$ bằng công thức phần bù đại số $A^{-1} = \\frac{1}{\\det A} A^*$ hoặc biến đổi sơ cấp $[A \\mid I] \\to [I \\mid A^{-1}]$.",
+          "keyFormulasLaTeX": [
+            "(AB)^T = B^T A^T, \\qquad (AB)^{-1} = B^{-1} A^{-1}",
+            "A^{-1} = \\frac{1}{\\det(A)} A^* \\quad (\\det A \\ne 0)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Cho $A = \\begin{pmatrix} 1 & 3 \\\\ -1 & 2 \\end{pmatrix}$. Tính $F = A^2 - 3A$.",
+              "stepsLaTeX": [
+                "Tính $A^2 = \\begin{pmatrix} 1 & 3 \\\\ -1 & 2 \\end{pmatrix}\\begin{pmatrix} 1 & 3 \\\\ -1 & 2 \\end{pmatrix} = \\begin{pmatrix} -2 & 9 \\\\ -3 & 1 \\end{pmatrix}$.",
+                "Trừ $3A$: $F = \\begin{pmatrix} -2 & 9 \\\\ -3 & 1 \\end{pmatrix} - \\begin{pmatrix} 3 & 9 \\\\ -3 & 6 \\end{pmatrix} = \\begin{pmatrix} -5 & 0 \\\\ 0 & -5 \\end{pmatrix} = -5I_2$."
+              ],
+              "finalAnswerLaTeX": "$F = -5I_2$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm lẫn $(AB)^T = A^T B^T$ hoặc $(AB)^{-1} = A^{-1} B^{-1}$ (quên đảo thứ tự).",
+            "Áp dụng sai hằng đẳng thức $(A + B)^2 = A^2 + 2AB + B^2$ khi $AB \\ne BA$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài tập phân dạng Ch.2, trang 1–3",
+              "fileName": "Đại số - Chương 2 - Bài tập phân dạng.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "Câu 1–4: Phép toán ma trận, tính đa thức ma trận F = A² - 3A = -5E và quy nạp Aⁿ."
+            },
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Tóm tắt điều kiện khả nghịch và phương pháp Gauss–Jordan tìm ma trận nghịch đảo."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-2.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Cho $A$ cỡ $2 \\times 3$ và $B$ cỡ $3 \\times 4$. Ma trận tích $AB$ có kích thước nào?",
+              "optionsLaTeX": ["$2 \\times 4$", "$3 \\times 3$", "$4 \\times 2$", "Không nhân được"],
+              "hintLaTeX": "Nhân $(m \\times p)$ với $(p \\times n)$ cho kích thước $(m \\times n)$.",
+              "correctAnswerLaTeX": "$2 \\times 4$",
+              "explanationLaTeX": "Số cột của $A$ bằng số hàng của $B$ ($3 = 3$) nên tích $AB$ có cỡ $2 \\times 4$."
+            },
+            {
+              "id": "q-ds-2.1-2",
+              "type": "mcq",
+              "promptLaTeX": "Với hai ma trận vuông khả nghịch $A, B$ cùng cấp, đẳng thức nào luôn đúng?",
+              "optionsLaTeX": ["$(AB)^{-1} = B^{-1}A^{-1}$", "$(AB)^{-1} = A^{-1}B^{-1}$", "$(A+B)^{-1} = A^{-1}+B^{-1}$", "$AB = BA$"],
+              "hintLaTeX": "Nhân $(AB)$ với $B^{-1}A^{-1}$ để kiểm chứng.",
+              "correctAnswerLaTeX": "$(AB)^{-1} = B^{-1}A^{-1}$",
+              "explanationLaTeX": "$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$."
+            },
+            {
+              "id": "q-ds-2.1-3",
+              "type": "true_false",
+              "promptLaTeX": "Ma trận vuông $A$ khả nghịch khi và chỉ khi $\\det(A) \\ne 0$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Xem công thức $A^{-1} = \\frac{1}{\\det A} A^*$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Đây là điều kiện cần và đủ cơ bản để ma trận vuông có ma trận nghịch đảo."
+            }
+          ]
+        },
+        {
+          "id": "ds-2.2",
+          "code": "2.2",
+          "title": "Định thức và hạng của ma trận",
+          "estimatedMinutes": 40,
+          "prerequisites": ["ds-2.1"],
+          "sourcePages": [7, 8, 9, 10],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Định thức** $\\det(A)$ được tính nhanh bằng các phép biến đổi sơ cấp đưa về dạng tam giác kết hợp **khai triển Laplace** theo hàng/cột nhiều số $0$. Lưu ý tác động: đổi chỗ 2 hàng làm đổi dấu $\\det$; nhân 1 hàng với $k$ làm $\\det$ nhân $k$; cộng bội hàng này vào hàng khác giữ nguyên $\\det$. **Hạng của ma trận** $r(A)$ bằng số hàng khác $0$ của ma trận bậc thang tương đương.",
+          "keyFormulasLaTeX": [
+            "\\det(AB) = \\det(A)\\det(B), \\qquad \\det(kA) = k^n \\det(A) \\; (A \\in M_n)",
+            "\\det(A^T) = \\det(A), \\qquad \\det(A^{-1}) = \\frac{1}{\\det(A)}"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tính định thức $D = \\begin{vmatrix} 1 & 2 & 3 \\\\ 2 & 5 & 7 \\\\ 1 & 3 & 5 \\end{vmatrix}$.",
+              "stepsLaTeX": [
+                "Khử cột 1: $h_2 \\leftarrow h_2 - 2h_1$, $h_3 \\leftarrow h_3 - h_1$ thu được $\\begin{vmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 1 \\\\ 0 & 1 & 2 \\end{vmatrix}$.",
+                "Khử tiếp $h_3 \\leftarrow h_3 - h_2$ thu được ma trận tam giác trên $\\begin{vmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{vmatrix}$.",
+                "Định thức bằng tích các phần tử đường chéo chính: $D = 1 \\cdot 1 \\cdot 1 = 1$."
+              ],
+              "finalAnswerLaTeX": "$D = 1$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm $\\det(kA) = k\\det(A)$ thay vì đúng là $k^n\\det(A)$ với ma trận cấp $n$.",
+            "Quên đổi dấu định thức khi hoán vị hai hàng hoặc hai cột."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài tập phân dạng Ch.2, trang 8–10",
+              "fileName": "Đại số - Chương 2 - Bài tập phân dạng.pdf",
+              "pageNumber": 8,
+              "scope": "shared",
+              "excerpt": "Các phương pháp tính định thức cấp n, định thức Vandermonde và tìm hạng ma trận chứa tham số."
+            },
+            {
+              "sourceType": "ai_supplemented",
+              "sourceLabel": "Kiến thức bổ sung chuẩn chương trình (AI-generated)",
+              "fileName": "ai-supplemented",
+              "pageNumber": null,
+              "scope": "shared",
+              "excerpt": "Tổng hợp tính chất biến đổi sơ cấp của định thức và quy tắc xác định hạng ma trận."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-2.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Cho $A$ là ma trận vuông cấp $3$ có $\\det(A) = 2$. Tính $\\det(3A)$.",
+              "optionsLaTeX": ["$54$", "$6$", "$18$", "$27$"],
+              "hintLaTeX": "Dùng công thức $\\det(kA) = k^n \\det(A)$ với $n = 3, k = 3$.",
+              "correctAnswerLaTeX": "$54$",
+              "explanationLaTeX": "$\\det(3A) = 3^3 \\det(A) = 27 \\times 2 = 54$."
+            },
+            {
+              "id": "q-ds-2.2-2",
+              "type": "fill_blank",
+              "promptLaTeX": "Tính định thức của ma trận $A = \\begin{pmatrix} 4 & 2 \\\\ 1 & 3 \\end{pmatrix}$.",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Định thức cấp 2 bằng $ad - bc$.",
+              "correctAnswerLaTeX": "10",
+              "explanationLaTeX": "$\\det(A) = 4 \\cdot 3 - 2 \\cdot 1 = 10$."
+            },
+            {
+              "id": "q-ds-2.2-3",
+              "type": "true_false",
+              "promptLaTeX": "Cộng $3$ lần hàng 1 vào hàng 2 sẽ làm định thức tăng gấp $3$ lần.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Nhớ lại 3 phép biến đổi sơ cấp hàng ảnh hưởng thế nào đến giá trị định thức.",
+              "correctAnswerLaTeX": "Sai",
+              "explanationLaTeX": "Phép biến đổi $h_i \\leftarrow h_i + k h_j$ ($i \\ne j$) giữ nguyên giá trị định thức."
+            }
+          ]
+        },
+        {
+          "id": "ds-2.3",
+          "code": "2.3",
+          "title": "Hệ phương trình tuyến tính, Gauss và Kronecker–Capelli",
+          "estimatedMinutes": 40,
+          "prerequisites": ["ds-2.2"],
+          "sourcePages": [14, 15, 16, 17],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Xét hệ phương trình tuyến tính $AX = B$ với $n$ ẩn và ma trận mở rộng $\\overline{A} = [A \\mid B]$. **Định lý Kronecker–Capelli**: hệ có nghiệm khi và chỉ khi $r(A) = r(\\overline{A})$. Cụ thể: nếu $r(A) = r(\\overline{A}) = n$ hệ có **nghiệm duy nhất**; nếu $r(A) = r(\\overline{A}) < n$ hệ có **vô số nghiệm** phụ thuộc $n - r$ ẩn tự do; nếu $r(A) < r(\\overline{A})$ hệ **vô nghiệm**. Dùng **khử Gauss** đưa $\\overline{A}$ về dạng bậc thang để biện luận và giải.",
+          "keyFormulasLaTeX": [
+            "AX = B \\text{ có nghiệm} \\iff r(A) = r(\\overline{A})",
+            "\\text{Số ẩn tự do} = n - r(A), \\qquad \\det(A) \\ne 0 \\implies X_i = \\frac{D_i}{D} \\; (\\text{Cramer})"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Giải hệ phương trình $\\begin{cases} x + y + z = 6 \\\\ 2x - y + z = 3 \\\\ x + 2y - z = 2 \\end{cases}$ bằng phương pháp Gauss.",
+              "stepsLaTeX": [
+                "Lập ma trận mở rộng và khử $x$ ở hàng 2, 3: $h_2 \\leftarrow h_2 - 2h_1$, $h_3 \\leftarrow h_3 - h_1$ thu được $-3y - z = -9$ và $y - 2z = -4$.",
+                "Khử tiếp $y$ thu được $-7z = -21 \\implies z = 3$.",
+                "Thế ngược: $y = 2z - 4 = 2$, $x = 6 - y - z = 1$."
+              ],
+              "finalAnswerLaTeX": "$(x, y, z) = (1, 2, 3)$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Dùng công thức Cramer khi ma trận hệ số không vuông hoặc khi $\\det(A) = 0$.",
+            "Bỏ sót trường hợp tham số làm hệ số trụ bằng $0$ khi khử Gauss."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài tập phân dạng Ch.2, trang 15–18",
+              "fileName": "Đại số - Chương 2 - Bài tập phân dạng.pdf",
+              "pageNumber": 15,
+              "scope": "shared",
+              "excerpt": "Giải và biện luận hệ phương trình tuyến tính theo tham số m bằng phương pháp Gauss và định lý Kronecker–Capelli."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-2.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Hệ $AX = B$ gồm $4$ ẩn có $r(A) = r(\\overline{A}) = 2$. Kết luận nào đúng?",
+              "optionsLaTeX": ["Hệ có vô số nghiệm phụ thuộc $2$ ẩn tự do", "Hệ có nghiệm duy nhất", "Hệ vô nghiệm", "Hệ có vô số nghiệm phụ thuộc $4$ ẩn tự do"],
+              "hintLaTeX": "Số ẩn tự do bằng $n - r(A)$.",
+              "correctAnswerLaTeX": "Hệ có vô số nghiệm phụ thuộc $2$ ẩn tự do",
+              "explanationLaTeX": "Vì $r(A) = r(\\overline{A}) = 2 < 4$, hệ có vô số nghiệm với $4 - 2 = 2$ ẩn tự do."
+            },
+            {
+              "id": "q-ds-2.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Hệ phương trình tuyến tính thuần nhất $AX = 0$ với ma trận vuông $A$ có nghiệm không tầm thường khi và chỉ khi nào?",
+              "optionsLaTeX": ["$\\det(A) = 0$", "$\\det(A) \\ne 0$", "$r(A) = n$", "$A = I$"],
+              "hintLaTeX": "Hệ thuần nhất luôn có nghiệm tầm thường $X = 0$; muốn có thêm nghiệm khác cần $r(A) < n$.",
+              "correctAnswerLaTeX": "$\\det(A) = 0$",
+              "explanationLaTeX": "Hệ thuần nhất vuông có nghiệm không tầm thường khi và chỉ khi $r(A) < n \\iff \\det(A) = 0$."
+            },
+            {
+              "id": "q-ds-2.3-3",
+              "type": "true_false",
+              "promptLaTeX": "Hệ phương trình tuyến tính thuần nhất $AX = 0$ có thể vô nghiệm.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Thử thay véc tơ không $X = 0$ vào phương trình $AX = 0$.",
+              "correctAnswerLaTeX": "Sai",
+              "explanationLaTeX": "Hệ thuần nhất luôn có ít nhất một nghiệm là nghiệm tầm thường $X = 0$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-ch3",
+      "code": "3",
+      "title": "Chương 3. Không gian véc tơ",
+      "order": 3,
+      "topics": [
+        {
+          "id": "ds-3.1",
+          "code": "3.1",
+          "title": "Không gian véc tơ và không gian véc tơ con",
+          "estimatedMinutes": 35,
+          "prerequisites": ["ds-2.3"],
+          "sourcePages": [1, 2, 3],
+          "isExamFocus": false,
+          "summaryMarkdownLaTeX": "Tập $V$ cùng hai phép toán cộng và nhân vô hướng là **không gian véc tơ** nếu thỏa mãn đủ 8 tiên đề đại số và tính đóng. Tập con khác rỗng $W \\subset V$ là **không gian véc tơ con** khi và chỉ khi nó đóng với tổ hợp tuyến tính: $\\forall u, v \\in W, \\forall k, l \\in \\mathbb{R} \\implies ku + lv \\in W$ (chú ý luôn phải chứa véc tơ không $\\theta_V$).",
+          "keyFormulasLaTeX": [
+            "W \\le V \\iff W \\ne \\emptyset \\text{ và } \\forall u, v \\in W,\\; \\forall k, l \\in K: ku + lv \\in W"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Chứng minh $E = \\{(x_1, x_2, x_3) \\in \\mathbb{R}^3 \\mid 2x_1 - 5x_2 + 3x_3 = 0\\}$ là không gian véc tơ con của $\\mathbb{R}^3$.",
+              "stepsLaTeX": [
+                "Hiển nhiên $(0,0,0) \\in E$ nên $E \\ne \\emptyset$.",
+                "Lấy $u = (x_1,x_2,x_3), v = (y_1,y_2,y_3) \\in E$: $2(x_1+y_1) - 5(x_2+y_2) + 3(x_3+y_3) = 0 + 0 = 0 \\implies u + v \\in E$.",
+                "Với mọi $k \\in \\mathbb{R}$: $2(kx_1) - 5(kx_2) + 3(kx_3) = k(0) = 0 \\implies ku \\in E$."
+              ],
+              "finalAnswerLaTeX": "$E$ là không gian véc tơ con của $\\mathbb{R}^3$."
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên kiểm tra xem véc tơ không $\\theta$ có thuộc tập con hay không (ví dụ $2x_1 + x_2 = 1$ KHÔNG phải không gian con)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Chương 3 Không gian véc tơ, trang 1–3",
+              "fileName": "Chương 3_ KHÔNG GIAN VÉC TƠ.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "Câu 1–2: Kiểm tra tiên đề không gian véc tơ và chứng minh E = {(x1,x2,x3) | 2x1 - 5x2 + 3x3 = 0} là không gian véc tơ con."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-3.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Tập con nào sau đây là không gian véc tơ con của $\\mathbb{R}^3$?",
+              "optionsLaTeX": ["$\\{(x, y, z) \\mid x + 2y - z = 0\\}$", "$\\{(x, y, z) \\mid x + y + z = 1\\}$", "$\\{(x, y, z) \\mid x^2 + y^2 = z\\}$", "$\\{(x, y, z) \\mid x \\ge 0\\}$"],
+              "hintLaTeX": "Kiểm tra điều kiện chứa $(0,0,0)$ và đóng với phép nhân số âm $k = -1$.",
+              "correctAnswerLaTeX": "$\\{(x, y, z) \\mid x + 2y - z = 0\\}$",
+              "explanationLaTeX": "Chỉ tập nghiệm phương trình tuyến tính thuần nhất $x + 2y - z = 0$ thỏa mãn đủ tính đóng và chứa $(0,0,0)$."
+            },
+            {
+              "id": "q-ds-3.1-2",
+              "type": "true_false",
+              "promptLaTeX": "Tập hợp các ma trận đối xứng cấp $n$ là một không gian véc tơ con của $M_n(\\mathbb{R})$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Nếu $A^T = A$ và $B^T = B$ thì $(A+B)^T$ và $(kA)^T$ bằng gì?",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Tổng hai ma trận đối xứng và tích một số với ma trận đối xứng vẫn đối xứng."
+            },
+            {
+              "id": "q-ds-3.1-3",
+              "type": "mcq",
+              "promptLaTeX": "Tập $V = \\mathbb{R}^3$ với phép cộng thông thường và phép nhân vô hướng $k(x,y,z) = (|k|x, |k|y, |k|z)$ có phải không gian véc tơ không?",
+              "optionsLaTeX": ["Không, vì vi phạm $(k_1+k_2)v = k_1v + k_2v$", "Có, vì thỏa mãn cả 8 tiên đề", "Không, vì không có véc tơ không", "Có, nếu $x,y,z > 0$"],
+              "hintLaTeX": "Thử lấy $k_1 = 1$ và $k_2 = -1$ (hai số thực trái dấu).",
+              "correctAnswerLaTeX": "Không, vì vi phạm $(k_1+k_2)v = k_1v + k_2v$",
+              "explanationLaTeX": "Với $k_1 = 1, k_2 = -1$: $|k_1 + k_2| = 0 \\ne |k_1| + |k_2| = 2$."
+            }
+          ]
+        },
+        {
+          "id": "ds-3.2",
+          "code": "3.2",
+          "title": "Độc lập tuyến tính, cơ sở và số chiều",
+          "estimatedMinutes": 40,
+          "prerequisites": ["ds-3.1"],
+          "sourcePages": [6, 7, 8, 9],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Hệ véc tơ $\\{v_1, \\dots, v_m\\}$ **độc lập tuyến tính (ĐLTT)** nếu $k_1 v_1 + \\dots + k_m v_m = \\theta \\implies k_1 = \\dots = k_m = 0$. Trong $\\mathbb{R}^n$, xếp các véc tơ thành hàng/cột của ma trận $A$: hệ ĐLTT khi và chỉ khi $r(A) = m$ (nếu $m = n$ thì tương đương $\\det A \\ne 0$). **Cơ sở** là một hệ vừa ĐLTT vừa là hệ sinh; **số chiều** $\\dim V$ bằng số véc tơ trong một cơ sở bất kỳ.",
+          "keyFormulasLaTeX": [
+            "r(\\{v_1, \\dots, v_m\\}) = r(A) = \\dim(\\operatorname{span}\\{v_1, \\dots, v_m\\})",
+            "\\dim(U + W) = \\dim U + \\dim W - \\dim(U \\cap W) \\quad (\\text{Grassmann})"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Xét tính độc lập tuyến tính của hệ $S = \\{(1,1,0), (1,0,1), (0,1,1)\\}$ trong $\\mathbb{R}^3$.",
+              "stepsLaTeX": [
+                "Lập định thức ma trận ghép 3 véc tơ: $D = \\begin{vmatrix} 1 & 1 & 0 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 1 \\end{vmatrix} = -2$.",
+                "Vì $D = -2 \\ne 0$ và số véc tơ bằng $\\dim\\mathbb{R}^3 = 3$, hệ $S$ độc lập tuyến tính và lập thành một cơ sở của $\\mathbb{R}^3$."
+              ],
+              "finalAnswerLaTeX": "Hệ $S$ ĐLTT và là một cơ sở của $\\mathbb{R}^3$."
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm lẫn số chiều của không gian đa thức $P_n[x]$ là $n$ (đúng phải là $n + 1$, với cơ sở $\\{1, x, \\dots, x^n\\}$)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Chương 3 Không gian véc tơ, trang 7–10",
+              "fileName": "Chương 3_ KHÔNG GIAN VÉC TƠ.pdf",
+              "pageNumber": 7,
+              "scope": "shared",
+              "excerpt": "Xét tính độc lập tuyến tính, phụ thuộc tuyến tính, tìm hạng hệ véc tơ, cơ sở và số chiều."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-3.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Số chiều của không gian các đa thức bậc không quá $3$, ký hiệu $P_3[x]$, bằng bao nhiêu?",
+              "optionsLaTeX": ["$4$", "$3$", "$2$", "$5$"],
+              "hintLaTeX": "Đếm số phần tử của cơ sở chính tắc $\\{1, x, x^2, x^3\\}$.",
+              "correctAnswerLaTeX": "$4$",
+              "explanationLaTeX": "Cơ sở chính tắc của $P_3[x]$ là $\\{1, x, x^2, x^3\\}$ gồm $4$ phần tử nên $\\dim P_3[x] = 4$."
+            },
+            {
+              "id": "q-ds-3.2-2",
+              "type": "mcq",
+              "promptLaTeX": "Trong $\\mathbb{R}^3$, một hệ gồm $4$ véc tơ bất kỳ luôn có tính chất nào?",
+              "optionsLaTeX": ["Phụ thuộc tuyến tính", "Độc lập tuyến tính", "Lập thành một cơ sở", "Có hạng bằng 4"],
+              "hintLaTeX": "So sánh số véc tơ của hệ với $\\dim\\mathbb{R}^3 = 3$.",
+              "correctAnswerLaTeX": "Phụ thuộc tuyến tính",
+              "explanationLaTeX": "Mọi hệ nhiều hơn $\\dim V$ véc tơ đều phụ thuộc tuyến tính."
+            },
+            {
+              "id": "q-ds-3.2-3",
+              "type": "fill_blank",
+              "promptLaTeX": "Cho $\\dim U = 3$, $\\dim W = 2$ và $\\dim(U \\cap W) = 1$. Tính $\\dim(U + W)$.",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Áp dụng công thức Grassmann $\\dim(U+W) = \\dim U + \\dim W - \\dim(U\\cap W)$.",
+              "correctAnswerLaTeX": "4",
+              "explanationLaTeX": "$\\dim(U + W) = 3 + 2 - 1 = 4$."
+            }
+          ]
+        },
+        {
+          "id": "ds-3.3",
+          "code": "3.3",
+          "title": "Tọa độ véc tơ và ma trận chuyển cơ sở",
+          "estimatedMinutes": 35,
+          "prerequisites": ["ds-3.2"],
+          "sourcePages": [14, 15, 16],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Nếu $B = \\{e_1, \\dots, e_n\\}$ là cơ sở của $V$ và $x = x_1 e_1 + \\dots + x_n e_n$ thì cột $[x]_B = (x_1, \\dots, x_n)^T$ là **tọa độ của $x$ đối với $B$**. **Ma trận chuyển cơ sở** $P_{B \\to B'}$ có các cột là tọa độ của các véc tơ thuộc cơ sở mới $B'$ viết theo cơ sở cũ $B$. Công thức liên hệ tọa độ: $[x]_B = P_{B \\to B'} [x]_{B'}$.",
+          "keyFormulasLaTeX": [
+            "[x]_B = P_{B \\to B'} [x]_{B'} \\iff [x]_{B'} = P_{B \\to B'}^{-1} [x]_B",
+            "P_{B' \\to B} = (P_{B \\to B'})^{-1}, \\qquad P_{B_1 \\to B_3} = P_{B_1 \\to B_2} P_{B_2 \\to B_3}"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Trong $\\mathbb{R}^2$, cho cơ sở $B = \\{u_1=(1,1), u_2=(1,-1)\\}$. Tìm tọa độ của $v = (3, 1)$ trong cơ sở $B$.",
+              "stepsLaTeX": [
+                "Giả sử $v = x_1 u_1 + x_2 u_2 \\iff \\begin{cases} x_1 + x_2 = 3 \\\\ x_1 - x_2 = 1 \\end{cases}$.",
+                "Giải hệ thu được $x_1 = 2, x_2 = 1$."
+              ],
+              "finalAnswerLaTeX": "$[v]_B = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Viết nhầm tọa độ các véc tơ cơ sở mới thành **hàng** thay vì **cột** khi lập ma trận chuyển cơ sở $P_{B \\to B'}$.",
+            "Nhầm chiều công thức $[x]_{B'} = P_{B \\to B'} [x]_B$ (đúng phải nhân với $P_{B \\to B'}^{-1}$)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Chương 3 Không gian véc tơ, trang 15–17",
+              "fileName": "Chương 3_ KHÔNG GIAN VÉC TƠ.pdf",
+              "pageNumber": 15,
+              "scope": "shared",
+              "excerpt": "Tìm tọa độ véc tơ theo cơ sở mới và lập ma trận chuyển cơ sở P."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-3.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Nếu $P = P_{B \\to B'}$ là ma trận chuyển từ cơ sở $B$ sang cơ sở $B'$, công thức đổi tọa độ nào đúng?",
+              "optionsLaTeX": ["$[x]_B = P [x]_{B'}$", "$[x]_{B'} = P [x]_B$", "$[x]_B = P^T [x]_{B'}$", "$[x]_{B'} = P^T [x]_B$"],
+              "hintLaTeX": "Tọa độ theo cơ sở cũ $B$ bằng $P$ nhân tọa độ theo cơ sở mới $B'$.",
+              "correctAnswerLaTeX": "$[x]_B = P [x]_{B'}$",
+              "explanationLaTeX": "Theo định nghĩa ma trận chuyển cơ sở, $[x]_B = P_{B \\to B'} [x]_{B'}$."
+            },
+            {
+              "id": "q-ds-3.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Trong $\\mathbb{R}^2$ với $B = \\{(1,0), (1,1)\\}$, tọa độ của $v = (5, 2)$ trong cơ sở $B$ là gì?",
+              "optionsLaTeX": ["$(3, 2)^T$", "$(5, 2)^T$", "$(2, 3)^T$", "$(7, 2)^T$"],
+              "hintLaTeX": "Giải $x_1(1,0) + x_2(1,1) = (5, 2)$.",
+              "correctAnswerLaTeX": "$(3, 2)^T$",
+              "explanationLaTeX": "Ta có $x_2 = 2$ và $x_1 + x_2 = 5 \\implies x_1 = 3$."
+            },
+            {
+              "id": "q-ds-3.3-3",
+              "type": "true_false",
+              "promptLaTeX": "Mọi ma trận chuyển cơ sở $P_{B \\to B'}$ đều khả nghịch.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Các cột của $P_{B \\to B'}$ là tọa độ của một cơ sở nên chúng độc lập tuyến tính.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Vì các cột của $P$ độc lập tuyến tính nên $\\det(P) \\ne 0$, suy ra $P$ luôn khả nghịch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-ch4",
+      "code": "4",
+      "title": "Chương 4. Ánh xạ tuyến tính",
+      "order": 4,
+      "topics": [
+        {
+          "id": "ds-4.1",
+          "code": "4.1",
+          "title": "Ánh xạ tuyến tính, hạt nhân Ker f, ảnh Im f và định lý số chiều",
+          "estimatedMinutes": 40,
+          "prerequisites": ["ds-3.2"],
+          "sourcePages": [1, 2, 3, 4, 5],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Ánh xạ $f: V \\to W$ là **ánh xạ tuyến tính (AXTT)** nếu $f(ku + lv) = k f(u) + l f(v)$. **Hạt nhân** $\\operatorname{Ker} f = \\{v \\in V \\mid f(v) = \\theta_W\\}$ là không gian con của $V$; **ảnh** $\\operatorname{Im} f = \\{f(v) \\mid v \\in V\\}$ là không gian con của $W$ sinh bởi ảnh của một cơ sở của $V$. **Định lý số chiều**: $\\dim(\\operatorname{Im} f) + \\dim(\\operatorname{Ker} f) = \\dim V$. $f$ là đơn cấu $\\iff \\operatorname{Ker} f = \\{\\theta_V\\}$; $f$ là toàn cấu $\\iff \\dim(\\operatorname{Im} f) = \\dim W$.",
+          "keyFormulasLaTeX": [
+            "f(ku + lv) = k f(u) + l f(v)",
+            "\\dim(\\operatorname{Im} f) + \\dim(\\operatorname{Ker} f) = \\dim V",
+            "\\operatorname{rank}(f) = \\dim(\\operatorname{Im} f)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Cho AXTT $f: \\mathbb{R}^3 \\to \\mathbb{R}^2$ xác định bởi $f(x, y, z) = (x + 2y, y + z)$. Tìm cơ sở và số chiều của $\\operatorname{Ker} f$ và $\\operatorname{Im} f$.",
+              "stepsLaTeX": [
+                "Giải $f(x,y,z) = (0,0) \\iff \\begin{cases} x + 2y = 0 \\\\ y + z = 0 \\end{cases} \\implies (x, y, z) = (-2t, t, -t)$.",
+                "Suy ra $\\operatorname{Ker} f = \\operatorname{span}\\{(-2, 1, -1)\\}$ và $\\dim(\\operatorname{Ker} f) = 1$.",
+                "Theo định lý số chiều: $\\dim(\\operatorname{Im} f) = 3 - 1 = 2 = \\dim\\mathbb{R}^2$, suy ra $\\operatorname{Im} f = \\mathbb{R}^2$ có cơ sở chính tắc $\\{(1,0), (0,1)\\}$."
+              ],
+              "finalAnswerLaTeX": "$\\dim(\\operatorname{Ker} f) = 1$, $\\dim(\\operatorname{Im} f) = 2$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Nhầm $\\operatorname{Ker} f$ là không gian con của $W$ (đúng: $\\operatorname{Ker} f \\le V$ và $\\operatorname{Im} f \\le W$).",
+            "Cho rằng $f(x) = 2x + 1$ là ánh xạ tuyến tính (sai vì $f(0) = 1 \\ne 0$)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Tổng hợp Lý thuyết Ch.4, trang 1–5",
+              "fileName": "1. Tổng hợp Lý thuyết môn Đại số - Chương 4.pdf",
+              "pageNumber": 4,
+              "scope": "shared",
+              "excerpt": "Định lý 3: dim Im f + dim Ker f = dim V; Ví dụ 4: Tìm cơ sở và số chiều Im f, Ker f của f(x,y,z) = (x+2y, y+z)."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-4.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Cho AXTT $f: \\mathbb{R}^4 \\to \\mathbb{R}^3$ có $\\dim(\\operatorname{Ker} f) = 1$. Hạng của $f$ bằng bao nhiêu?",
+              "optionsLaTeX": ["$3$", "$2$", "$1$", "$4$"],
+              "hintLaTeX": "Dùng định lý số chiều $\\operatorname{rank}(f) + \\dim(\\operatorname{Ker} f) = \\dim V$.",
+              "correctAnswerLaTeX": "$3$",
+              "explanationLaTeX": "$\\operatorname{rank}(f) = \\dim(\\operatorname{Im} f) = 4 - 1 = 3$."
+            },
+            {
+              "id": "q-ds-4.1-2",
+              "type": "mcq",
+              "promptLaTeX": "Ánh xạ nào sau đây KHÔNG phải ánh xạ tuyến tính?",
+              "optionsLaTeX": ["$f(x, y) = (x + 1, y)$", "$f(x, y) = (x, 0)$", "$f(x, y) = 2x + 3y$", "$f(x, y) = (x - y, x + y)$"],
+              "hintLaTeX": "Mọi ánh xạ tuyến tính đều phải thỏa mãn $f(0, 0) = 0$.",
+              "correctAnswerLaTeX": "$f(x, y) = (x + 1, y)$",
+              "explanationLaTeX": "Với $f(x, y) = (x + 1, y)$, ta có $f(0, 0) = (1, 0) \\ne (0, 0)$ nên không tuyến tính."
+            },
+            {
+              "id": "q-ds-4.1-3",
+              "type": "true_false",
+              "promptLaTeX": "Ánh xạ tuyến tính $f: V \\to W$ là đơn cấu khi và chỉ khi $\\operatorname{Ker} f = \\{\\theta_V\\}$.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Kiểm tra Tính chất 5 trong Lý thuyết Chương 4 trang 5.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Đơn cấu tương đương với hạt nhân chỉ gồm duy nhất véc tơ không."
+            }
+          ]
+        },
+        {
+          "id": "ds-4.2",
+          "code": "4.2",
+          "title": "Ma trận của ánh xạ tuyến tính và công thức đổi cơ sở",
+          "estimatedMinutes": 40,
+          "prerequisites": ["ds-4.1", "ds-3.3"],
+          "sourcePages": [6, 7, 8, 9],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Cho AXTT $f: V \\to W$ cùng cặp cơ sở $B = \\{e_1, \\dots, e_n\\}$ của $V$ và $C$ của $W$. **Ma trận của $f$ đối với cặp cơ sở $(B, C)$** là ma trận $A$ cỡ $m \\times n$ có cột thứ $j$ là tọa độ $[f(e_j)]_C$. Khi đó $[f(x)]_C = A[x]_B$. Với toán tử tuyến tính $f: V \\to V$, nếu đổi từ cơ sở $B$ sang $B'$ bằng ma trận chuyển $P = P_{B \\to B'}$ thì ma trận mới là $A' = P^{-1} A P$ (hai ma trận đồng dạng).",
+          "keyFormulasLaTeX": [
+            "[f(x)]_C = A_{B, C} [x]_B",
+            "A' = P^{-1} A P \\quad (\\text{với } P = P_{B \\to B'})"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Cho AXTT $f: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $f(x, y, z) = (x - y + z, x + 2y - z)$. Tìm ma trận của $f$ đối với cặp cơ sở chính tắc.",
+              "stepsLaTeX": [
+                "Tính ảnh của cơ sở chính tắc $\\{e_1, e_2, e_3\\}$: $f(1,0,0) = (1,1)$, $f(0,1,0) = (-1,2)$, $f(0,0,1) = (1,-1)$.",
+                "Xếp các ảnh thành 3 cột của ma trận $A$ cỡ $2 \\times 3$."
+              ],
+              "finalAnswerLaTeX": "$A = \\begin{pmatrix} 1 & -1 & 1 \\\\ 1 & 2 & -1 \\end{pmatrix}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Xếp tọa độ $[f(e_j)]$ theo hàng thay vì theo cột dẫn tới bị chuyển vị ma trận.",
+            "Viết ngược công thức đồng dạng thành $A' = P A P^{-1}$ thay vì $P^{-1} A P$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài kiểm tra ngắn Ch.4, trang 1",
+              "fileName": "3. Bài kiểm tra ngắn môn Đại số - Chương 4.pdf",
+              "pageNumber": 1,
+              "scope": "shared",
+              "excerpt": "Câu 1: Tìm ma trận của AXTT f(x,y,z) = (x-y+z, x+2y-z) đối với cặp cơ sở chính tắc."
+            },
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Tổng hợp Lý thuyết Ch.4, trang 7–9",
+              "fileName": "1. Tổng hợp Lý thuyết môn Đại số - Chương 4.pdf",
+              "pageNumber": 8,
+              "scope": "shared",
+              "excerpt": "Ma trận của ánh xạ tuyến tính và công thức ma trận đồng dạng A' = P⁻¹AP khi đổi cơ sở."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-4.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Cho AXTT $f: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $f(x, y, z) = (x - y + z, x + 2y - z)$. Ma trận của $f$ đối với cặp cơ sở chính tắc là gì?",
+              "optionsLaTeX": ["$\\begin{pmatrix} 1 & -1 & 1 \\\\ 1 & 2 & -1 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & -1 & 1 \\\\ -1 & 2 & 1 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & 1 \\\\ -1 & 2 \\\\ 1 & -1 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & -1 & 1 \\\\ 1 & 2 & 1 \\end{pmatrix}$"],
+              "hintLaTeX": "Tính $f(1,0,0)$, $f(0,1,0)$, $f(0,0,1)$ rồi xếp thành từng cột.",
+              "correctAnswerLaTeX": "$\\begin{pmatrix} 1 & -1 & 1 \\\\ 1 & 2 & -1 \\end{pmatrix}$",
+              "explanationLaTeX": "Ba cột lần lượt là $(1,1)^T$, $(-1,2)^T$ và $(1,-1)^T$."
+            },
+            {
+              "id": "q-ds-4.2-2",
+              "type": "mcq",
+              "promptLaTeX": "Cho toán tử tuyến tính có ma trận $A$ trong cơ sở $B$. Khi chuyển sang cơ sở $B'$ với $P = P_{B \\to B'}$, ma trận mới $A'$ bằng gì?",
+              "optionsLaTeX": ["$P^{-1} A P$", "$P A P^{-1}$", "$P^T A P$", "$A P$"],
+              "hintLaTeX": "Thay $[x]_B = P[x]_{B'}$ vào $[f(x)]_B = A[x]_B$.",
+              "correctAnswerLaTeX": "$P^{-1} A P$",
+              "explanationLaTeX": "Từ $P[f(x)]_{B'} = AP[x]_{B'}$ nhân trái hai vế với $P^{-1}$ thu được $A' = P^{-1} A P$."
+            },
+            {
+              "id": "q-ds-4.2-3",
+              "type": "true_false",
+              "promptLaTeX": "Hai ma trận đồng dạng $A$ và $P^{-1}AP$ luôn có cùng định thức và cùng vết (trace).",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Tính $\\det(P^{-1}AP) = \\det(P^{-1})\\det(A)\\det(P)$.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Định thức, vết và đa thức đặc trưng là các bất biến của phép đồng dạng."
+            }
+          ]
+        },
+        {
+          "id": "ds-4.3",
+          "code": "4.3",
+          "title": "Trị riêng, véc tơ riêng và chéo hóa ma trận",
+          "estimatedMinutes": 45,
+          "prerequisites": ["ds-4.2"],
+          "sourcePages": [12, 13, 14, 15],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Số $\\lambda$ là **giá trị riêng** và véc tơ $x \\ne \\theta$ là **véc tơ riêng** ứng với $\\lambda$ của ma trận vuông $A$ nếu $Ax = \\lambda x$. Quy trình tìm: **(1)** Giải phương trình đặc trưng $\\det(A - \\lambda I) = 0$; **(2)** Với mỗi $\\lambda_i$, giải hệ thuần nhất $(A - \\lambda_i I)x = 0$ để tìm không gian riêng. Ma trận $A$ cấp $n$ **chéo hóa được** ($P^{-1}AP = D$) khi và chỉ khi có đủ $n$ véc tơ riêng độc lập tuyến tính.",
+          "keyFormulasLaTeX": [
+            "Ax = \\lambda x \\; (x \\ne 0), \\qquad \\det(A - \\lambda I) = 0",
+            "\\sum_{i=1}^{n} \\lambda_i = \\operatorname{tr}(A), \\qquad \\prod_{i=1}^{n} \\lambda_i = \\det(A)",
+            "P^{-1} A P = D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Tìm các trị riêng và tổng các trị riêng của ma trận $A = \\begin{pmatrix} -1 & 4 & -2 \\\\ -3 & 4 & 0 \\\\ -3 & 1 & 3 \\end{pmatrix}$.",
+              "stepsLaTeX": [
+                "Lập phương trình đặc trưng: $\\det(A - \\lambda I) = -\\lambda^3 + 6\\lambda^2 - 11\\lambda + 6 = 0$.",
+                "Giải phương trình thu được 3 trị riêng phân biệt $\\lambda_1 = 1, \\lambda_2 = 2, \\lambda_3 = 3$.",
+                "Tổng các trị riêng bằng vết ma trận: $S = 1 + 2 + 3 = (-1) + 4 + 3 = 6$."
+              ],
+              "finalAnswerLaTeX": "Trị riêng $\\lambda \\in \\{1, 2, 3\\}$; tổng các trị riêng bằng $6$."
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên điều kiện véc tơ riêng phải **khác véc tơ không** ($x \\ne 0$).",
+            "Xếp sai thứ tự tương ứng giữa cột của $P$ (véc tơ riêng) và phần tử chéo của $D$ (trị riêng)."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài kiểm tra ngắn Ch.4, trang 2–3",
+              "fileName": "3. Bài kiểm tra ngắn môn Đại số - Chương 4.pdf",
+              "pageNumber": 2,
+              "scope": "shared",
+              "excerpt": "Câu 2–4: Trị riêng ma trận đơn vị, tính chất Ax = λx, và tính trị riêng ma trận 3×3 có λ = 1, 2, 3 (tổng bằng trace = 6)."
+            },
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Tổng hợp Lý thuyết Ch.4, trang 13–17",
+              "fileName": "1. Tổng hợp Lý thuyết môn Đại số - Chương 4.pdf",
+              "pageNumber": 14,
+              "scope": "shared",
+              "excerpt": "Quy trình chéo hóa ma trận vuông cấp n và điều kiện đủ có n trị riêng phân biệt."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-4.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Tổng các trị riêng (kể cả bội) của ma trận $A = \\begin{pmatrix} -1 & 4 & -2 \\\\ -3 & 4 & 0 \\\\ -3 & 1 & 3 \\end{pmatrix}$ bằng bao nhiêu?",
+              "optionsLaTeX": ["$6$", "$4$", "$5$", "$7$"],
+              "hintLaTeX": "Dùng tính chất tổng các trị riêng bằng vết $\\operatorname{tr}(A)$ (tổng các phần tử đường chéo chính).",
+              "correctAnswerLaTeX": "$6$",
+              "explanationLaTeX": "$\\sum \\lambda_i = \\operatorname{tr}(A) = -1 + 4 + 3 = 6$ (các trị riêng là $1, 2, 3$)."
+            },
+            {
+              "id": "q-ds-4.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Trong các phát biểu sau, phát biểu nào là ĐÚNG?",
+              "optionsLaTeX": ["Trị riêng $\\lambda$ và véc tơ riêng $x \\ne 0$ thỏa mãn $Ax = \\lambda x$", "Véc tơ không luôn là véc tơ riêng của mọi ma trận", "Phương trình đặc trưng là $A - \\lambda I = 0$", "Mọi ma trận vuông đều chéo hóa được trên $\\mathbb{R}$"],
+              "hintLaTeX": "Chú ý phân biệt giữa ma trận $A - \\lambda I$ và định thức $\\det(A - \\lambda I)$.",
+              "correctAnswerLaTeX": "Trị riêng $\\lambda$ và véc tơ riêng $x \\ne 0$ thỏa mãn $Ax = \\lambda x$",
+              "explanationLaTeX": "Theo định nghĩa, $x \\ne 0$ là véc tơ riêng ứng với $\\lambda$ khi $Ax = \\lambda x$; phương trình đặc trưng phải là $\\det(A - \\lambda I) = 0$."
+            },
+            {
+              "id": "q-ds-4.3-3",
+              "type": "fill_blank",
+              "promptLaTeX": "Tích các trị riêng của ma trận $A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 5 \\end{pmatrix}$ bằng bao nhiêu?",
+              "optionsLaTeX": null,
+              "hintLaTeX": "Tích các trị riêng bằng $\\det(A)$.",
+              "correctAnswerLaTeX": "10",
+              "explanationLaTeX": "Ma trận tam giác trên có các trị riêng nằm trên đường chéo chính là $2$ và $5$, tích bằng $10$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ds-ch5",
+      "code": "5",
+      "title": "Chương 5. Dạng toàn phương và Không gian Euclid",
+      "order": 5,
+      "topics": [
+        {
+          "id": "ds-5.1",
+          "code": "5.1",
+          "title": "Dạng song tuyến tính và dạng toàn phương",
+          "estimatedMinutes": 35,
+          "prerequisites": ["ds-4.1"],
+          "sourcePages": [1, 2, 3],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Dạng song tuyến tính** $f: V \\times V \\to \\mathbb{R}$ tuyến tính theo cả hai biến. Khi $f$ đối xứng ($f(u,v) = f(v,u)$), ánh xạ $\\varphi(u) = f(u,u)$ gọi là **dạng toàn phương** liên kết với $f$. Trong tọa độ, mọi dạng toàn phương đều viết được dưới dạng ma trận $\\varphi(x) = x^T A x$ với **$A$ là ma trận đối xứng** ($a_{ii}$ là hệ số của $x_i^2$, còn $a_{ij} = a_{ji}$ bằng **một nửa** hệ số của $x_i x_j$ với $i \\ne j$).",
+          "keyFormulasLaTeX": [
+            "\\varphi(x) = x^T A x, \\qquad A^T = A",
+            "f(u, v) = \\frac{1}{2}\\left[\\varphi(u + v) - \\varphi(u) - \\varphi(v)\\right]"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Viết ma trận đối xứng $A$ của dạng toàn phương $g(x) = 2x_1^2 - 3x_2^2 - x_1 x_2 + 8x_1 x_3$.",
+              "stepsLaTeX": [
+                "Các phần tử trên đường chéo chính là hệ số của $x_1^2, x_2^2, x_3^2$: $a_{11} = 2, a_{22} = -3, a_{33} = 0$.",
+                "Các phần tử ngoài đường chéo chia đôi hệ số tích chéo: $a_{12} = a_{21} = -\\frac{1}{2}$, $a_{13} = a_{31} = 4$, $a_{23} = a_{32} = 0$."
+              ],
+              "finalAnswerLaTeX": "$A = \\begin{pmatrix} 2 & -\\frac{1}{2} & 4 \\\\ -\\frac{1}{2} & -3 & 0 \\\\ 4 & 0 & 0 \\end{pmatrix}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên chia đôi hệ số của số hạng chéo $x_i x_j$ ($i \\ne j$) khi lập ma trận đối xứng $A$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Tổng hợp Lý thuyết Ch.5, trang 1–3",
+              "fileName": "1. Tổng hợp Lý thuyết môn Đại số - Chương 5.pdf",
+              "pageNumber": 3,
+              "scope": "shared",
+              "excerpt": "Ví dụ 5: Ma trận đối xứng A của g(x) = 2x1² - 3x2² - x1x2 + 8x1x3 và công thức dạng song tuyến tính đối cực."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-5.1-1",
+              "type": "mcq",
+              "promptLaTeX": "Ma trận của dạng toàn phương $\\varphi(x_1, x_2) = x_1^2 + 4x_1 x_2 + 3x_2^2$ trong cơ sở chính tắc là gì?",
+              "optionsLaTeX": ["$\\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & 4 \\\\ 4 & 3 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & 4 \\\\ 0 & 3 \\end{pmatrix}$", "$\\begin{pmatrix} 1 & -2 \\\\ -2 & 3 \\end{pmatrix}$"],
+              "hintLaTeX": "Nhớ ma trận của dạng toàn phương phải đối xứng và chia đôi hệ số của $x_1 x_2$.",
+              "correctAnswerLaTeX": "$\\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix}$",
+              "explanationLaTeX": "Hệ số $x_1^2$ là $1$, $x_2^2$ là $3$, hệ số $x_1 x_2$ là $4 \\implies a_{12} = a_{21} = 2$."
+            },
+            {
+              "id": "q-ds-5.1-2",
+              "type": "mcq",
+              "promptLaTeX": "Ánh xạ nào sau đây trên $P_n[x]$ KHÔNG phải dạng song tuyến tính?",
+              "optionsLaTeX": ["$f(p, q) = p(0) + q(0)$", "$f(p, q) = p(0)q(0) + p(1)q(2)$", "$f(p, q) = \\int_0^1 p(x)q(x)\\,dx$", "$f(p, q) = 2p(1)q(1)$"],
+              "hintLaTeX": "Kiểm tra điều kiện $f(\\lambda p, q) = \\lambda f(p, q)$ với $\\lambda = 0$.",
+              "correctAnswerLaTeX": "$f(p, q) = p(0) + q(0)$",
+              "explanationLaTeX": "Với $p = 0, q = 1$: $f(0, 1) = 1 \\ne 0$, vi phạm tính tuyến tính theo biến thứ nhất."
+            },
+            {
+              "id": "q-ds-5.1-3",
+              "type": "true_false",
+              "promptLaTeX": "Ma trận $A$ của một dạng toàn phương bất kỳ luôn là ma trận đối xứng ($A^T = A$).",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Xem phần Khái niệm dạng toàn phương trong Lý thuyết Chương 5 trang 3.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Theo quy ước chuẩn, ma trận của dạng toàn phương là duy nhất và luôn đối xứng."
+            }
+          ]
+        },
+        {
+          "id": "ds-5.2",
+          "code": "5.2",
+          "title": "Đưa dạng toàn phương về chính tắc (Lagrange, Jacobi) và tiêu chuẩn Sylvester",
+          "estimatedMinutes": 45,
+          "prerequisites": ["ds-5.1", "ds-2.2"],
+          "sourcePages": [4, 5, 6, 7],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "Dạng chính tắc chỉ gồm các bình phương $\\varphi = \\sum k_i y_i^2$. **Phương pháp Lagrange** tách bình phương đủ (nếu có $a_{ii} \\ne 0$) hoặc đặt $x_1 = y_1 + y_2, x_2 = y_1 - y_2$ (nếu chỉ có tích chéo $x_1 x_2$). **Tiêu chuẩn Sylvester** dùng các định thức con chính $\\Delta_1, \\dots, \\Delta_n$ của ma trận đối xứng $A$: $\\varphi$ **xác định dương** $\\iff \\Delta_k > 0 \\; (\\forall k)$ (tương đương mọi trị riêng $\\lambda_i > 0$); **xác định âm** $\\iff (-1)^k \\Delta_k > 0 \\; (\\forall k)$.",
+          "keyFormulasLaTeX": [
+            "\\varphi \\text{ xác định dương} \\iff \\Delta_1 > 0, \\; \\Delta_2 > 0, \\; \\dots, \\; \\Delta_n > 0",
+            "\\varphi \\text{ xác định dương} \\iff \\forall i,\\; \\lambda_i(A) > 0",
+            "x_1 x_2 = \\frac{1}{4}\\left[(x_1 + x_2)^2 - (x_1 - x_2)^2\\right]"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Đưa dạng toàn phương $\\varphi = x_1^2 + 2x_2^2 + 5x_3^2 - 2x_1 x_2 + 4x_1 x_3$ về dạng chính tắc bằng phương pháp Lagrange.",
+              "stepsLaTeX": [
+                "Nhóm các hạng tử chứa $x_1$: $\\varphi = x_1^2 - 2x_1(x_2 - 2x_3) + 2x_2^2 + 5x_3^2$.",
+                "Thêm bớt $(x_2 - 2x_3)^2$: $\\varphi = (x_1 - x_2 + 2x_3)^2 + x_2^2 + 4x_2 x_3 + x_3^2$.",
+                "Nhóm tiếp theo $x_2$: $\\varphi = (x_1 - x_2 + 2x_3)^2 + (x_2 + 2x_3)^2 - 3x_3^2$.",
+                "Đặt $y_1 = x_1 - x_2 + 2x_3$, $y_2 = x_2 + 2x_3$, $y_3 = x_3$."
+              ],
+              "finalAnswerLaTeX": "$\\varphi = y_1^2 + y_2^2 - 3y_3^2$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Kết luận xác định dương chỉ dựa vào $\\det(A) > 0$ mà quên kiểm tra các định thức con chính $\\Delta_1, \\Delta_2, \\dots, \\Delta_{n-1}$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Tổng hợp Lý thuyết Ch.5, trang 4–5",
+              "fileName": "1. Tổng hợp Lý thuyết môn Đại số - Chương 5.pdf",
+              "pageNumber": 4,
+              "scope": "shared",
+              "excerpt": "Công thức 1 (Phương pháp Lagrange), Ví dụ 7–8 và Định lý Jacobi theo các định thức con chính Δr."
+            },
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài kiểm tra ngắn Ch.5, trang 1–2",
+              "fileName": "2. Bài kiểm tra ngắn môn Đại số - Chương 5.pdf",
+              "pageNumber": 2,
+              "scope": "shared",
+              "excerpt": "Câu 2–4: Phân loại dạng toàn phương dương xác định theo các giá trị riêng dương của ma trận đối xứng A."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-5.2-1",
+              "type": "mcq",
+              "promptLaTeX": "Điều kiện nào đúng để dạng toàn phương $Q(x) = x^T A x$ xác định dương với mọi $x \\ne 0$?",
+              "optionsLaTeX": ["$A$ đối xứng và tất cả các giá trị riêng của $A$ đều dương", "$A$ đối xứng và chỉ cần $\\det(A) > 0$", "$A$ đối xứng và tất cả các giá trị riêng đều âm", "Chỉ cần $\\det(A) \\ne 0$"],
+              "hintLaTeX": "Nhớ mối liên hệ giữa dấu dạng toàn phương và dấu các trị riêng của ma trận đối xứng $A$.",
+              "correctAnswerLaTeX": "$A$ đối xứng và tất cả các giá trị riêng của $A$ đều dương",
+              "explanationLaTeX": "Dạng toàn phương xác định dương khi và chỉ khi mọi trị riêng của ma trận đối xứng $A$ đều dương ngặt."
+            },
+            {
+              "id": "q-ds-5.2-2",
+              "type": "mcq",
+              "promptLaTeX": "Cho ma trận đối xứng $A = \\begin{pmatrix} 2 & 1 & 0 \\\\ 1 & 3 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}$. Dạng toàn phương $Q(x) = x^T A x$ thuộc loại nào?",
+              "optionsLaTeX": ["Xác định dương", "Xác định âm", "Không xác định", "Nửa xác định âm"],
+              "hintLaTeX": "Tính các định thức con chính $\\Delta_1, \\Delta_2, \\Delta_3$ theo tiêu chuẩn Sylvester.",
+              "correctAnswerLaTeX": "Xác định dương",
+              "explanationLaTeX": "Ta có $\\Delta_1 = 2 > 0$, $\\Delta_2 = 6 - 1 = 5 > 0$, $\\Delta_3 = 8 > 0$ (các trị riêng là $1, 2, 4 > 0$) nên xác định dương."
+            },
+            {
+              "id": "q-ds-5.2-3",
+              "type": "true_false",
+              "promptLaTeX": "Nếu ma trận đối xứng $A$ có các trị riêng là $3, 2, -1, -2$ thì $Q(x) = x^T A x$ là dạng toàn phương không xác định dấu.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Có cả trị riêng dương và trị riêng âm thì $Q(x)$ có thể nhận cả giá trị dương lẫn âm.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Vì vừa có trị riêng dương vừa có trị riêng âm, $Q(x)$ nhận cả giá trị dương và âm tùy $x$."
+            }
+          ]
+        },
+        {
+          "id": "ds-5.3",
+          "code": "5.3",
+          "title": "Không gian Euclid, Gram–Schmidt và chéo hóa trực giao",
+          "estimatedMinutes": 45,
+          "prerequisites": ["ds-5.2", "ds-4.3"],
+          "sourcePages": [10, 11, 12, 13, 14],
+          "isExamFocus": true,
+          "summaryMarkdownLaTeX": "**Không gian Euclid** là không gian véc tơ thực được trang bị một **tích vô hướng** $\\langle u, v \\rangle$. Chuẩn (độ dài) là $\\|u\\| = \\sqrt{\\langle u, u \\rangle}$, hai véc tơ trực giao khi $\\langle u, v \\rangle = 0$. **Quá trình Gram–Schmidt** biến cơ sở bất kỳ thành cơ sở trực chuẩn. Mọi ma trận đối xứng thực $A$ đều **chéo hóa trực giao** được: tồn tại ma trận trực giao $P$ ($P^T = P^{-1}$) sao cho $P^T A P = D$.",
+          "keyFormulasLaTeX": [
+            "\\|u\\| = \\sqrt{\\langle u, u \\rangle}, \\qquad \\cos\\theta = \\frac{\\langle u, v \\rangle}{\\|u\\|\\|v\\|}",
+            "u_k = v_k - \\sum_{j=1}^{k-1} \\frac{\\langle v_k, u_j \\rangle}{\\langle u_j, u_j \\rangle} u_j \\quad (\\text{Gram–Schmidt})",
+            "P^T P = I \\implies P^T A P = D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)"
+          ],
+          "workedExamples": [
+            {
+              "problemLaTeX": "Cho ma trận đối xứng $A = \\begin{pmatrix} 6 & 2 & 2 \\\\ 2 & 3 & 1 \\\\ 2 & 1 & 3 \\end{pmatrix}$. Tìm ma trận chéo $D$ trong phép chéo hóa trực giao $P^T A P = D$.",
+              "stepsLaTeX": [
+                "Giải phương trình đặc trưng $\\det(A - \\lambda I) = 0$ thu được 3 trị riêng thực phân biệt $\\lambda_1 = 8, \\lambda_2 = 2, \\lambda_3 = 6$.",
+                "Vì $A$ đối xứng thực, các véc tơ riêng ứng với trị riêng phân biệt đôi một trực giao; chuẩn hóa chúng xếp thành các cột của $P$ trực giao.",
+                "Ma trận chéo $D$ chứa các trị riêng trên đường chéo chính."
+              ],
+              "finalAnswerLaTeX": "$P^T A P = D = \\begin{pmatrix} 8 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 6 \\end{pmatrix}$"
+            }
+          ],
+          "commonMistakesLaTeX": [
+            "Quên **chuẩn hóa** độ dài véc tơ riêng về $1$ trước khi xếp vào ma trận trực giao $P$.",
+            "Quên trực giao hóa Gram–Schmidt riêng bên trong không gian riêng ứng với trị riêng bội $\\ge 2$."
+          ],
+          "citations": [
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Bài kiểm tra ngắn Ch.5, trang 3",
+              "fileName": "2. Bài kiểm tra ngắn môn Đại số - Chương 5.pdf",
+              "pageNumber": 3,
+              "scope": "shared",
+              "excerpt": "Câu 5–6: Chéo hóa trực giao ma trận đối xứng A (λ = 8, 2, 6) và tìm hình chiếu trực giao pr_U(v3)."
+            },
+            {
+              "sourceType": "pdf",
+              "sourceLabel": "Đại số · Tổng hợp Lý thuyết Ch.5, trang 12–16",
+              "fileName": "1. Tổng hợp Lý thuyết môn Đại số - Chương 5.pdf",
+              "pageNumber": 12,
+              "scope": "shared",
+              "excerpt": "Tích vô hướng, không gian Euclid, quá trình trực giao hóa Gram–Schmidt và chéo hóa trực giao."
+            }
+          ],
+          "sampleMicroQuiz": [
+            {
+              "id": "q-ds-5.3-1",
+              "type": "mcq",
+              "promptLaTeX": "Ma trận vuông $P$ là ma trận trực giao khi và chỉ khi nào?",
+              "optionsLaTeX": ["$P^T P = I$", "$P^2 = I$", "$P^T = P$", "$\\det(P) = 0$"],
+              "hintLaTeX": "Ma trận trực giao có nghịch đảo chính bằng ma trận chuyển vị của nó.",
+              "correctAnswerLaTeX": "$P^T P = I$",
+              "explanationLaTeX": "Theo định nghĩa, $P$ trực giao $\\iff P^{-1} = P^T \\iff P^T P = I$."
+            },
+            {
+              "id": "q-ds-5.3-2",
+              "type": "mcq",
+              "promptLaTeX": "Trong $\\mathbb{R}^3$ với tích vô hướng chính tắc, góc giữa $u = (1, 1, 0)$ và $v = (1, -1, 2)$ bằng bao nhiêu?",
+              "optionsLaTeX": ["$90^\\circ$", "$60^\\circ$", "$45^\\circ$", "$0^\\circ$"],
+              "hintLaTeX": "Tính tích vô hướng $\\langle u, v \\rangle = 1\\cdot 1 + 1\\cdot(-1) + 0\\cdot 2$.",
+              "correctAnswerLaTeX": "$90^\\circ$",
+              "explanationLaTeX": "Vì $\\langle u, v \\rangle = 1 - 1 + 0 = 0$, hai véc tơ trực giao nên góc bằng $90^\\circ$."
+            },
+            {
+              "id": "q-ds-5.3-3",
+              "type": "true_false",
+              "promptLaTeX": "Mọi ma trận đối xứng thực đều chéo hóa trực giao được.",
+              "optionsLaTeX": ["Đúng", "Sai"],
+              "hintLaTeX": "Nhớ định lý phổ cho ma trận đối xứng thực trong không gian Euclid.",
+              "correctAnswerLaTeX": "Đúng",
+              "explanationLaTeX": "Theo định lý phổ, mọi ma trận đối xứng thực $A$ đều tồn tại ma trận trực giao $P$ sao cho $P^T A P = D$."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
