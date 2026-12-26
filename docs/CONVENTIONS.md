@@ -43,3 +43,8 @@ Mỗi màn hình và component nằm ở **1 file riêng biệt**, mỗi ngườ
 - `src/pages/TodayView.tsx` — Màn hình học hôm nay + nút Bỏ lỡ / Bù bài
 - `src/pages/TimetableView.tsx` — Màn hình tổng quan lịch ôn thi theo ngày
 - `src/components/Sidebar.tsx`, `TaskCard.tsx`, `QuizModal.tsx`, `AiImportModal.tsx` — Các component dùng chung
+
+## STRICT AI FILE LOCK RULE
+- Trước khi sửa bất kỳ file nào, AI PHẢI kiểm tra nhánh Git hiện tại (`git branch --show-current`).
+- Chỉ được phép chỉnh sửa file nằm trong đúng thư mục tương ứng với nhánh (`feat/dashboard` -> `src/pages/dashboard/`, `feat/roadmap` -> `src/pages/roadmap/`, `feat/courses` -> `src/pages/courses/`, `feat/auth` -> `src/pages/auth/`).
+- TUYỆT ĐỐI KHÔNG chỉnh sửa `src/App.tsx`, `src/layouts/`, `src/types/`, `src/services/` hoặc thư mục của module khác (chỉ Tech Lead trên nhánh riêng mới được sửa).
