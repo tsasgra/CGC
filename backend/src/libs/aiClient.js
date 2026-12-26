@@ -376,40 +376,46 @@ export const aiClient = {
   },
 
   async generateMicroQuiz(payload) {
-    return callAi('POST', '/ai/assessments/micro-quiz/generate', payload, () => {
-      const count = Math.min(5, Math.max(3, payload.questionCount || 3));
-      const questions = [];
-      for (let i = 1; i <= count; i += 1) {
-        questions.push({
-          id: crypto.randomUUID(),
-          questionHash: crypto.createHash('sha1').update(`${payload.topicId}-${i}-${Date.now()}`).digest('hex').slice(0, 12),
-          type: i === count ? 'true_false' : 'mcq',
-          promptLaTeX:
-            i === count
-              ? `Nhận định về **${payload.topicTitle}**: Điều kiện xác định luôn cần được kiểm tra trước khi biến đổi.`
-              : `Câu ${i} (${payload.topicTitle}): Bước giải đúng đầu tiên khi áp dụng công thức của chủ đề là gì?`,
-          optionsLaTeX:
-            i === count
-              ? ['Đúng', 'Sai']
-              : [
-                  `Xác định đúng giả thiết và công thức của ${payload.topicTitle}`,
-                  'Thay số tùy ý không cần kiểm tra điều kiện',
-                  'Bỏ qua dấu của biểu thức trung gian',
-                  'Đoán kết quả không cần lập luận'
-                ],
-          hintLaTeX: 'Hãy xem lại khung Công thức trọng tâm và Ví dụ minh họa trong bài học.',
-          correctAnswerLaTeX:
-            i === count ? 'Đúng' : `Xác định đúng giả thiết và công thức của ${payload.topicTitle}`,
-          explanationLaTeX: `Theo lý thuyết **${payload.topicTitle}**, luôn phải xác định đúng điều kiện và áp dụng công thức chuẩn.`,
-          sourceCitation: {
-            sourceLabel: `${payload.topicTitle} · Tài liệu mẫu`,
-            fileName: 'tailieu.pdf',
-            pageNumber: 1
-          }
-        });
-      }
-      return { questions, aiGenerated: true };
-    });
+    return callAi(
+      'POST',
+      '/ai/assessments/micro-quiz/generate',
+      payload,
+      () => {
+        const count = Math.min(15, Math.max(3, payload.questionCount || 10));
+        const questions = [];
+        for (let i = 1; i <= count; i += 1) {
+          questions.push({
+            id: crypto.randomUUID(),
+            questionHash: crypto.createHash('sha1').update(`${payload.topicId}-${i}-${Date.now()}`).digest('hex').slice(0, 12),
+            type: i === count ? 'true_false' : 'mcq',
+            promptLaTeX:
+              i === count
+                ? `Nhận định về **${payload.topicTitle}**: Điều kiện xác định luôn cần được kiểm tra trước khi biến đổi.`
+                : `Câu ${i} (${payload.topicTitle}): Bước giải đúng đầu tiên khi áp dụng công thức của chủ đề là gì?`,
+            optionsLaTeX:
+              i === count
+                ? ['Đúng', 'Sai']
+                : [
+                    `Xác định đúng giả thiết và công thức của ${payload.topicTitle}`,
+                    'Thay số tùy ý không cần kiểm tra điều kiện',
+                    'Bỏ qua dấu của biểu thức trung gian',
+                    'Đoán kết quả không cần lập luận'
+                  ],
+            hintLaTeX: 'Hãy xem lại khung Công thức trọng tâm và Ví dụ minh họa trong bài học.',
+            correctAnswerLaTeX:
+              i === count ? 'Đúng' : `Xác định đúng giả thiết và công thức của ${payload.topicTitle}`,
+            explanationLaTeX: `Theo lý thuyết **${payload.topicTitle}**, luôn phải xác định đúng điều kiện và áp dụng công thức chuẩn.`,
+            sourceCitation: {
+              sourceLabel: `${payload.topicTitle} · Tài liệu mẫu`,
+              fileName: 'tailieu.pdf',
+              pageNumber: 1
+            }
+          });
+        }
+        return { questions, aiGenerated: true };
+      },
+      { timeout: 90000 }
+    );
   },
 
   async generateCheckpoint(payload) {

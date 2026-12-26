@@ -178,7 +178,7 @@ export function StudyQuizModal({
     setError(null);
     setQuizResult(null);
     try {
-      const res = await quizApi.start(target.topic.id, { retake, questionCount: 3 });
+      const res = await quizApi.start(target.topic.id, { retake, questionCount: 10 });
       setQuizSession(res);
       const initAns: Record<string, string> = {};
       for (const a of res.savedAnswers || []) {

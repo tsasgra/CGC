@@ -193,7 +193,8 @@ export const overdueService = {
       };
     }
 
-    // Mode: 'cascade' — place selected topics + their transitive dependents + active topics >= resolvedTarget
+    // Mode: 'cascade' — pin selected topics onto resolvedTarget (honoring the user's explicit date choice
+    // even if resolvedTarget is a rest day in their weekly template), then reflow all remaining topics after it.
     const cascadeIdSet = new Set(targetSet);
     let expanded = true;
     while (expanded) {
@@ -209,19 +210,43 @@ export const overdueService = {
       }
     }
 
+    const minSelectedOrder = Math.min(...selectedTopics.map((t) => Number(t.order_index || 0)));
+
     const toCascade = allTopics.filter(
       (t) =>
         !t.is_hidden &&
         ACTIVE_TOPIC_STATUSES.includes(t.status) &&
-        (cascadeIdSet.has(t.id) || (toDateStr(t.scheduled_date) && toDateStr(t.scheduled_date) >= resolvedTarget))
+        (cascadeIdSet.has(t.id) ||
+          Number(t.order_index || 0) >= minSelectedOrder ||
+          (toDateStr(t.scheduled_date) && toDateStr(t.scheduled_date) >= resolvedTarget))
     );
 
-    const { assignments, capacityCheck } = computeDeterministicSchedule({
-      topics: toCascade,
+    const remainingToCascade = toCascade.filter((t) => !targetSet.has(t.id));
+
+    // Pin selected topics directly to resolvedTarget; compute remaining capacity on resolvedTarget for followers
+    const remainingTargetCap = Math.max(0, availableMinutes - movedMinutes);
+    const effectiveOverrides = new Map(scheduleData.overridesMap);
+    const followerStartDate =
+      remainingTargetCap > 0 || diffDays(resolvedTarget, examDate) <= 1
+        ? resolvedTarget
+        : addDays(resolvedTarget, 1);
+
+    if (followerStartDate === resolvedTarget) {
+      effectiveOverrides.set(resolvedTarget, { available_minutes: remainingTargetCap });
+    }
+
+    // Build synthetic completed-like anchors so prerequisites satisfied by selectedTopics allow followers on >= resolvedTarget
+    const anchoredTopics = [
+      ...selectedTopics.map((t) => ({ ...t, status: 'completed', scheduled_date: resolvedTarget })),
+      ...remainingToCascade
+    ];
+
+    const { assignments: followerAssignments, capacityCheck } = computeDeterministicSchedule({
+      topics: anchoredTopics,
       weeklyTemplate: scheduleData.weeklyTemplate,
-      overridesMap: scheduleData.overridesMap,
+      overridesMap: effectiveOverrides,
       examDateTime: course.exam_datetime,
-      startDate: resolvedTarget,
+      startDate: followerStartDate,
       strategy: course.strategy || 'normal',
       courseDailyMinutes: course.daily_study_minutes,
       hasCustomTemplate: Boolean(scheduleData.templateRow)
@@ -231,8 +256,10 @@ export const overdueService = {
     const nudges = [];
 
     for (const topic of toCascade) {
-      const assignedDate = assignments.get(topic.id) || resolvedTarget;
       const isMoved = targetSet.has(topic.id);
+      const assignedDate = isMoved
+        ? resolvedTarget
+        : followerAssignments.get(topic.id) || followerStartDate;
       const nextCount = isMoved ? Number(topic.reschedule_count || 0) + 1 : Number(topic.reschedule_count || 0);
 
       const updated = await db.updateOne(

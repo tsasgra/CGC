@@ -127,14 +127,16 @@ def generate_micro_quiz(req: MicroQuizGenerateRequest) -> MicroQuizGenerateRespo
         ]
 
         questions: List[QuestionWithAnswer] = []
+        used_hashes: Set[str] = set(exclude_set)
         salt = 0
         for idx in range(req.questionCount):
             qtype, prompt_txt, opts, hint, ans, exp = templates[idx % len(templates)]
             qhash = _question_hash(prompt_txt, req.topicId)
-            while qhash in exclude_set:
+            while qhash in used_hashes:
                 salt += 1
                 prompt_txt = f"[Biến thể {salt}] {prompt_txt}"
                 qhash = _question_hash(prompt_txt, req.topicId)
+            used_hashes.add(qhash)
             questions.append(
                 QuestionWithAnswer(
                     id=str(uuid.uuid4()),

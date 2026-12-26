@@ -18,7 +18,7 @@ function formatQuizQuestionsForClient(questions) {
 }
 
 export const quizService = {
-  async startMicroQuiz(course, topic, userId, { retake = false, questionCount = 3 } = {}) {
+  async startMicroQuiz(course, topic, userId, { retake = false, questionCount = 10 } = {}) {
     const breadcrumb = {
       courseTitle: course.title,
       chapterTitle: topic.chapter_title,
@@ -26,14 +26,16 @@ export const quizService = {
       topicTitle: topic.title
     };
 
-    // Resume unfinished attempt unless retake=true
+    // Resume unfinished attempt unless retake=true or requested questionCount exceeds old attempt
     if (!retake) {
       const existing = await db.findMany(
         'assessment_attempts',
         { user_id: userId, topic_id: topic.id, type: 'micro_quiz' },
         { orderBy: 'created_at', ascending: false }
       );
-      const inProgress = existing.find((a) => !a.submitted_at);
+      const inProgress = existing.find(
+        (a) => !a.submitted_at && (a.questions_snapshot || []).length >= questionCount
+      );
       if (inProgress) {
         return {
           attemptId: inProgress.id,

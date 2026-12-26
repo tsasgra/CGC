@@ -42,7 +42,7 @@ export function MakeupModal({
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [action, setAction] = useState<'tomorrow' | 'date' | 'skip'>('tomorrow');
   const [targetDate, setTargetDate] = useState<string>(getTomorrowIso);
-  const [dayMode, setDayMode] = useState<'merge' | 'cascade'>('merge');
+  const [dayMode, setDayMode] = useState<'merge' | 'cascade'>('cascade');
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,23 +86,27 @@ export function MakeupModal({
     setError(null);
     try {
       if (action === 'tomorrow') {
-        await overdueApi.rescheduleDay(courseId, {
+        const res = await overdueApi.rescheduleDay(courseId, {
           topicIds: selectedIds,
           quickAction: 'shift_tomorrow',
-          mode: 'merge',
+          mode: 'cascade',
           forceOverload: forceConfirm,
         });
-        onSuccess(`Đã đẩy ${selectedIds.length} chủ đề sang ngày mai!`);
+        const movedTotal = res.updatedTopics?.length || selectedIds.length;
+        onSuccess(`Đã đẩy sang ngày mai và tự động điều chỉnh lại ${movedTotal} chủ đề còn lại!`);
         onClose();
       } else if (action === 'date') {
-        await overdueApi.rescheduleDay(courseId, {
+        const res = await overdueApi.rescheduleDay(courseId, {
           topicIds: selectedIds,
           targetDate,
           mode: dayMode,
           forceOverload: forceConfirm,
         });
+        const movedTotal = res.updatedTopics?.length || selectedIds.length;
         onSuccess(
-          `Đã dời ${selectedIds.length} chủ đề sang ${targetDate} (${dayMode === 'cascade' ? 'tịnh tiến dây chuyền' : 'gộp vào ngày'}).`,
+          dayMode === 'cascade'
+            ? `Đã chuyển sang ${targetDate} và tự động điều chỉnh lịch cho ${movedTotal} chủ đề còn lại!`
+            : `Đã gộp ${selectedIds.length} chủ đề vào ngày ${targetDate}.`,
         );
         onClose();
       } else {
@@ -298,17 +302,6 @@ export function MakeupModal({
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => setDayMode('merge')}
-                    className={`flex-1 rounded-xl border py-2 text-xs font-bold ${
-                      dayMode === 'merge'
-                        ? 'border-[#3B82F6] bg-[#3B82F6]/15 text-white'
-                        : 'border-white/10 text-[#94A3B8]'
-                    }`}
-                  >
-                    Gộp vào ngày đó
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setDayMode('cascade')}
                     className={`flex-1 rounded-xl border py-2 text-xs font-bold ${
                       dayMode === 'cascade'
@@ -316,7 +309,18 @@ export function MakeupModal({
                         : 'border-white/10 text-[#94A3B8]'
                     }`}
                   >
-                    Tịnh tiến dây chuyền
+                    Tự động đẩy các bài sau (Khuyên dùng)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDayMode('merge')}
+                    className={`flex-1 rounded-xl border py-2 text-xs font-bold ${
+                      dayMode === 'merge'
+                        ? 'border-[#3B82F6] bg-[#3B82F6]/15 text-white'
+                        : 'border-white/10 text-[#94A3B8]'
+                    }`}
+                  >
+                    Chỉ gộp vào ngày đó
                   </button>
                 </div>
               </div>
@@ -325,7 +329,7 @@ export function MakeupModal({
             <div className="flex items-start gap-2 rounded-2xl border border-white/5 bg-[#0E1117] p-3 text-xs text-[#CBD5E1]">
               <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-[#3B82F6]" />
               <p>
-                Backend sẽ tự kiểm tra giới hạn ngày thi, quá tải giờ rảnh và kiến thức tiên quyết trước khi lưu.
+                Khi bạn đổi ngày, hệ thống sẽ tự động sắp xếp lại ngày học cho toàn bộ các chủ đề phía sau theo đúng thứ tự tiên quyết và quỹ giờ rảnh trước ngày thi.
               </p>
             </div>
           </div>

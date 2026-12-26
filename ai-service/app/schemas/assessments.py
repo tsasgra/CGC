@@ -13,7 +13,7 @@ class MicroQuizGenerateRequest(BaseModel):
     topicId: str = Field(..., min_length=1)
     topicTitle: str = Field(..., min_length=1)
     goalLevel: Literal["pass", "good", "excellent"] = "good"
-    questionCount: int = Field(default=3, ge=3, le=5)
+    questionCount: int = Field(default=10, ge=3, le=15)
     excludeQuestionHashes: List[str] = Field(default_factory=list)
 
 

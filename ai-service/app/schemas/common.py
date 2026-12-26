@@ -67,8 +67,6 @@ class SyllabusTree(BaseModel):
 
 
 class QuestionWithAnswer(BaseModel):
-    model_config = ConfigDict(extra="allow")
-
     id: str
     questionHash: Optional[str] = None
     chapterId: Optional[str] = None

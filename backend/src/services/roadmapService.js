@@ -487,7 +487,7 @@ export const roadmapService = {
           : null
       },
       microQuizSummary: {
-        questionCount: 3,
+        questionCount: 10,
         passThreshold: env.microQuizPassThreshold,
         lastAttempt: lastAttemptRow
           ? {

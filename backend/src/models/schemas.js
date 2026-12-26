@@ -251,7 +251,7 @@ export const skipOverdueSchema = z.object({
 // ---------------------------------------------------------------------------
 export const startQuizSchema = z.object({
   retake: z.boolean().optional().default(false),
-  questionCount: z.number().int().min(3).max(5).optional().default(3)
+  questionCount: z.number().int().min(3).max(15).optional().default(10)
 });
 
 const answerEntrySchema = z.object({
