@@ -10,6 +10,13 @@ dist-ssr/
 .env
 .env.local
 .env.*.local
+backend/.env
+ai-service/.env
+
+# Python / AI Service
+.venv/
+__pycache__/
+*.pyc
 
 # Editor & OS files
 .vscode/

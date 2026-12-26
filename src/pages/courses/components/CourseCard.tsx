@@ -1,10 +1,11 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Trash2 } from 'lucide-react';
 import { CourseArtwork } from './CourseArtwork';
 import { countLessons, type CourseCardTheme, type CourseItem } from './coursesData';
 
 interface CourseCardProps {
   item: CourseItem;
   onSelectCourse: (item: CourseItem) => void;
+  onDeleteCourse: (courseId: string) => void;
 }
 
 const THEME_STYLES: Record<
@@ -37,7 +38,11 @@ const THEME_STYLES: Record<
   },
 };
 
-export function CourseCard({ item, onSelectCourse }: CourseCardProps) {
+export function CourseCard({
+  item,
+  onSelectCourse,
+  onDeleteCourse,
+}: CourseCardProps) {
   const styles = THEME_STYLES[item.theme];
   const chapterCount = item.course.chapters.length;
   const lessonCount = countLessons(item.course);
@@ -88,8 +93,8 @@ export function CourseCard({ item, onSelectCourse }: CourseCardProps) {
           </div>
         </div>
 
-        {/* Action Pill Button */}
-        <div className="mt-4">
+        {/* Action Pill Button + Delete Button */}
+        <div className="mt-4 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => onSelectCourse(item)}
@@ -97,6 +102,16 @@ export function CourseCard({ item, onSelectCourse }: CourseCardProps) {
           >
             <span>{isStarted ? 'Học tiếp' : 'Bắt đầu'}</span>
             <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onDeleteCourse(item.course.id)}
+            title="Xóa môn học"
+            aria-label={`Xóa môn ${item.course.title}`}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F45D32]/25 bg-[#F45D32]/10 text-[#F45D32] transition-colors hover:bg-[#F45D32] hover:text-white"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>

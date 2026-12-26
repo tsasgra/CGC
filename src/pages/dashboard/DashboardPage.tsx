@@ -4,7 +4,13 @@ import {
   PROFILE_UPDATED_EVENT,
   loadUserProfile,
 } from '../../layouts/userProfile';
-import { loadLatestStudyPlan } from '../../services/supabase';
+import {
+  fetchLiveUserBundle,
+  SUPABASE_DATA_UPDATED_EVENT,
+  toggleTodayStudyActivityInSupabase,
+  updateCourseExamPlan,
+  updateCourseGoalScore,
+} from '../../services/supabaseData';
 import { ActivityCalendarCard } from './components/ActivityCalendarCard';
 import { CourseProgressCard } from './components/CourseProgressCard';
 import { DailyBanner } from './components/DailyBanner';
@@ -14,29 +20,115 @@ import { GoalCard } from './components/GoalCard';
 import { MasteryCard } from './components/MasteryCard';
 import { StreakCard } from './components/StreakCard';
 import {
+  addDays,
   calcStreak,
   computeCourseMetrics,
-  createDemoDashboardState,
   dateKey,
-  loadDashboardState,
-  mergeSyncedStudyPlan,
-  saveDashboardState,
 } from './dashboardData';
-import type { CourseComputedMetrics, DashboardModalState, DashboardState } from './types';
+import type {
+  CourseComputedMetrics,
+  DashboardCourse,
+  DashboardCoursePlan,
+  DashboardModalState,
+  DashboardState,
+} from './types';
 import './dashboard.css';
+
+function createEmptyDashboardState(): DashboardState {
+  const profile = loadUserProfile();
+  return {
+    studentName: profile.displayName || 'Học viên',
+    selectedCourseId: '',
+    courses: [],
+    plans: {},
+    activityDates: [],
+  };
+}
 
 export function DashboardPage() {
   const navigate = useNavigate();
   const [today, setToday] = useState<string>(() => dateKey());
-  const [state, setState] = useState<DashboardState>(() => {
-    const initial = loadDashboardState(dateKey());
-    const profile = loadUserProfile();
-    return { ...initial, studentName: profile.displayName };
-  });
+  const [state, setState] = useState<DashboardState>(() => createEmptyDashboardState());
+  const [nextTopicIdByCourse, setNextTopicIdByCourse] = useState<Record<string, string>>({});
   const [selectedExamCourseId, setSelectedExamCourseId] = useState<string>('');
   const [modal, setModal] = useState<DashboardModalState>(null);
 
   useEffect(() => {
+    let active = true;
+
+    const loadFromSupabase = async () => {
+      const bundle = await fetchLiveUserBundle();
+      if (!active) return;
+
+      if (!bundle) {
+        setState(createEmptyDashboardState());
+        return;
+      }
+
+      const nextTopicMap: Record<string, string> = {};
+      const courses: DashboardCourse[] = bundle.courses.map((c) => {
+        const courseTopics = bundle.topics.filter((t) => t.course_id === c.id);
+        const completedCount = courseTopics.filter((t) => t.status === 'completed').length;
+        const reviewCount = courseTopics.filter((t) => t.status === 'needs_review').length;
+        const skippedCount = courseTopics.filter((t) => t.status === 'skipped').length;
+        const overdueCount = courseTopics.filter((t) => t.overdue && t.status !== 'completed').length;
+        const pendingTopics = courseTopics.filter(
+          (t) => t.status !== 'completed' && t.status !== 'skipped'
+        );
+        const remainingMinutes = pendingTopics.reduce(
+          (sum, t) => sum + (t.estimated_minutes || 35),
+          0
+        );
+        const nextTopic = pendingTopics[0] ?? null;
+        if (nextTopic) {
+          nextTopicMap[c.id] = nextTopic.id;
+        }
+
+        return {
+          id: c.id,
+          name: c.title,
+          totalTopics: courseTopics.length,
+          completedCount,
+          reviewCount,
+          skippedCount,
+          nextTopicTitle: nextTopic?.title ?? null,
+          nextTopicMinutes: nextTopic?.estimated_minutes ?? 0,
+          overdueCount,
+          remainingMinutes,
+          source: 'synced',
+        };
+      });
+
+      setNextTopicIdByCourse(nextTopicMap);
+
+      const plans: Record<string, DashboardCoursePlan> = {};
+      for (const c of bundle.courses) {
+        const examIso = c.exam_datetime
+          ? c.exam_datetime.slice(0, 10)
+          : addDays(dateKey(), 14);
+        plans[c.id] = {
+          examDate: examIso,
+          goalScore: Number(c.goal_score) || 8.0,
+          dailyMinutes: c.daily_study_minutes || 45,
+        };
+      }
+
+      const activityDates = bundle.activityLogs.map((l) => l.study_date);
+
+      setState((prev) => ({
+        studentName: bundle.user.display_name || loadUserProfile().displayName || 'Học viên',
+        selectedCourseId:
+          courses.some((c) => c.id === prev.selectedCourseId)
+            ? prev.selectedCourseId
+            : (courses[0]?.id ?? ''),
+        courses,
+        plans,
+        activityDates,
+      }));
+    };
+
+    void loadFromSupabase();
+
     const syncName = () => {
       const profile = loadUserProfile();
       setState((prev) =>
@@ -45,11 +137,13 @@ export function DashboardPage() {
           : { ...prev, studentName: profile.displayName },
       );
     };
+
     window.addEventListener(PROFILE_UPDATED_EVENT, syncName);
-    window.addEventListener('storage', syncName);
+    window.addEventListener(SUPABASE_DATA_UPDATED_EVENT, loadFromSupabase);
     return () => {
+      active = false;
       window.removeEventListener(PROFILE_UPDATED_EVENT, syncName);
-      window.removeEventListener('storage', syncName);
+      window.removeEventListener(SUPABASE_DATA_UPDATED_EVENT, loadFromSupabase);
     };
   }, []);
 
@@ -59,21 +153,6 @@ export function DashboardPage() {
     }, 30_000);
     return () => window.clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    void loadLatestStudyPlan().then(({ data }) => {
-      if (cancelled || !data) return;
-      setState((prev) => mergeSyncedStudyPlan(prev, data, dateKey()));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    saveDashboardState(state);
-  }, [state]);
 
   const activitySet = useMemo(() => new Set(state.activityDates), [state.activityDates]);
   const streakCount = useMemo(() => calcStreak(activitySet, today), [activitySet, today]);
@@ -120,6 +199,7 @@ export function DashboardPage() {
 
   const handleChangeGoal = (nextGoal: number) => {
     if (!activeCourse) return;
+    void updateCourseGoalScore(activeCourse.id, nextGoal);
     setState((prev) => {
       const currentPlan = prev.plans[activeCourse.id];
       if (!currentPlan) return prev;
@@ -137,6 +217,7 @@ export function DashboardPage() {
   };
 
   const handleSaveExamPlan = (courseId: string, examDate: string, dailyMinutes: number) => {
+    void updateCourseExamPlan(courseId, examDate, dailyMinutes);
     setState((prev) => {
       const currentPlan = prev.plans[courseId];
       if (!currentPlan) return prev;
@@ -167,14 +248,28 @@ export function DashboardPage() {
         activityDates: [...nextSet],
       };
     });
+    void toggleTodayStudyActivityInSupabase(activeCourse?.id);
+  };
+
+  const handleContinueLearning = () => {
+    const targetCourse = nextCourse ?? activeCourse;
+    if (targetCourse && nextTopicIdByCourse[targetCourse.id]) {
+      navigate(
+        `/learn/${encodeURIComponent(targetCourse.id)}/${encodeURIComponent(nextTopicIdByCourse[targetCourse.id])}`
+      );
+      return;
+    }
+    handleOpenRoadmap(targetCourse?.id);
   };
 
   const handleOpenRoadmap = (courseId?: string) => {
     const targetId = courseId ?? activeCourse?.id;
     if (targetId) {
       setState((prev) => ({ ...prev, selectedCourseId: targetId }));
+      navigate(`/roadmap?courseId=${encodeURIComponent(targetId)}`);
+      return;
     }
-    navigate('/roadmap', { state: targetId ? { courseId: targetId } : undefined });
+    navigate('/roadmap');
   };
 
   const handleBrowseCourses = () => {
@@ -182,9 +277,7 @@ export function DashboardPage() {
   };
 
   const handleRestoreDemo = () => {
-    const demo = createDemoDashboardState(today);
-    setState(demo);
-    setSelectedExamCourseId('');
+    navigate('/courses');
   };
 
   return (
@@ -194,7 +287,7 @@ export function DashboardPage() {
           studentName={state.studentName}
           activeCourse={activeCourse}
           nextCourse={nextCourse}
-          onContinue={() => handleOpenRoadmap(nextCourse?.id ?? activeCourse?.id)}
+          onContinue={handleContinueLearning}
           onBrowseCourses={handleBrowseCourses}
         />
 

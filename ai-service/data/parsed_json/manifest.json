@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-26T06:05:01.075870+00:00",
+  "sourceRoot": "C:\\Users\\Asus\\Downloads\\minihack-20261226T054714Z-1-001\\minihack\\tailieu",
+  "courses": {
+    "giaitich": {
+      "code": "GT1",
+      "baseCourseId": "11111111-1111-4111-8111-111111111101",
+      "title": "Giải tích 1",
+      "uniqueDocuments": 13,
+      "duplicatesSkipped": 0,
+      "totalPages": 260,
+      "parsedJsonFile": "giaitich_parsed.json",
+      "documentsSummary": [
+        {
+          "chapterFolder": "chuong1",
+          "fileName": "Giải đề cương chương 1.pdf",
+          "pageCount": 65
+        },
+        {
+          "chapterFolder": "chuong1",
+          "fileName": "GT1 - Chương 1 - Bài tập phân dạng.pdf",
+          "pageCount": 20
+        },
+        {
+          "chapterFolder": "chuong2",
+          "fileName": "Giải tích 1 - Chương 2 - Giải đề cương.pdf",
+          "pageCount": 50
+        },
+        {
+          "chapterFolder": "chuong2",
+          "fileName": "Giải đề cương Giải tích 1 chương 2 - CLBHTHT.pdf",
+          "pageCount": 50
+        },
+        {
+          "chapterFolder": "chuong2",
+          "fileName": "GT1 - Chương 2 - Bài tập phân dạng.pdf",
+          "pageCount": 18
+        },
+        {
+          "chapterFolder": "chuong2",
+          "fileName": "Lý thuyết + Bài tập minh họa - 2.1 Tích phân bất định.pdf",
+          "pageCount": 6
+        },
+        {
+          "chapterFolder": "chuong2",
+          "fileName": "Lý thuyết + Bài tập minh họa - 2.2 Tích phân xác định.pdf",
+          "pageCount": 8
+        },
+        {
+          "chapterFolder": "chuong2",
+          "fileName": "Lý thuyết + Bài tập minh họa - 2.3 Tích phân suy rộng.pdf",
+          "pageCount": 5
+        },
+        {
+          "chapterFolder": "chuong2",
+          "fileName": "Lý thuyết + Bài tập minh họa - 2.4 Ứng dụng tích phân.pdf",
+          "pageCount": 6
+        },
+        {
+          "chapterFolder": "chuong3",
+          "fileName": "Giải tích 1 - Chương 3 - Giải đề cương.pdf",
+          "pageCount": 24
+        },
+        {
+          "chapterFolder": "chuong3",
+          "fileName": "GT1 - Chương 3 - Lý thuyết tuần 10 - Đạo hàm_ vi phân hàm hiều biến.pdf",
+          "pageCount": 3
+        },
+        {
+          "chapterFolder": "chuong3",
+          "fileName": "GT1 - Chương 3 - Lý thuyết tuần 11 - Cực trị hàm nhiều biến.pdf",
+          "pageCount": 3
+        },
+        {
+          "chapterFolder": "chuong3",
+          "fileName": "GT1 - Chương 3 - Lý thuyết tuần 9 - Giới hạn_liên tục hàm nhiều biến.pdf",
+          "pageCount": 2
+        }
+      ]
+    },
+    "daiso": {
+      "code": "DS",
+      "baseCourseId": "11111111-1111-4111-8111-111111111102",
+      "title": "Đại số",
+      "uniqueDocuments": 11,
+      "duplicatesSkipped": 0,
+      "totalPages": 217,
+      "parsedJsonFile": "daiso_parsed.json",
+      "documentsSummary": [
+        {
+          "chapterFolder": "chuong1",
+          "fileName": "Đại số - Chương 1 - Bài tập phân dạng.pdf",
+          "pageCount": 17
+        },
+        {
+          "chapterFolder": "chuong2",
+          "fileName": "Đại số - Chương 2 - Bài tập phân dạng.pdf",
+          "pageCount": 20
+        },
+        {
+          "chapterFolder": "chuong3",
+          "fileName": "Chương 3_ KHÔNG GIAN VÉC TƠ.pdf",
+          "pageCount": 22
+        },
+        {
+          "chapterFolder": "chuong4",
+          "fileName": "1. Tổng hợp Lý thuyết môn Đại số - Chương 4.pdf",
+          "pageCount": 18
+        },
+        {
+          "chapterFolder": "chuong4",
+          "fileName": "2.1 Giải đề cương môn Đại số - Chương 4 (Phần 1).1 Giải đề cương môn Đại số - Chương 4 (Phần 1).pdf",
+          "pageCount": 10
+        },
+        {
+          "chapterFolder": "chuong4",
+          "fileName": "2.2 Giải đề cương môn Đại số - Chương 4 (Phần 2).2 Giải đề cương môn Đại số - Chương 4 (Phần 2).pdf",
+          "pageCount": 24
+        },
+        {
+          "chapterFolder": "chuong4",
+          "fileName": "3. Bài kiểm tra ngắn môn Đại số - Chương 4.pdf",
+          "pageCount": 11
+        },
+        {
+          "chapterFolder": "chuong5",
+          "fileName": "1. Tổng hợp Lý thuyết môn Đại số - Chương 5.pdf",
+          "pageCount": 17
+        },
+        {
+          "chapterFolder": "chuong5",
+          "fileName": "2. Bài kiểm tra ngắn môn Đại số - Chương 5.pdf",
+          "pageCount": 11
+        },
+        {
+          "chapterFolder": "chuong5",
+          "fileName": "3. Giải đề cương môn Đại số - Chương 5.pdf",
+          "pageCount": 34
+        },
+        {
+          "chapterFolder": "chuong5",
+          "fileName": "4. Bài tập chia dạng môn Đại số - Chương 5.pdf",
+          "pageCount": 33
+        }
+      ]
+    }
+  }
+}

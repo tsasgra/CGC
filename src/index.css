@@ -19,6 +19,192 @@
 
 @layer base {
   body {
-    @apply bg-[#0E1117] font-sans text-[#F8FAFC] antialiased;
+    @apply bg-[#0E1117] font-sans text-[#F8FAFC] antialiased transition-colors duration-200;
   }
+
+  /* Sleek themed thin scrollbars across the whole app */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.28);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(96, 165, 250, 0.55);
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+  }
+}
+
+html[data-theme="light"] * {
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+html[data-theme="light"] *::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.32);
+}
+
+html[data-theme="light"] *::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(59, 130, 246, 0.55);
+}
+
+/* ==========================================================================
+   MiuLearn Light Bento Theme ([data-theme="light"])
+   Clean, high-contrast light surfaces while preserving vibrant Bento cards
+   ========================================================================== */
+
+html[data-theme="light"] body {
+  background-color: #f4f6fb;
+  color: #0f172a;
+}
+
+/* Main App Shell & Page Canvas */
+html[data-theme="light"] .bg-\[\#0E1117\],
+html[data-theme="light"] .bg-\[\#0E1117\]\/95,
+html[data-theme="light"] .bg-\[\#0E1117\]\/85,
+html[data-theme="light"] .bg-\[\#0E1117\]\/75,
+html[data-theme="light"] .bg-\[\#0E1117\]\/70,
+html[data-theme="light"] .bg-\[\#0E1117\]\/60 {
+  background-color: #f4f6fb;
+}
+
+/* Sticky Top Header in Light Mode */
+html[data-theme="light"] header.bg-\[\#0E1117\]\/95 {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-bottom-color: #e2e8f0;
+}
+
+/* Elevated Cards & Modals */
+html[data-theme="light"] .bg-\[\#1B202C\],
+html[data-theme="light"] .bg-\[\#1B202C\]\/50,
+html[data-theme="light"] .bg-\[\#1B202C\]\/40,
+html[data-theme="light"] .bg-\[\#161B26\],
+html[data-theme="light"] .bg-\[\#131826\]\/70,
+html[data-theme="light"] .bg-\[\#1E2433\] {
+  background-color: #ffffff;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* Modal Top Header Bar */
+html[data-theme="light"] .bg-\[\#11151F\] {
+  background-color: #f8fafc;
+}
+
+/* Nested Dark Containers inside Cards -> Soft Cool Gray */
+html[data-theme="light"] .bg-\[\#1B202C\] .bg-\[\#0E1117\],
+html[data-theme="light"] .bg-\[\#1B202C\] .bg-\[\#0E1117\]\/85,
+html[data-theme="light"] .bg-\[\#1B202C\] .bg-\[\#0E1117\]\/75,
+html[data-theme="light"] .bg-\[\#1B202C\] .bg-\[\#0E1117\]\/70 {
+  background-color: #f8fafc;
+}
+
+/* Formula Callout & Contextual AI Boxes in Learn Page */
+html[data-theme="light"] .bg-\[\#142038\],
+html[data-theme="light"] .bg-\[\#121C2E\],
+html[data-theme="light"] .bg-\[\#1E2B47\] {
+  background-color: #eff6ff;
+}
+
+html[data-theme="light"] .bg-\[\#142038\] p,
+html[data-theme="light"] .bg-\[\#121C2E\],
+html[data-theme="light"] .bg-\[\#1E2B47\] {
+  color: #1e3a8a;
+}
+
+/* Borders & Rings */
+html[data-theme="light"] .border-white\/5,
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/15,
+html[data-theme="light"] .ring-white\/5,
+html[data-theme="light"] .ring-white\/10 {
+  border-color: #e2e8f0;
+  --tw-ring-color: #e2e8f0;
+}
+
+/* Subtle dark tracks */
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/10 {
+  background-color: #e2e8f0;
+}
+
+/* Typography in Light Mode */
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-\[\#F8FAFC\] {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .text-\[\#E2E8F0\],
+html[data-theme="light"] .text-\[\#CBD5E1\] {
+  color: #334155;
+}
+
+html[data-theme="light"] .text-\[\#94A3B8\] {
+  color: #64748b;
+}
+
+/* Keep crisp white text inside vibrant solid Bento buttons, badges, and dark hero banner */
+html[data-theme="light"] .bg-\[\#3B82F6\],
+html[data-theme="light"] .bg-\[\#3B82F6\] *,
+html[data-theme="light"] .bg-\[\#9B6BFF\],
+html[data-theme="light"] .bg-\[\#9B6BFF\] *,
+html[data-theme="light"] .bg-\[\#6D4AFF\],
+html[data-theme="light"] .bg-\[\#6D4AFF\] *,
+html[data-theme="light"] .bg-\[\#F45D32\],
+html[data-theme="light"] .bg-\[\#F45D32\] *,
+html[data-theme="light"] .bg-\[\#4A78FF\],
+html[data-theme="light"] .bg-\[\#4A78FF\] *,
+html[data-theme="light"] .bg-blue-600,
+html[data-theme="light"] .bg-blue-600 *,
+html[data-theme="light"] .from-\[\#162238\] .text-white,
+html[data-theme="light"] .from-\[\#162238\] .text-\[\#CBD5E1\],
+html[data-theme="light"] .from-\[\#162238\] .text-\[\#94A3B8\] {
+  color: #ffffff;
+}
+
+/* Keep dropdown inside Hero Banner readable in Light Mode */
+html[data-theme="light"] .from-\[\#162238\] .bg-\[\#1B202C\] .text-white,
+html[data-theme="light"] .from-\[\#162238\] .bg-\[\#1B202C\] .text-\[\#CBD5E1\] {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .from-\[\#162238\] .bg-\[\#1B202C\] .text-\[\#94A3B8\] {
+  color: #64748b;
+}
+
+/* Dashboard scoped CSS variables in Light Mode */
+html[data-theme="light"] .miu-dashboard {
+  --miu-dark: #ffffff;
+  --miu-dark-elevated: #f1f5f9;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .miu-dashboard .miu-daily-bar,
+html[data-theme="light"] .miu-dashboard .miu-card-dark {
+  border-color: #e2e8f0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .miu-dashboard .miu-daily-bar h1,
+html[data-theme="light"] .miu-dashboard .miu-card-dark h2 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .miu-dashboard .miu-daily-bar p,
+html[data-theme="light"] .miu-dashboard .miu-card-dark .miu-cal-month {
+  color: #475569;
 }

@@ -8,7 +8,7 @@ import type {
 
 export const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as const;
 
-const DASHBOARD_STORAGE_KEY = 'miulearn.dashboard.v1';
+const DASHBOARD_STORAGE_KEY = 'miulearn.dashboard.v2';
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
 
@@ -93,41 +93,28 @@ export function createDemoDashboardState(today: string = dateKey()): DashboardSt
   const courses: DashboardCourse[] = [
     {
       id: 'gt1',
-      name: 'Giải tích 1',
-      totalTopics: 12,
-      completedCount: 5,
+      name: 'Giải tích I',
+      totalTopics: 7,
+      completedCount: 2,
       reviewCount: 0,
       skippedCount: 0,
       nextTopicTitle: 'Các quy tắc tính đạo hàm',
       nextTopicMinutes: 45,
       overdueCount: 0,
-      remainingMinutes: 275,
+      remainingMinutes: 210,
       source: 'demo',
     },
     {
       id: 'ds',
-      name: 'Đại số tuyến tính',
-      totalTopics: 6,
+      name: 'Đại số',
+      totalTopics: 5,
       completedCount: 0,
       reviewCount: 0,
       skippedCount: 0,
-      nextTopicTitle: 'Ma trận và phép cộng',
-      nextTopicMinutes: 30,
+      nextTopicTitle: 'Phép toán ma trận & Ma trận nghịch đảo',
+      nextTopicMinutes: 40,
       overdueCount: 0,
-      remainingMinutes: 230,
-      source: 'demo',
-    },
-    {
-      id: 'gt2',
-      name: 'Giải tích 2',
-      totalTopics: 6,
-      completedCount: 0,
-      reviewCount: 0,
-      skippedCount: 0,
-      nextTopicTitle: 'Tích phân kép trên hình chữ nhật',
-      nextTopicMinutes: 35,
-      overdueCount: 0,
-      remainingMinutes: 230,
+      remainingMinutes: 200,
       source: 'demo',
     },
   ];
@@ -140,11 +127,6 @@ export function createDemoDashboardState(today: string = dateKey()): DashboardSt
     },
     ds: {
       examDate: addDays(today, 18),
-      goalScore: 8.0,
-      dailyMinutes: 45,
-    },
-    gt2: {
-      examDate: addDays(today, 23),
       goalScore: 8.0,
       dailyMinutes: 45,
     },

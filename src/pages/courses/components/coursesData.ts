@@ -12,8 +12,8 @@ export interface CourseItem {
 }
 
 export const CALCULUS_1_COURSE: CourseData = {
-  id: 'calculus-1-hust',
-  title: 'Giải tích 1',
+  id: 'calculus-1',
+  title: 'Giải tích I',
   description:
     'Đề cương ôn thi Giải tích 1 HUST gồm 5 chương trọng tâm: Giới hạn, Đạo hàm, Tích phân và Phương trình vi phân.',
   aiGenerated: false,
@@ -307,7 +307,7 @@ export const CALCULUS_2_COURSE: CourseData = {
 };
 
 export interface PresetSubjectOption {
-  key: 'calculus-1' | 'linear-algebra' | 'calculus-2';
+  key: 'calculus-1' | 'linear-algebra';
   shortLabel: string;
   symbol: string;
   theme: CourseCardTheme;
@@ -320,7 +320,7 @@ export interface PresetSubjectOption {
 export const PRESET_SUBJECTS: PresetSubjectOption[] = [
   {
     key: 'calculus-1',
-    shortLabel: 'Giải tích 1',
+    shortLabel: 'Giải tích I',
     symbol: '∫',
     theme: 'mint',
     artwork: 'calculus',
@@ -336,17 +336,7 @@ export const PRESET_SUBJECTS: PresetSubjectOption[] = [
     artwork: 'linear-algebra',
     iconBgClass: 'bg-[#9B6BFF]/15',
     iconTextClass: 'text-[#9B6BFF]',
-    course: LINEAR_ALGEBRA_COURSE,
-  },
-  {
-    key: 'calculus-2',
-    shortLabel: 'Giải tích 2',
-    symbol: '∂',
-    theme: 'mint',
-    artwork: 'calculus',
-    iconBgClass: 'bg-[#2EC492]/15',
-    iconTextClass: 'text-[#2EC492]',
-    course: CALCULUS_2_COURSE,
+    course: { ...LINEAR_ALGEBRA_COURSE, id: 'linear-algebra', title: 'Đại số' },
   },
 ];
 
@@ -356,10 +346,10 @@ export const INITIAL_COURSES: CourseItem[] = [
     theme: 'mint',
     artwork: 'calculus',
     badgeText: 'Có sẵn · HUST',
-    progress: 42,
+    progress: 29,
   },
   {
-    course: LINEAR_ALGEBRA_COURSE,
+    course: { ...LINEAR_ALGEBRA_COURSE, id: 'linear-algebra', title: 'Đại số' },
     theme: 'purple',
     artwork: 'linear-algebra',
     badgeText: 'Có sẵn · HUST',

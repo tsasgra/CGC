@@ -7,19 +7,15 @@ import {
   FileText,
   FileUp,
   Loader2,
-  Play,
   Sparkles,
   X,
 } from 'lucide-react';
-import type { CourseData, MasteryLevel } from '../../../types/study';
-import { parseSyllabusToCourse } from '../../../services/gemini';
-import { generateSchedule } from '../../../utils/scheduleEngine';
-import { saveStudyPlan } from '../../../services/supabase';
+import type { CourseData } from '../../../types/study';
+import { importSyllabusLive } from '../../../services/aiBridge';
+import { createCourseInSupabase } from '../../../services/supabaseData';
 import {
-  buildDemoCourseFromText,
   countLessons,
   PRESET_SUBJECTS,
-  SAMPLE_SYLLABUS_TEXT,
   type CourseCardTheme,
   type CourseItem,
   type PresetSubjectOption,
@@ -85,6 +81,7 @@ export function AddCourseModal({
 }: AddCourseModalProps) {
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const dateInputRef = useRef<HTMLInputElement | null>(null);
 
   const [step, setStep] = useState<1 | 2>(1);
   const [selectedPresetKey, setSelectedPresetKey] =
@@ -94,6 +91,7 @@ export function AddCourseModal({
 
   // Step 2: Uploaded/AI-parsed course override & learned topics checklist
   const [customCourse, setCustomCourse] = useState<CourseData | null>(null);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [checkedLessonIds, setCheckedLessonIds] = useState<Record<string, boolean>>({});
   const [isDragOver, setIsDragOver] = useState(false);
   const [showPasteBox, setShowPasteBox] = useState(false);
@@ -134,6 +132,7 @@ export function AddCourseModal({
   const handleSelectPreset = (key: PresetSubjectOption['key']) => {
     setSelectedPresetKey(key);
     setCustomCourse(null);
+    setUploadedFile(null);
     setCheckedLessonIds({});
     setAiError(null);
   };
@@ -145,11 +144,29 @@ export function AddCourseModal({
     }));
   };
 
-  const analyzeTextWithGemini = async (rawText: string) => {
+  const toggleChapterChecked = (chapterId: string) => {
+    const chapter = activeCourse.chapters.find((c) => c.id === chapterId);
+    if (!chapter) return;
+    const allChecked = chapter.lessons.every((l) => checkedLessonIds[l.id]);
+    setCheckedLessonIds((prev) => {
+      const next = { ...prev };
+      for (const l of chapter.lessons) {
+        next[l.id] = !allChecked;
+      }
+      return next;
+    });
+  };
+
+  const analyzeTextWithGemini = async (rawText: string, file?: File | null) => {
     setAiError(null);
     setAiLoading(true);
     try {
-      const parsed = await parseSyllabusToCourse(rawText);
+      const { course: parsed } = await importSyllabusLive({
+        rawText,
+        file,
+        examDate,
+        dailyMinutes,
+      });
       setCustomCourse({ ...parsed, aiGenerated: true });
       setCheckedLessonIds({});
       setShowPasteBox(false);
@@ -167,6 +184,7 @@ export function AddCourseModal({
 
   const handleProcessFile = async (file: File) => {
     setAiError(null);
+    setUploadedFile(file);
 
     if (file.name.toLowerCase().endsWith('.json')) {
       try {
@@ -204,7 +222,7 @@ export function AddCourseModal({
     // PDF, DOCX, or Image: synthesize filename syllabus prompt for Gemini
     const baseName = file.name.replace(/\.[^.]+$/, '');
     const promptSeed = `Môn: ${baseName}\nTệp tài liệu tải lên: ${file.name}\nHãy tạo đề cương ôn thi đại học chi tiết gồm 4 chương trọng tâm cho môn "${baseName}".`;
-    await analyzeTextWithGemini(promptSeed);
+    await analyzeTextWithGemini(promptSeed, file);
   };
 
   const handleFileInputChange = async (
@@ -224,50 +242,21 @@ export function AddCourseModal({
     await handleProcessFile(file);
   };
 
-  const handleUseDemoAiFallback = () => {
-    const source = pasteText.trim() || SAMPLE_SYLLABUS_TEXT;
-    const demoCourse = buildDemoCourseFromText(source);
-    setCustomCourse(demoCourse);
-    setCheckedLessonIds({});
-    setAiError(null);
-    setShowPasteBox(false);
-  };
-
-  const finalizeAndNavigate = async (useSampleQuickStart = false) => {
+  const finalizeAndNavigate = async () => {
     setSubmitting(true);
-    const courseToSave = useSampleQuickStart
-      ? selectedPreset.course
-      : activeCourse;
-    const totalDays = calcDaysUntil(examDate);
+    const courseToSave = activeCourse;
 
-    const chapterMastery: Record<string, MasteryLevel> = Object.fromEntries(
-      courseToSave.chapters.map((ch) => {
-        if (useSampleQuickStart) return [ch.id, 'vague' as MasteryLevel];
-        const total = ch.lessons.length;
-        const done = ch.lessons.filter((l) => checkedLessonIds[l.id]).length;
-        if (total > 0 && done === total) return [ch.id, 'solid' as MasteryLevel];
-        if (done > 0) return [ch.id, 'vague' as MasteryLevel];
-        return [ch.id, 'unknown' as MasteryLevel];
-      })
-    );
-
-    const scheduleDays = generateSchedule(
-      courseToSave,
-      chapterMastery,
-      totalDays
-    );
-
-    await saveStudyPlan({
-      course_title: courseToSave.title,
-      total_days: totalDays,
-      chapter_mastery: chapterMastery,
-      course_data: courseToSave,
-      schedule_days: scheduleDays,
+    const created = await createCourseInSupabase({
+      course: courseToSave,
+      examIsoDate: examDate,
+      dailyMinutes,
+      checkedLessonIds,
+      uploadedFile,
     });
 
     const totalTopicCount = countLessons(courseToSave);
     const initialProgress =
-      !useSampleQuickStart && totalTopicCount > 0
+      totalTopicCount > 0
         ? Math.round((learnedCount / totalTopicCount) * 100)
         : 0;
 
@@ -276,16 +265,22 @@ export function AddCourseModal({
       : selectedPreset.theme;
 
     onCourseCreated({
-      course: courseToSave,
+      course: created
+        ? { ...courseToSave, id: created.id }
+        : courseToSave,
       theme,
       artwork: courseToSave.aiGenerated ? 'ai' : selectedPreset.artwork,
-      badgeText: courseToSave.aiGenerated ? 'AI-generated' : 'Có sẵn · HUST',
+      badgeText: courseToSave.aiGenerated ? 'AI-generated' : 'Supabase · HUST',
       progress: initialProgress,
     });
 
     setSubmitting(false);
     onClose();
-    navigate('/roadmap');
+    navigate(
+      created
+        ? `/roadmap?courseId=${encodeURIComponent(created.id)}`
+        : '/roadmap'
+    );
   };
 
   return (
@@ -294,11 +289,11 @@ export function AddCourseModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-3xl border border-white/10 bg-[#1B202C] shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1B202C] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-white/5 bg-[#11151F] px-5 py-3.5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/5 bg-[#11151F] px-5 py-3.5">
           <div className="flex items-center gap-2">
             <MiuLearnMiniIcon />
             <span className="text-base font-extrabold tracking-tight text-white">
@@ -345,7 +340,7 @@ export function AddCourseModal({
         </div>
 
         {/* Modal Body */}
-        <div className="p-6">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6">
           {step === 1 ? (
             /* STEP 1: Chọn môn & Ngày thi */
             <div>
@@ -356,8 +351,8 @@ export function AddCourseModal({
                 Chọn môn và thời gian ôn tập trước ngày thi.
               </p>
 
-              {/* 3 Preset Subject Cards */}
-              <div className="mt-5 grid grid-cols-3 gap-3">
+              {/* 2 Preset Subject Cards (Giải tích I & Đại số) */}
+              <div className="mt-5 grid grid-cols-2 gap-3">
                 {PRESET_SUBJECTS.map((subj) => {
                   const isSelected = selectedPresetKey === subj.key;
                   return (
@@ -388,22 +383,44 @@ export function AddCourseModal({
                 })}
               </div>
 
-              {/* Exam Date Input */}
+              {/* Exam Date Input (click anywhere to open calendar picker) */}
               <div className="mt-5">
-                <label
-                  htmlFor="exam-date-input"
-                  className="block text-xs font-bold text-[#F8FAFC]"
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="exam-date-input"
+                    className="block text-xs font-bold text-[#F8FAFC]"
+                  >
+                    Ngày thi
+                  </label>
+                  <span className="text-xs font-bold text-[#3B82F6]">
+                    Còn {calcDaysUntil(examDate)} ngày
+                  </span>
+                </div>
+                <div
+                  onClick={() => {
+                    const el = dateInputRef.current;
+                    if (!el) return;
+                    if (typeof el.showPicker === 'function') {
+                      try {
+                        el.showPicker();
+                      } catch {
+                        el.focus();
+                      }
+                    } else {
+                      el.focus();
+                    }
+                  }}
+                  className="relative mt-2 cursor-pointer"
                 >
-                  Ngày thi
-                </label>
-                <div className="relative mt-2">
-                  <Calendar className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                  <Calendar className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#60A5FA]" />
                   <input
+                    ref={dateInputRef}
                     id="exam-date-input"
                     type="date"
                     value={examDate}
+                    min={new Date().toISOString().split('T')[0]}
                     onChange={(e) => setExamDate(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-[#0E1117] py-2.5 pr-4 pl-10 text-sm font-bold text-[#F8FAFC] color-scheme-dark focus:border-[#3B82F6] focus:outline-none"
+                    className="w-full cursor-pointer rounded-xl border border-white/10 bg-[#0E1117] py-2.5 pr-4 pl-10 text-sm font-bold text-[#F8FAFC] transition-colors hover:border-[#3B82F6]/60 focus:border-[#3B82F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -443,19 +460,6 @@ export function AddCourseModal({
                 <span>Tiếp tục</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
-
-              {/* Quick Sample Roadmap Link */}
-              <div className="mt-3.5 text-center">
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => void finalizeAndNavigate(true)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#60A5FA] transition-colors hover:text-[#93C5FD] disabled:opacity-50"
-                >
-                  <Play className="h-3.5 w-3.5" />
-                  <span>Thử với lộ trình mẫu</span>
-                </button>
-              </div>
             </div>
           ) : (
             /* STEP 2: Nhập tài liệu & Chọn kiến thức đã học */
@@ -535,14 +539,7 @@ export function AddCourseModal({
                     placeholder="Dán danh sách chương / đề cương môn học..."
                     className="w-full resize-none bg-transparent text-xs text-[#F8FAFC] placeholder-[#64748B] focus:outline-none"
                   />
-                  <div className="flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setPasteText(SAMPLE_SYLLABUS_TEXT)}
-                      className="text-xs font-medium text-[#94A3B8] hover:text-white"
-                    >
-                      Điền mẫu
-                    </button>
+                  <div className="flex items-center justify-end gap-2">
                     <button
                       type="button"
                       disabled={aiLoading || !pasteText.trim()}
@@ -558,14 +555,6 @@ export function AddCourseModal({
               {aiError && (
                 <div className="mt-3 rounded-xl border border-[#F45D32]/30 bg-[#F45D32]/10 p-3 text-xs text-[#FFD1B8]">
                   <p className="font-medium">{aiError}</p>
-                  <button
-                    type="button"
-                    onClick={handleUseDemoAiFallback}
-                    className="mt-2 inline-flex items-center gap-1 rounded-lg bg-[#9B6BFF] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#8B5CF6]"
-                  >
-                    <Sparkles className="h-3 w-3" />
-                    <span>Dùng đề cương AI mẫu (Demo)</span>
-                  </button>
                 </div>
               )}
 
@@ -614,37 +603,88 @@ export function AddCourseModal({
                   </span>
                 </div>
 
-                <div className="mt-3 max-h-44 space-y-2 overflow-y-auto pr-1">
-                  {allLessons.map((lesson) => {
-                    const checked = Boolean(checkedLessonIds[lesson.id]);
+                <div className="mt-3 max-h-48 space-y-3 overflow-y-auto pr-1.5">
+                  {activeCourse.chapters.map((chapter, chIdx) => {
+                    const chDoneCount = chapter.lessons.filter(
+                      (l) => checkedLessonIds[l.id]
+                    ).length;
+                    const chAllDone =
+                      chapter.lessons.length > 0 &&
+                      chDoneCount === chapter.lessons.length;
+
                     return (
-                      <label
-                        key={lesson.id}
-                        className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 text-sm transition-colors ${
-                          checked
-                            ? 'border-[#3B82F6]/50 bg-blue-500/10 text-white'
-                            : 'border-white/5 bg-[#0E1117]/70 text-[#CBD5E1] hover:border-white/15'
-                        }`}
+                      <div
+                        key={chapter.id}
+                        className="rounded-2xl border border-white/10 bg-[#0E1117]/75 p-3"
                       >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleLessonChecked(lesson.id)}
-                          className="sr-only"
-                        />
-                        <span
-                          className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${
-                            checked
-                              ? 'border-[#3B82F6] bg-[#3B82F6] text-white'
-                              : 'border-white/25 bg-[#0E1117]'
-                          }`}
+                        {/* Chapter Header with Select-All toggle */}
+                        <button
+                          type="button"
+                          onClick={() => toggleChapterChecked(chapter.id)}
+                          className="flex w-full items-center justify-between gap-2 text-left"
                         >
-                          {checked && <Check className="h-3 w-3 stroke-[3]" />}
-                        </span>
-                        <span className="truncate text-xs font-medium sm:text-sm">
-                          {lesson.title}
-                        </span>
-                      </label>
+                          <span className="flex min-w-0 items-center gap-2.5">
+                            <span
+                              className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                                chAllDone
+                                  ? 'border-[#3B82F6] bg-[#3B82F6] text-white'
+                                  : 'border-white/25 bg-[#1B202C]'
+                              }`}
+                            >
+                              {chAllDone && (
+                                <Check className="h-3 w-3 stroke-[3]" />
+                              )}
+                            </span>
+                            <span className="truncate text-xs font-extrabold text-white">
+                              {chapter.title}
+                            </span>
+                          </span>
+                          <span className="shrink-0 text-[11px] font-bold text-[#60A5FA] tabular-nums">
+                            {chDoneCount}/{chapter.lessons.length}
+                          </span>
+                        </button>
+
+                        {/* Nested Topics inside Chapter */}
+                        <div className="mt-2 space-y-1.5 pl-6">
+                          {chapter.lessons.map((lesson, lIdx) => {
+                            const checked = Boolean(checkedLessonIds[lesson.id]);
+                            return (
+                              <label
+                                key={lesson.id}
+                                className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-xs transition-colors ${
+                                  checked
+                                    ? 'border-[#3B82F6]/45 bg-blue-500/10 text-white'
+                                    : 'border-white/5 bg-[#1B202C]/60 text-[#CBD5E1] hover:border-white/15'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggleLessonChecked(lesson.id)}
+                                  className="sr-only"
+                                />
+                                <span
+                                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                                    checked
+                                      ? 'border-[#3B82F6] bg-[#3B82F6] text-white'
+                                      : 'border-white/25 bg-[#0E1117]'
+                                  }`}
+                                >
+                                  {checked && (
+                                    <Check className="h-2.5 w-2.5 stroke-[3]" />
+                                  )}
+                                </span>
+                                <span className="shrink-0 font-bold text-[#60A5FA] tabular-nums">
+                                  {chIdx + 1}.{lIdx + 1}
+                                </span>
+                                <span className="truncate font-medium">
+                                  {lesson.title}
+                                </span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
                     );
                   })}
                 </div>
@@ -662,7 +702,7 @@ export function AddCourseModal({
                 <button
                   type="button"
                   disabled={submitting}
-                  onClick={() => void finalizeAndNavigate(false)}
+                  onClick={() => void finalizeAndNavigate()}
                   className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#3B82F6] py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
                 >
                   {submitting ? (

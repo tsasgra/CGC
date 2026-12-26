@@ -1,16 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
-  Bell,
   BookOpen,
   ChevronDown,
+  ClipboardCheck,
   Flame,
   LayoutGrid,
   Map,
   Menu,
+  Moon,
+  Sun,
   User,
   X,
 } from 'lucide-react';
+import { applyTheme, loadTheme, type ThemeMode } from '../utils/theme';
+import { NotificationDropdown } from './NotificationDropdown';
+import {
+  fetchLiveUserBundle,
+  SUPABASE_DATA_UPDATED_EVENT,
+} from '../services/supabaseData';
 import { ProfileModal } from './ProfileModal';
 import {
   PROFILE_UPDATED_EVENT,
@@ -44,6 +52,12 @@ const NAV_ITEMS = [
     label: 'Môn học',
     to: '/courses',
     icon: BookOpen,
+    end: false,
+  },
+  {
+    label: 'Ôn tập',
+    to: '/practice',
+    icon: ClipboardCheck,
     end: false,
   },
 ] as const;
@@ -80,28 +94,52 @@ export function MainLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [profile, setProfile] = useState<UserProfile>(() => loadUserProfile());
+  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
+  const [streakCount, setStreakCount] = useState<number>(0);
+
+  const handleToggleTheme = () => {
+    const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    applyTheme(next);
+  };
 
   useEffect(() => {
     const syncProfile = () => setProfile(loadUserProfile());
+    const syncStreak = () => {
+      void fetchLiveUserBundle().then((bundle) => {
+        if (!bundle) {
+          setStreakCount(0);
+          return;
+        }
+        setStreakCount(bundle.user.current_streak);
+      });
+    };
+
     window.addEventListener(PROFILE_UPDATED_EVENT, syncProfile);
+    window.addEventListener(SUPABASE_DATA_UPDATED_EVENT, syncStreak);
     window.addEventListener('storage', syncProfile);
 
     let active = true;
     void getCurrentAuthSession().then((session) => {
-      if (!active || !session) return;
-      syncSupabaseSessionToLocal(session);
-      setProfile(loadUserProfile());
+      if (!active) return;
+      if (session) {
+        syncSupabaseSessionToLocal(session);
+        setProfile(loadUserProfile());
+      }
+      syncStreak();
     });
 
     const unsubscribe = subscribeAuthStateChange((_event, session) => {
       syncSupabaseSessionToLocal(session);
       setProfile(loadUserProfile());
+      syncStreak();
     });
 
     return () => {
       active = false;
       unsubscribe();
       window.removeEventListener(PROFILE_UPDATED_EVENT, syncProfile);
+      window.removeEventListener(SUPABASE_DATA_UPDATED_EVENT, syncStreak);
       window.removeEventListener('storage', syncProfile);
     };
   }, []);
@@ -177,16 +215,24 @@ export function MainLayout() {
               title="Chuỗi ngày học"
             >
               <Flame className="h-4 w-4 fill-[#F45D32] text-[#F45D32]" />
-              <span>5</span>
+              <span>{streakCount}</span>
             </div>
 
             <button
               type="button"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1B202C] text-[#94A3B8] ring-1 ring-white/5 transition-colors hover:bg-[#1E2433] hover:text-white"
-              aria-label="Thông báo"
+              onClick={handleToggleTheme}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1B202C] text-[#FCD34D] ring-1 ring-white/5 transition-colors hover:bg-[#1E2433]"
+              aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
+              title={theme === 'dark' ? 'Chế độ sáng' : 'Chế độ tối'}
             >
-              <Bell className="h-4 w-4" />
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4 text-[#3B82F6]" />
+              )}
             </button>
+
+            <NotificationDropdown />
 
             <button
               type="button"
@@ -214,8 +260,21 @@ export function MainLayout() {
           <div className="flex items-center gap-2 md:hidden">
             <div className="inline-flex items-center gap-1 rounded-full bg-[#1B202C] px-2.5 py-1 text-xs font-bold text-[#F45D32] ring-1 ring-white/5">
               <Flame className="h-3.5 w-3.5 fill-[#F45D32] text-[#F45D32]" />
-              <span>5</span>
+              <span>{streakCount}</span>
             </div>
+
+            <button
+              type="button"
+              onClick={handleToggleTheme}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1B202C] text-[#FCD34D] ring-1 ring-white/5"
+              aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
+            >
+              {theme === 'dark' ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4 text-[#3B82F6]" />
+              )}
+            </button>
 
             <button
               type="button"
