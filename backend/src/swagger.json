@@ -1,0 +1,622 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MiuLearn (StudyRoadmap) Backend REST API",
+    "version": "1.0.0",
+    "description": "Hợp đồng REST API gồm 58 endpoints của MiuLearn Backend (Node.js + Express.js + Supabase), tuân thủ StudyRoadmap_API_Design.xlsx."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5001",
+      "description": "Local Development"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "InternalApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-internal-api-key"
+      },
+      "CronSecret": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-cron-secret"
+      }
+    }
+  },
+  "tags": [
+    { "name": "Auth", "description": "Workflow 1: Đăng ký, Đăng nhập, Refresh Token, Quên mật khẩu, Google OAuth" },
+    { "name": "Onboarding", "description": "Workflow 2: Khảo sát đầu vào 3 bước & Weekly Template" },
+    { "name": "Users", "description": "Workflow 8: Hồ sơ cá nhân, Avatar, Thống kê, Lịch sử làm bài & Nhắc học" },
+    { "name": "Dashboard", "description": "Workflow 5 & 7: Tổng quan trang chủ Dashboard" },
+    { "name": "Schedule", "description": "Workflow 6: Lịch rảnh tuần & ghi đè ngày, tự động tính lại lộ trình" },
+    { "name": "Library", "description": "Workflow 3 (Phần 1): Thư viện môn mẫu (Giải tích 1, Đại số, Giải tích 2)" },
+    { "name": "Courses", "description": "Workflow 3 (Phần 2): Khóa học, Học thử Demo, Upload tài liệu & AI Merger" },
+    { "name": "Diagnostic", "description": "Workflow 4: Kiểm tra chẩn đoán đầu vào (tùy chọn)" },
+    { "name": "Roadmap", "description": "Workflow 4 & 5: Sinh lộ trình, Screen 03 & Screen 04 (Học chủ đề)" },
+    { "name": "Overdue", "description": "Workflow 7: Cảnh báo & xử lý lỡ buổi / chậm tiến độ" },
+    { "name": "Quizzes", "description": "Workflow 5 (Phần 2): Kiểm tra nhanh 3 câu kèm gợi ý (Screen 05)" },
+    { "name": "Checkpoints", "description": "Workflow 5 (Phần 3): Chapter Checkpoint, Final Checkpoint & Lộ trình ôn mới" },
+    { "name": "Internal", "description": "Webhook nội bộ từ AI Service & Cronjob" }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Đăng ký tài khoản mới",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["firstName", "lastName", "username", "email", "password"],
+                "properties": {
+                  "firstName": { "type": "string", "example": "Minh" },
+                  "lastName": { "type": "string", "example": "Anh" },
+                  "username": { "type": "string", "example": "minhanh2026" },
+                  "email": { "type": "string", "format": "email", "example": "minhanh@hust.edu.vn" },
+                  "password": { "type": "string", "example": "Secret123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Đăng ký thành công, set httpOnly cookie refreshToken" }, "400": { "description": "Input không hợp lệ" }, "409": { "description": "Email/username đã tồn tại" } }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Đăng nhập bằng username hoặc email",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["identifier", "password"],
+                "properties": {
+                  "identifier": { "type": "string", "example": "minhanh2026" },
+                  "password": { "type": "string", "example": "Secret123!" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Đăng nhập thành công" }, "401": { "description": "Sai thông tin" }, "429": { "description": "Vượt giới hạn thử" } }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Đăng xuất & thu hồi refreshToken cookie",
+        "responses": { "200": { "description": "Đã đăng xuất" }, "401": { "description": "Không có phiên hợp lệ" } }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Cấp Access Token mới từ httpOnly refreshToken cookie",
+        "responses": { "200": { "description": "Access Token mới" }, "401": { "description": "Thiếu cookie" }, "403": { "description": "Hết hạn hoặc đã thu hồi" } }
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Gửi email khôi phục mật khẩu",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["email"], "properties": { "email": { "type": "string", "format": "email" } } } } }
+        },
+        "responses": { "200": { "description": "Thông báo chung" }, "400": { "description": "Email sai định dạng" }, "429": { "description": "Quá nhanh" } }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Đặt lại mật khẩu mới",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["token", "newPassword"], "properties": { "token": { "type": "string" }, "newPassword": { "type": "string" } } } } }
+        },
+        "responses": { "200": { "description": "Thành công" }, "400": { "description": "Token sai / mật khẩu yếu" }, "410": { "description": "Token hết hạn" } }
+      }
+    },
+    "/api/auth/google": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "[Optional] Đăng nhập bằng Google OAuth idToken",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "required": ["idToken"], "properties": { "idToken": { "type": "string" } } } } }
+        },
+        "responses": { "200": { "description": "Thành công" }, "401": { "description": "Token không hợp lệ" } }
+      }
+    },
+    "/api/onboarding": {
+      "get": {
+        "tags": ["Onboarding"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Lấy thông tin khảo sát đầu vào hiện tại",
+        "responses": { "200": { "description": "Onboarding profile & weeklyTemplate" } }
+      },
+      "post": {
+        "tags": ["Onboarding"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Lưu hoàn tất khảo sát đầu vào 3 bước (1 lần)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["learnerType", "goalLevel", "studyStyle", "preferredTimeSlot", "weeklyTemplate"],
+                "properties": {
+                  "learnerType": { "type": "string", "example": "student_year_1" },
+                  "goalLevel": { "type": "string", "enum": ["pass", "good", "excellent"] },
+                  "studyStyle": { "type": "string", "enum": ["daily_even", "weekend_heavy", "short_sessions"] },
+                  "preferredTimeSlot": { "type": "string", "enum": ["morning", "afternoon", "evening", "late_night"] },
+                  "priorKnowledgeNote": { "type": "string" },
+                  "defaultDailyMinutes": { "type": "integer", "example": 45 },
+                  "weeklyTemplate": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Đã lưu onboarding" }, "409": { "description": "Đã hoàn tất trước đó" } }
+      },
+      "patch": {
+        "tags": ["Onboarding"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Chỉnh sửa khảo sát đầu vào từ /profile",
+        "responses": { "200": { "description": "Đã cập nhật profile" } }
+      }
+    },
+    "/api/users/me": {
+      "get": {
+        "tags": ["Users"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Lấy thông tin tài khoản hiện tại",
+        "responses": { "200": { "description": "Thông tin user (không có passwordHash)" } }
+      },
+      "patch": {
+        "tags": ["Users"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Cập nhật hồ sơ cá nhân (tên, trường, ngành)",
+        "responses": { "200": { "description": "User đã cập nhật" } }
+      }
+    },
+    "/api/users/me/avatar": {
+      "post": {
+        "tags": ["Users"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Upload ảnh đại diện (jpg/png/webp, <= 5MB)",
+        "responses": { "200": { "description": "Trả avatarUrl" }, "413": { "description": "Vượt 5MB" } }
+      }
+    },
+    "/api/users/me/stats": {
+      "get": {
+        "tags": ["Users"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Thống kê tiến độ & điểm số cá nhân",
+        "parameters": [{ "name": "courseId", "in": "query", "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Thống kê tổng hợp" } }
+      }
+    },
+    "/api/users/me/attempts": {
+      "get": {
+        "tags": ["Users"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Lịch sử làm bài (Diagnostic, Micro-quiz, Checkpoints)",
+        "parameters": [
+          { "name": "courseId", "in": "query", "schema": { "type": "string" } },
+          { "name": "type", "in": "query", "schema": { "type": "string", "enum": ["diagnostic", "micro_quiz", "chapter_checkpoint", "final_checkpoint"] } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 20 } }
+        ],
+        "responses": { "200": { "description": "Danh sách phân trang" } }
+      }
+    },
+    "/api/users/me/notifications": {
+      "patch": {
+        "tags": ["Users"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "[Optional] Bật/tắt email nhắc học & cảnh báo trễ hạn",
+        "responses": { "200": { "description": "Cài đặt thông báo mới" } }
+      }
+    },
+    "/api/dashboard": {
+      "get": {
+        "tags": ["Dashboard"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Tổng quan Dashboard (đếm ngược, weekStrip, todayTasks, overdueBanner)",
+        "parameters": [{ "name": "date", "in": "query", "schema": { "type": "string", "example": "2026-12-26" } }],
+        "responses": { "200": { "description": "Dữ liệu Dashboard" } }
+      }
+    },
+    "/api/schedule": {
+      "get": {
+        "tags": ["Schedule"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Lấy Weekly Template và Daily Overrides",
+        "parameters": [
+          { "name": "from", "in": "query", "schema": { "type": "string" } },
+          { "name": "to", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Lịch rảnh theo phút" } }
+      }
+    },
+    "/api/schedule/weekly": {
+      "put": {
+        "tags": ["Schedule"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Cập nhật lịch tuần & tự tính lại lộ trình các khóa active",
+        "responses": { "200": { "description": "Lịch mới và danh sách khóa đã cập nhật" } }
+      }
+    },
+    "/api/schedule/overrides/{date}": {
+      "put": {
+        "tags": ["Schedule"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Ghi đè thời gian rảnh cho 1 ngày cụ thể",
+        "parameters": [{ "name": "date", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Override & recalculatedCourses" } }
+      },
+      "delete": {
+        "tags": ["Schedule"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Xóa ghi đè 1 ngày & tính lại lộ trình",
+        "parameters": [{ "name": "date", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Đã xóa override" }, "404": { "description": "Không tồn tại" } }
+      }
+    },
+    "/api/library/courses": {
+      "get": {
+        "tags": ["Library"],
+        "summary": "Danh sách 3 môn học mẫu nạp sẵn (Giải tích 1, Đại số, Giải tích 2)",
+        "parameters": [
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "subject", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Danh sách môn mẫu" } }
+      }
+    },
+    "/api/library/courses/{baseCourseId}": {
+      "get": {
+        "tags": ["Library"],
+        "summary": "Chi tiết môn mẫu & Base Syllabus Tree",
+        "parameters": [{ "name": "baseCourseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Chi tiết môn & cây kiến thức chuẩn" }, "404": { "description": "Không tìm thấy" } }
+      }
+    },
+    "/api/courses": {
+      "get": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Danh sách khóa học của user hiện tại",
+        "parameters": [{ "name": "status", "in": "query", "schema": { "type": "string", "enum": ["draft", "active", "completed"] } }],
+        "responses": { "200": { "description": "Danh sách khóa học" } }
+      },
+      "post": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Tạo khóa học mới (Screen 01)",
+        "responses": { "201": { "description": "Khóa học mới" } }
+      }
+    },
+    "/api/courses/exam-schedule": {
+      "get": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Danh sách lịch thi sắp tới (widget Lịch thi — Screen 03)",
+        "responses": { "200": { "description": "Danh sách kỳ thi sắp xếp tăng dần" } }
+      }
+    },
+    "/api/courses/demo": {
+      "post": {
+        "tags": ["Courses"],
+        "summary": "Khởi tạo nhanh lộ trình mẫu Giải tích 1 (5/12 chủ đề) để học thử",
+        "responses": { "201": { "description": "Course + Roadmap + demoSessionToken (nếu guest)" } }
+      }
+    },
+    "/api/courses/{courseId}": {
+      "get": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Chi tiết khóa học, tài liệu cá nhân & syllabusTree",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Chi tiết khóa học" } }
+      },
+      "patch": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Cá nhân hóa khóa học (tên, ngày thi, phút/ngày, ẩn topic)",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Khóa học đã cập nhật" } }
+      },
+      "delete": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Xóa khóa học và dọn dẹp tài liệu/vector private",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Đã xóa" } }
+      }
+    },
+    "/api/courses/{courseId}/documents": {
+      "post": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Upload tài liệu cá nhân (PDF, DOCX, ảnh, JSON)",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "201": { "description": "Danh sách tài liệu & jobId" } }
+      }
+    },
+    "/api/courses/{courseId}/documents/{docId}": {
+      "delete": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Xóa 1 tài liệu cá nhân & vector private tương ứng",
+        "parameters": [
+          { "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "docId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Đã xóa" } }
+      }
+    },
+    "/api/courses/{courseId}/syllabus/build": {
+      "post": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Chạy AI Merger hoặc dựng cây kiến thức từ tài liệu riêng",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "202": { "description": "Đã đưa job vào hàng đợi" }, "409": { "description": "Đang chạy song song" } }
+      }
+    },
+    "/api/courses/{courseId}/jobs/{jobId}": {
+      "get": {
+        "tags": ["Courses"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Kiểm tra tiến độ Background Job",
+        "parameters": [
+          { "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "jobId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Trạng thái & tiến độ job" } }
+      }
+    },
+    "/api/diagnostic/{courseId}/suggest-known": {
+      "post": {
+        "tags": ["Diagnostic"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Gợi ý các topic đã biết từ đoạn chat tự do",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "suggestedTopicIds & matches" } }
+      }
+    },
+    "/api/diagnostic/{courseId}/start": {
+      "post": {
+        "tags": ["Diagnostic"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "[Tùy chọn] Khởi tạo bài kiểm tra chẩn đoán đầu vào",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Câu hỏi Diagnostic hoặc skipped: true" } }
+      }
+    },
+    "/api/diagnostic/{courseId}": {
+      "get": {
+        "tags": ["Diagnostic"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Lấy bài Diagnostic đang làm hoặc kết quả gần nhất",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Trạng thái Diagnostic" } }
+      }
+    },
+    "/api/diagnostic/{courseId}/submit": {
+      "post": {
+        "tags": ["Diagnostic"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Nộp bài Diagnostic để phân loại strong / has_gap / unknown",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Kết quả đánh giá từng topic" } }
+      }
+    },
+    "/api/roadmap/{courseId}/generate": {
+      "post": {
+        "tags": ["Roadmap"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Sinh lộ trình học tập đến ngày giờ thi (Screen 02 -> Screen 03)",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Roadmap & capacityCheck" } }
+      }
+    },
+    "/api/roadmap/{courseId}": {
+      "get": {
+        "tags": ["Roadmap"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Xem lộ trình chi tiết theo chương & ngày (Screen 03)",
+        "parameters": [
+          { "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "view", "in": "query", "schema": { "type": "string", "enum": ["chapter", "calendar"] } },
+          { "name": "weekStart", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Toàn bộ dữ liệu Screen 03" } }
+      }
+    },
+    "/api/roadmap/{courseId}/topics/{topicId}": {
+      "get": {
+        "tags": ["Roadmap"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Mở màn hình học 1 chủ đề (Lý thuyết, Công thức KaTeX, Ví dụ, Trích dẫn — Screen 04)",
+        "parameters": [
+          { "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "topicId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Chi tiết bài học & chapterSidebar" } }
+      }
+    },
+    "/api/roadmap/{courseId}/topics/{topicId}/restore": {
+      "patch": {
+        "tags": ["Roadmap"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Khôi phục chủ đề đã bỏ qua (skipped -> pending)",
+        "parameters": [
+          { "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "topicId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Chủ đề đã khôi phục & lịch mới" } }
+      }
+    },
+    "/api/roadmap/{courseId}/topics/{topicId}/ask": {
+      "post": {
+        "tags": ["Roadmap"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "[Optional] Hỏi đáp nhanh với AI theo ngữ cảnh bài học",
+        "parameters": [
+          { "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "topicId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Câu trả lời LaTeX & trích dẫn" } }
+      }
+    },
+    "/api/overdue": {
+      "get": {
+        "tags": ["Overdue"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Danh sách bài quá hạn kèm thông tin tiên quyết & số lần dời",
+        "parameters": [{ "name": "courseId", "in": "query", "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Danh sách bài quá hạn" } }
+      }
+    },
+    "/api/overdue/{courseId}/reschedule-day": {
+      "post": {
+        "tags": ["Overdue"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Phương án 1: Đẩy sang ngày mai (shift_tomorrow) hoặc ngày khác (merge/cascade)",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Đã dời lịch" }, "409": { "description": "Cần xác nhận quá tải ngày" } }
+      }
+    },
+    "/api/overdue/{courseId}/reschedule-week": {
+      "post": {
+        "tags": ["Overdue"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Phương án 2: Đẩy bài quá hạn sang tuần khác (chia đều)",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Đã chia đều vào tuần mục tiêu" } }
+      }
+    },
+    "/api/overdue/{courseId}/skip": {
+      "post": {
+        "tags": ["Overdue"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Phương án 3: Bỏ qua bài (cảnh báo 409 nếu là prerequisite)",
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Đã chuyển sang skipped" }, "409": { "description": "Cần xác nhận rủi ro mất gốc" } }
+      }
+    },
+    "/api/quizzes/topics/{topicId}/start": {
+      "post": {
+        "tags": ["Quizzes"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Khởi tạo hoặc tiếp tục Kiểm tra nhanh 3 câu kèm hintLaTeX (Screen 05)",
+        "parameters": [{ "name": "topicId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Bộ câu hỏi không kèm đáp án" } }
+      }
+    },
+    "/api/quizzes/attempts/{attemptId}/answers": {
+      "patch": {
+        "tags": ["Quizzes"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Auto-save nháp đáp án đang chọn",
+        "parameters": [{ "name": "attemptId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Số câu đã lưu" } }
+      }
+    },
+    "/api/quizzes/attempts/{attemptId}/submit": {
+      "post": {
+        "tags": ["Quizzes"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Nộp bài Kiểm tra nhanh (>=80% -> completed; <80% -> needs_review + tự xếp lịch ôn)",
+        "parameters": [{ "name": "attemptId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Kết quả chấm điểm & hành động tiếp theo" } }
+      }
+    },
+    "/api/quizzes/attempts/{attemptId}": {
+      "get": {
+        "tags": ["Quizzes"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Xem lại chi tiết một lượt làm Kiểm tra nhanh",
+        "parameters": [{ "name": "attemptId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Lịch sử đáp án & giải thích KaTeX" } }
+      }
+    },
+    "/api/checkpoints/{checkpointId}/start": {
+      "post": {
+        "tags": ["Checkpoints"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Bắt đầu làm Chapter Checkpoint hoặc Final Checkpoint (kèm timer expiresAt)",
+        "parameters": [{ "name": "checkpointId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Đề Checkpoint" }, "409": { "description": "Đang có phiên chưa hết giờ" } }
+      }
+    },
+    "/api/checkpoints/attempts/{attemptId}/submit": {
+      "post": {
+        "tags": ["Checkpoints"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Nộp bài Checkpoint, tính Readiness Score & lọc lỗ hổng",
+        "parameters": [{ "name": "attemptId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Kết quả, weakTopics & gapReportByChapter" } }
+      }
+    },
+    "/api/checkpoints/attempts/{attemptId}": {
+      "get": {
+        "tags": ["Checkpoints"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Xem lại kết quả và báo cáo lỗ hổng của Checkpoint",
+        "parameters": [{ "name": "attemptId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Chi tiết kết quả Checkpoint" } }
+      }
+    },
+    "/api/checkpoints/attempts/{attemptId}/revision-roadmap": {
+      "post": {
+        "tags": ["Checkpoints"],
+        "security": [{ "BearerAuth": [] }],
+        "summary": "Tạo lộ trình ôn tập mới đến ngày thi từ kết quả Final Checkpoint",
+        "parameters": [{ "name": "attemptId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Lộ trình ôn mới" } }
+      }
+    },
+    "/api/internal/ai-callback": {
+      "post": {
+        "tags": ["Internal"],
+        "security": [{ "InternalApiKey": [] }],
+        "summary": "Webhook nội bộ nhận kết quả xử lý bất đồng bộ từ AI Service",
+        "responses": { "200": { "description": "{ received: true }" }, "401": { "description": "Sai x-internal-api-key" } }
+      }
+    },
+    "/api/internal/cron/overdue-daily": {
+      "post": {
+        "tags": ["Internal"],
+        "security": [{ "CronSecret": [] }],
+        "summary": "[Optional] Cronjob cuối ngày quét bài quá hạn & gửi email tổng hợp",
+        "responses": { "200": { "description": "Thống kê quét quá hạn" }, "401": { "description": "Sai x-cron-secret" } }
+      }
+    },
+    "/api/internal/cron/study-reminders": {
+      "post": {
+        "tags": ["Internal"],
+        "security": [{ "CronSecret": [] }],
+        "summary": "[Optional] Cronjob gửi email nhắc học theo khung giờ Onboarding",
+        "responses": { "200": { "description": "Thống kê email nhắc học" }, "401": { "description": "Sai x-cron-secret" } }
+      }
+    }
+  }
+}
