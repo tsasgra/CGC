@@ -1,4 +1,3 @@
-import { GoogleGenAI, Type } from '@google/genai';
 import type { CourseData, QuizItem } from '../types/study';
 import type {
   EssayQuestion,
@@ -6,25 +5,15 @@ import type {
   WorkedExample,
 } from '../data/miuCourses';
 import { courseApi, getAccessToken } from './api';
-import { parseSyllabusFileToCourse, parseSyllabusToCourse } from './gemini';
-
-const GEMINI_MODEL =
-  (import.meta.env.VITE_GEMINI_MODEL as string | undefined)?.trim() ||
-  'gemini-3.5-flash-lite';
-const GEMINI_PRO_MODEL =
-  (import.meta.env.VITE_GEMINI_PRO_MODEL as string | undefined)?.trim() ||
-  'gemini-3.5-flash';
-
-function getDirectGeminiClient(): GoogleGenAI | null {
-  const apiKey = (import.meta.env.VITE_GEMINI_API_KEY as string | undefined)?.trim();
-  if (!apiKey) return null;
-  return new GoogleGenAI({ apiKey });
-}
+import {
+  callGeminiProxy,
+  parseSyllabusFileToCourse,
+  parseSyllabusToCourse,
+} from './gemini';
 
 /**
  * 1. Import & phân tích tài liệu thật (Courses / AddCourseModal):
- *    - Nếu có file PDF hoặc ảnh: gửi nội dung file trực tiếp (inlineData base64) cho Gemini Multimodal.
- *    - Nếu dán text: gửi Structured JSON cho Gemini.
+ *    - Gọi qua server proxy `/api/gemini` (ẩn hoàn toàn GEMINI_API_KEY phía server).
  */
 export async function importSyllabusLive(params: {
   rawText: string;
@@ -58,7 +47,7 @@ export interface LiveTopicContent {
 /**
  * 2. Lấy / sinh nội dung lý thuyết & ví dụ chuẩn LaTeX cho đúng chủ đề trên màn hình Học:
  *    - Ưu tiên Backend RAG (`cp1` AI Service) nếu có JWT
- *    - Kế tiếp: Gemini 3.5 Flash Lite sinh nội dung chuẩn LaTeX
+ *    - Kế tiếp: Server proxy `/api/gemini` sinh nội dung chuẩn LaTeX
  */
 export async function fetchLiveTopicContent(
   courseTitle: string,
@@ -119,54 +108,51 @@ export async function fetchLiveTopicContent(
     }
   }
 
-  const ai = getDirectGeminiClient();
-  if (ai) {
-    try {
-      const response = await ai.models.generateContent({
-        model: GEMINI_MODEL,
-        contents: `Bạn là giảng viên Toán đại học HUST. Hãy tóm tắt chính xác bài học "${topic.title}" thuộc "${topic.chapterTitle}" môn "${courseTitle}" bằng tiếng Việt dễ hiểu.
+  try {
+    const text = await callGeminiProxy({
+      tier: 'lite',
+      contents: `Bạn là giảng viên Toán đại học HUST. Hãy tóm tắt chính xác bài học "${topic.title}" thuộc "${topic.chapterTitle}" môn "${courseTitle}" bằng tiếng Việt dễ hiểu.
 Quy tắc LaTeX BẮT BUỘC:
 - Mọi biểu thức toán học trong summary, keyPoints, example.problem, example.steps, example.answer PHẢI bọc bằng $...$ theo chuẩn KaTeX (ví dụ: $\\frac{3}{2}$, $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$).
 - Mảng formulas gồm 2 chuỗi LaTeX thuần (không cần dấu $).
 Trả về JSON gồm: summary (2-3 câu), keyPoints (3 ý), formulas (2 công thức LaTeX), example ({problem, steps (3 bước), answer}).`,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              summary: { type: Type.STRING },
-              keyPoints: { type: Type.ARRAY, items: { type: Type.STRING } },
-              formulas: { type: Type.ARRAY, items: { type: Type.STRING } },
-              example: {
-                type: Type.OBJECT,
-                properties: {
-                  problem: { type: Type.STRING },
-                  steps: { type: Type.ARRAY, items: { type: Type.STRING } },
-                  answer: { type: Type.STRING },
-                },
-                required: ['problem', 'steps', 'answer'],
+      config: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: {
+            summary: { type: 'STRING' },
+            keyPoints: { type: 'ARRAY', items: { type: 'STRING' } },
+            formulas: { type: 'ARRAY', items: { type: 'STRING' } },
+            example: {
+              type: 'OBJECT',
+              properties: {
+                problem: { type: 'STRING' },
+                steps: { type: 'ARRAY', items: { type: 'STRING' } },
+                answer: { type: 'STRING' },
               },
+              required: ['problem', 'steps', 'answer'],
             },
-            required: ['summary', 'keyPoints', 'formulas', 'example'],
           },
+          required: ['summary', 'keyPoints', 'formulas', 'example'],
         },
-      });
-      if (response.text) {
-        const parsed = JSON.parse(response.text) as {
-          summary: string;
-          keyPoints: string[];
-          formulas: string[];
-          example: WorkedExample;
-        };
-        return {
-          ...parsed,
-          citations: [topic.sourceCitation],
-          source: 'gemini-live',
-        };
-      }
-    } catch (err) {
-      console.warn('[aiBridge] Gemini topic content failed:', err);
+      },
+    });
+    if (text) {
+      const parsed = JSON.parse(text) as {
+        summary: string;
+        keyPoints: string[];
+        formulas: string[];
+        example: WorkedExample;
+      };
+      return {
+        ...parsed,
+        citations: [topic.sourceCitation],
+        source: 'gemini-live',
+      };
     }
+  } catch (err) {
+    console.warn('[aiBridge] Gemini topic content failed:', err);
   }
 
   return {
@@ -180,51 +166,48 @@ Trả về JSON gồm: summary (2-3 câu), keyPoints (3 ý), formulas (2 công t
 }
 
 /**
- * 3. Sinh 3 câu trắc nghiệm ghi nhớ nhanh bằng Gemini cho đúng chủ đề đang học.
+ * 3. Sinh 3 câu trắc nghiệm ghi nhớ nhanh bằng Gemini qua server proxy `/api/gemini`.
  */
 export async function generateLiveTopicQuickChecks(
   courseTitle: string,
   topic: RichTopic
 ): Promise<{ questions: QuizItem[]; source: 'gemini-live' | 'mock' }> {
-  const ai = getDirectGeminiClient();
-  if (ai) {
-    try {
-      const response = await ai.models.generateContent({
-        model: GEMINI_MODEL,
-        contents: `Sinh đúng 3 câu trắc nghiệm ghi nhớ nhanh bằng tiếng Việt cho chủ đề "${topic.title}" (${topic.chapterTitle}, môn ${courseTitle}). Bám sát kiến thức: ${topic.summary}. BẮT BUỘC bọc mọi biểu thức toán bằng $...$ theo chuẩn LaTeX KaTeX. Trả về JSON mảng questions gồm id, question, options (4 đáp án), correctIndex (0..3), explanation.`,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              questions: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    id: { type: Type.STRING },
-                    question: { type: Type.STRING },
-                    options: { type: Type.ARRAY, items: { type: Type.STRING } },
-                    correctIndex: { type: Type.NUMBER },
-                    explanation: { type: Type.STRING },
-                  },
-                  required: ['id', 'question', 'options', 'correctIndex', 'explanation'],
+  try {
+    const text = await callGeminiProxy({
+      tier: 'lite',
+      contents: `Sinh đúng 3 câu trắc nghiệm ghi nhớ nhanh bằng tiếng Việt cho chủ đề "${topic.title}" (${topic.chapterTitle}, môn ${courseTitle}). Bám sát kiến thức: ${topic.summary}. BẮT BUỘC bọc mọi biểu thức toán bằng $...$ theo chuẩn LaTeX KaTeX. Trả về JSON mảng questions gồm id, question, options (4 đáp án), correctIndex (0..3), explanation.`,
+      config: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: {
+            questions: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  id: { type: 'STRING' },
+                  question: { type: 'STRING' },
+                  options: { type: 'ARRAY', items: { type: 'STRING' } },
+                  correctIndex: { type: 'NUMBER' },
+                  explanation: { type: 'STRING' },
                 },
+                required: ['id', 'question', 'options', 'correctIndex', 'explanation'],
               },
             },
-            required: ['questions'],
           },
+          required: ['questions'],
         },
-      });
-      if (response.text) {
-        const parsed = JSON.parse(response.text) as { questions: QuizItem[] };
-        if (parsed.questions?.length > 0) {
-          return { questions: parsed.questions, source: 'gemini-live' };
-        }
+      },
+    });
+    if (text) {
+      const parsed = JSON.parse(text) as { questions: QuizItem[] };
+      if (parsed.questions?.length > 0) {
+        return { questions: parsed.questions, source: 'gemini-live' };
       }
-    } catch (err) {
-      console.warn('[aiBridge] Gemini quick checks failed:', err);
     }
+  } catch (err) {
+    console.warn('[aiBridge] Gemini quick checks failed:', err);
   }
 
   return { questions: topic.quickChecks, source: 'mock' };
@@ -239,9 +222,6 @@ export async function generateLivePracticeMcq(params: {
   difficulty: 'basic' | 'medium' | 'hard';
   count: number;
 }): Promise<QuizItem[] | null> {
-  const ai = getDirectGeminiClient();
-  if (!ai) return null;
-
   const chapterList =
     params.chapterTitles.length > 0
       ? params.chapterTitles.join(', ')
@@ -254,24 +234,24 @@ export async function generateLivePracticeMcq(params: {
         : 'Trung bình';
 
   try {
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
+    const text = await callGeminiProxy({
+      tier: 'lite',
       contents: `Bạn là giảng viên HUST. Hãy tạo đúng ${params.count} câu hỏi trắc nghiệm môn "${params.courseTitle}", độ khó "${diffVi}", bám sát các chương: ${chapterList}. BẮT BUỘC bọc mọi công thức toán bằng $...$ theo chuẩn LaTeX KaTeX. Trả về JSON { questions: [{ id, question, options (4 lựa chọn), correctIndex (0..3), explanation }] }.`,
       config: {
         responseMimeType: 'application/json',
         responseSchema: {
-          type: Type.OBJECT,
+          type: 'OBJECT',
           properties: {
             questions: {
-              type: Type.ARRAY,
+              type: 'ARRAY',
               items: {
-                type: Type.OBJECT,
+                type: 'OBJECT',
                 properties: {
-                  id: { type: Type.STRING },
-                  question: { type: Type.STRING },
-                  options: { type: Type.ARRAY, items: { type: Type.STRING } },
-                  correctIndex: { type: Type.NUMBER },
-                  explanation: { type: Type.STRING },
+                  id: { type: 'STRING' },
+                  question: { type: 'STRING' },
+                  options: { type: 'ARRAY', items: { type: 'STRING' } },
+                  correctIndex: { type: 'NUMBER' },
+                  explanation: { type: 'STRING' },
                 },
                 required: ['id', 'question', 'options', 'correctIndex', 'explanation'],
               },
@@ -281,8 +261,8 @@ export async function generateLivePracticeMcq(params: {
         },
       },
     });
-    if (response.text) {
-      const parsed = JSON.parse(response.text) as { questions: QuizItem[] };
+    if (text) {
+      const parsed = JSON.parse(text) as { questions: QuizItem[] };
       if (parsed.questions?.length > 0) return parsed.questions;
     }
   } catch (err) {
@@ -298,36 +278,33 @@ export async function generateLivePracticeEssays(params: {
   courseTitle: string;
   chapterTitles: string[];
 }): Promise<EssayQuestion[] | null> {
-  const ai = getDirectGeminiClient();
-  if (!ai) return null;
-
   const chapterList =
     params.chapterTitles.length > 0
       ? params.chapterTitles.join(', ')
       : 'toàn bộ các chương trọng tâm';
 
   try {
-    const response = await ai.models.generateContent({
-      model: GEMINI_PRO_MODEL,
+    const text = await callGeminiProxy({
+      tier: 'pro',
       contents: `Bạn là giảng viên HUST. Hãy sinh 2 bài tập tự luận chuẩn đề thi đại học môn "${params.courseTitle}" bám sát các chương: ${chapterList}. BẮT BUỘC bọc mọi công thức toán bằng $...$ theo chuẩn LaTeX KaTeX. Trả về JSON { essays: [{ id, chapterId, chapterTitle, title, points, prompt, solutionSteps (3-4 bước), rubric (3 dòng thang điểm) }] }.`,
       config: {
         responseMimeType: 'application/json',
         responseSchema: {
-          type: Type.OBJECT,
+          type: 'OBJECT',
           properties: {
             essays: {
-              type: Type.ARRAY,
+              type: 'ARRAY',
               items: {
-                type: Type.OBJECT,
+                type: 'OBJECT',
                 properties: {
-                  id: { type: Type.STRING },
-                  chapterId: { type: Type.STRING },
-                  chapterTitle: { type: Type.STRING },
-                  title: { type: Type.STRING },
-                  points: { type: Type.NUMBER },
-                  prompt: { type: Type.STRING },
-                  solutionSteps: { type: Type.ARRAY, items: { type: Type.STRING } },
-                  rubric: { type: Type.ARRAY, items: { type: Type.STRING } },
+                  id: { type: 'STRING' },
+                  chapterId: { type: 'STRING' },
+                  chapterTitle: { type: 'STRING' },
+                  title: { type: 'STRING' },
+                  points: { type: 'NUMBER' },
+                  prompt: { type: 'STRING' },
+                  solutionSteps: { type: 'ARRAY', items: { type: 'STRING' } },
+                  rubric: { type: 'ARRAY', items: { type: 'STRING' } },
                 },
                 required: [
                   'id',
@@ -346,8 +323,8 @@ export async function generateLivePracticeEssays(params: {
         },
       },
     });
-    if (response.text) {
-      const parsed = JSON.parse(response.text) as { essays: EssayQuestion[] };
+    if (text) {
+      const parsed = JSON.parse(text) as { essays: EssayQuestion[] };
       if (parsed.essays?.length > 0) return parsed.essays;
     }
   } catch (err) {

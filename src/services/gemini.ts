@@ -1,18 +1,27 @@
-import { GoogleGenAI, Type } from '@google/genai';
 import type { CourseData } from '../types/study';
 
-const GEMINI_MODEL =
-  (import.meta.env.VITE_GEMINI_MODEL as string | undefined)?.trim() ||
-  'gemini-3.5-flash-lite';
+export type GeminiTier = 'lite' | 'pro';
 
-function getGeminiClient(): GoogleGenAI {
-  const apiKey = import.meta.env.VITE_GEMINI_API_KEY as string | undefined;
-  if (!apiKey) {
-    throw new Error(
-      'Chưa cấu hình VITE_GEMINI_API_KEY trong file .env. Vui lòng thêm API key hoặc dùng môn học mẫu có sẵn.'
-    );
+export async function callGeminiProxy(params: {
+  tier?: GeminiTier;
+  contents: unknown;
+  config?: Record<string, unknown>;
+}): Promise<string> {
+  const res = await fetch('/api/gemini', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      tier: params.tier ?? 'lite',
+      contents: params.contents,
+      config: params.config,
+    }),
+  });
+
+  const payload = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
+  if (!res.ok) {
+    throw new Error(payload.error || `Không thể gọi AI (${res.status}).`);
   }
-  return new GoogleGenAI({ apiKey });
+  return payload.text || '';
 }
 
 function normalizeCourseData(parsed: CourseData): CourseData {
@@ -26,7 +35,6 @@ function normalizeCourseData(parsed: CourseData): CourseData {
         ...chapter,
         id: chapterId,
         lessons: (chapter.lessons ?? []).map((lesson, lIdx) => {
-          // Strip repetitive "Bài 1: " prefix if model accidentally emits it
           const cleanTitle = (lesson.title || '').replace(/^Bài\s+\d+\s*[:.-]\s*/i, '').trim();
           return {
             ...lesson,
@@ -45,45 +53,45 @@ function normalizeCourseData(parsed: CourseData): CourseData {
 }
 
 const COURSE_RESPONSE_SCHEMA = {
-  type: Type.OBJECT,
+  type: 'OBJECT',
   properties: {
-    id: { type: Type.STRING },
-    title: { type: Type.STRING },
-    description: { type: Type.STRING },
+    id: { type: 'STRING' },
+    title: { type: 'STRING' },
+    description: { type: 'STRING' },
     chapters: {
-      type: Type.ARRAY,
+      type: 'ARRAY',
       items: {
-        type: Type.OBJECT,
+        type: 'OBJECT',
         properties: {
-          id: { type: Type.STRING },
-          title: { type: Type.STRING },
+          id: { type: 'STRING' },
+          title: { type: 'STRING' },
           lessons: {
-            type: Type.ARRAY,
+            type: 'ARRAY',
             items: {
-              type: Type.OBJECT,
+              type: 'OBJECT',
               properties: {
-                id: { type: Type.STRING },
-                chapterId: { type: Type.STRING },
-                chapterTitle: { type: Type.STRING },
-                title: { type: Type.STRING },
-                baseMinutes: { type: Type.NUMBER },
+                id: { type: 'STRING' },
+                chapterId: { type: 'STRING' },
+                chapterTitle: { type: 'STRING' },
+                title: { type: 'STRING' },
+                baseMinutes: { type: 'NUMBER' },
                 keyPoints: {
-                  type: Type.ARRAY,
-                  items: { type: Type.STRING },
+                  type: 'ARRAY',
+                  items: { type: 'STRING' },
                 },
                 quizzes: {
-                  type: Type.ARRAY,
+                  type: 'ARRAY',
                   items: {
-                    type: Type.OBJECT,
+                    type: 'OBJECT',
                     properties: {
-                      id: { type: Type.STRING },
-                      question: { type: Type.STRING },
+                      id: { type: 'STRING' },
+                      question: { type: 'STRING' },
                       options: {
-                        type: Type.ARRAY,
-                        items: { type: Type.STRING },
+                        type: 'ARRAY',
+                        items: { type: 'STRING' },
                       },
-                      correctIndex: { type: Type.NUMBER },
-                      explanation: { type: Type.STRING },
+                      correctIndex: { type: 'NUMBER' },
+                      explanation: { type: 'STRING' },
                     },
                     required: ['id', 'question', 'options', 'correctIndex', 'explanation'],
                   },
@@ -122,11 +130,9 @@ async function fileToBase64(file: File): Promise<string> {
 }
 
 /**
- * Đọc trực tiếp nội dung tệp PDF / Ảnh tài liệu bằng Gemini Multimodal (`inlineData`)
- * để trích xuất chính xác tên môn, từng chương và từng mục kiến thức thật bên trong tài liệu.
+ * Đọc trực tiếp nội dung tệp PDF / Ảnh tài liệu bằng Gemini Multimodal qua server proxy `/api/gemini`.
  */
 export async function parseSyllabusFileToCourse(file: File): Promise<CourseData> {
-  const ai = getGeminiClient();
   const base64Data = await fileToBase64(file);
   const mimeType =
     file.type ||
@@ -139,8 +145,8 @@ Yêu cầu BẮT BUỘC:
 - Trong mỗi chương, liệt kê đúng các mục kiến thức cụ thể (lessons, 2–4 mục/chương). TUYỆT ĐỐI KHÔNG đặt tên chung chung kiểu "Bài 1: Khái niệm cơ bản", "Phân tích mô hình chính", "Chiến lược đạt điểm cao", và KHÔNG lặp tiền tố "Bài 1:".
 - Mỗi mục gồm baseMinutes (25–50 phút), 3 gạch đầu dòng lý thuyết cốt lõi (keyPoints, công thức bọc trong $...$) và 1–2 câu quiz trắc nghiệm chuẩn nội dung tài liệu.`;
 
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
+  const text = await callGeminiProxy({
+    tier: 'lite',
     contents: [
       {
         role: 'user',
@@ -161,7 +167,6 @@ Yêu cầu BẮT BUỘC:
     },
   });
 
-  const text = response.text;
   if (!text) {
     throw new Error('Gemini không trả về dữ liệu từ tệp tài liệu. Vui lòng thử lại.');
   }
@@ -170,15 +175,13 @@ Yêu cầu BẮT BUỘC:
 }
 
 /**
- * Chuyển đổi nội dung đề cương thô sang cấu trúc `CourseData` chuẩn bằng Gemini Structured JSON.
+ * Chuyển đổi nội dung đề cương thô sang cấu trúc `CourseData` chuẩn bằng Gemini Structured JSON qua server proxy `/api/gemini`.
  */
 export async function parseSyllabusToCourse(rawText: string): Promise<CourseData> {
   const trimmed = rawText.trim();
   if (!trimmed) {
     throw new Error('Vui lòng nhập nội dung đề cương môn học trước khi phân tích.');
   }
-
-  const ai = getGeminiClient();
 
   const prompt = `Bạn là trợ lý học thuật cho sinh viên đại học.
 Hãy phân tích đề cương môn học dưới đây thành một khóa ôn thi có cấu trúc JSON chuẩn bằng tiếng Việt.
@@ -192,8 +195,8 @@ Nội dung đề cương:
 ${trimmed}
 """`;
 
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
+  const text = await callGeminiProxy({
+    tier: 'lite',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -201,7 +204,6 @@ ${trimmed}
     },
   });
 
-  const text = response.text;
   if (!text) {
     throw new Error('Gemini không trả về dữ liệu. Vui lòng thử lại.');
   }
