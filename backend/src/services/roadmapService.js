@@ -50,7 +50,7 @@ export async function materializeSyllabus(course) {
       const topicCode = String(t.code || `${chapterCode}.${tIdx + 1}`);
       const topicKey = String(t.id || `${chapterId}-${topicCode}`);
       const existing = existingByKey.get(topicKey);
-      const isHidden = hiddenSet.has(topicKey) || (existing && hiddenSet.has(existing.id));
+      const isHidden = Boolean(hiddenSet.has(topicKey) || (existing && hiddenSet.has(existing.id)));
 
       const preCached = sampleContents[topicKey]
         ? { ...sampleContents[topicKey], aiGenerated: true }

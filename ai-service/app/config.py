@@ -26,9 +26,9 @@ class Settings(BaseSettings):
     # Gemini API configuration (supports key rotation via GEMINI_API_KEYS)
     gemini_api_key: str = Field(default="")
     gemini_api_keys: str = Field(default="")
-    gemini_model: str = Field(default="gemini-2.5-flash")
-    gemini_fallback_model: str = Field(default="gemini-2.0-flash")
-    gemini_embedding_model: str = Field(default="text-embedding-004")
+    gemini_model: str = Field(default="gemini-3.5-flash-lite")
+    gemini_fallback_model: str = Field(default="gemini-3.5-flash")
+    gemini_embedding_model: str = Field(default="gemini-embedding-001")
     embedding_dimension: int = Field(default=768)
 
     # Optional OpenAI-compatible fallback (e.g. Groq) on 429 rate limits
