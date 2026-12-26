@@ -1,18 +1,24 @@
-import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Bell,
   BookOpen,
   ChevronDown,
   Flame,
   LayoutGrid,
-  LogIn,
   Map,
   Menu,
   User,
-  UserPlus,
   X,
 } from 'lucide-react';
+import { ProfileModal } from './ProfileModal';
+import {
+  PROFILE_UPDATED_EVENT,
+  clearLocalAuthState,
+  loadUserProfile,
+  saveUserProfile,
+  type UserProfile,
+} from './userProfile';
 
 const NAV_ITEMS = [
   {
@@ -28,7 +34,7 @@ const NAV_ITEMS = [
     end: false,
   },
   {
-    label: 'Các môn học',
+    label: 'Môn học',
     to: '/courses',
     icon: BookOpen,
     end: false,
@@ -63,12 +69,46 @@ export function MiuLearnLogo({ className = 'h-8 w-8' }: { className?: string }) 
 }
 
 export function MainLayout() {
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [profile, setProfile] = useState<UserProfile>(() => loadUserProfile());
+
+  useEffect(() => {
+    const syncProfile = () => setProfile(loadUserProfile());
+    window.addEventListener(PROFILE_UPDATED_EVENT, syncProfile);
+    window.addEventListener('storage', syncProfile);
+    return () => {
+      window.removeEventListener(PROFILE_UPDATED_EVENT, syncProfile);
+      window.removeEventListener('storage', syncProfile);
+    };
+  }, []);
 
   const closeMenus = () => {
     setMobileMenuOpen(false);
-    setUserMenuOpen(false);
+    setProfileModalOpen(false);
+  };
+
+  const handleSaveProfile = (next: UserProfile) => {
+    const ok = saveUserProfile(next);
+    if (ok) {
+      setProfile({
+        displayName: next.displayName.trim(),
+        avatarUrl: next.avatarUrl,
+      });
+    }
+    return ok;
+  };
+
+  const handleNavigateFromModal = (path: string) => {
+    closeMenus();
+    navigate(path);
+  };
+
+  const handleLogout = () => {
+    closeMenus();
+    clearLocalAuthState();
+    navigate('/login');
   };
 
   return (
@@ -86,18 +126,18 @@ export function MainLayout() {
             </span>
           </Link>
 
-          {/* Center: Horizontal Navigation */}
-          <nav className="hidden h-full items-center gap-1 md:flex">
+          {/* Center: Horizontal Navigation (3 tabs) */}
+          <nav className="hidden h-full items-center gap-1 md:flex" aria-label="Điều hướng chính">
             {NAV_ITEMS.map(({ label, to, icon: Icon, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
-                onClick={() => setUserMenuOpen(false)}
+                onClick={closeMenus}
                 className={({ isActive }) =>
                   `flex h-full items-center gap-2 border-b-2 px-4 text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'border-blue-500 text-white'
+                      ? 'border-blue-500 text-[#82ABFF]'
                       : 'border-transparent text-[#94A3B8] hover:text-white'
                   }`
                 }
@@ -108,9 +148,8 @@ export function MainLayout() {
             ))}
           </nav>
 
-          {/* Right: Streak, Notification, Avatar + Quick Auth Menu */}
+          {/* Right: Streak, Notification, Avatar (opens Hồ sơ học tập modal) */}
           <div className="hidden items-center gap-3 md:flex">
-            {/* Streak Badge */}
             <div
               className="inline-flex items-center gap-1.5 rounded-full bg-[#1B202C] px-3 py-1.5 text-sm font-bold text-[#F45D32] ring-1 ring-white/5"
               title="Chuỗi ngày học"
@@ -119,7 +158,6 @@ export function MainLayout() {
               <span>5</span>
             </div>
 
-            {/* Notification Bell */}
             <button
               type="button"
               className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1B202C] text-[#94A3B8] ring-1 ring-white/5 transition-colors hover:bg-[#1E2433] hover:text-white"
@@ -128,60 +166,55 @@ export function MainLayout() {
               <Bell className="h-4 w-4" />
             </button>
 
-            {/* User Avatar + Quick Auth Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setUserMenuOpen((prev) => !prev)}
-                className="flex items-center gap-1.5 rounded-full bg-[#1B202C] py-1 pr-2.5 pl-1 ring-1 ring-white/5 transition-colors hover:bg-[#1E2433]"
-                aria-label="Tài khoản"
-                aria-expanded={userMenuOpen}
-              >
+            <button
+              type="button"
+              onClick={() => setProfileModalOpen(true)}
+              className="flex items-center gap-1.5 rounded-full bg-[#1B202C] py-1 pr-2.5 pl-1 ring-1 ring-white/5 transition-colors hover:bg-[#1E2433]"
+              aria-label="Hồ sơ học tập"
+              aria-haspopup="dialog"
+            >
+              {profile.avatarUrl ? (
+                <img
+                  src={profile.avatarUrl}
+                  alt={profile.displayName}
+                  className="h-7 w-7 rounded-full object-cover"
+                />
+              ) : (
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#3B82F6] text-white">
                   <User className="h-4 w-4" />
                 </div>
-                <ChevronDown className="h-3.5 w-3.5 text-[#94A3B8]" />
-              </button>
-
-              {userMenuOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-10"
-                    onClick={() => setUserMenuOpen(false)}
-                    aria-hidden="true"
-                  />
-                  <div className="absolute right-0 z-20 mt-2 w-48 rounded-2xl border border-white/10 bg-[#1B202C] p-1.5 shadow-xl">
-                    <p className="px-3 py-1.5 text-xs font-semibold text-[#94A3B8]">
-                      Test nhanh Auth
-                    </p>
-                    <Link
-                      to="/login"
-                      onClick={closeMenus}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#F8FAFC] transition-colors hover:bg-white/5"
-                    >
-                      <LogIn className="h-4 w-4 text-[#3B82F6]" />
-                      <span>Đăng nhập</span>
-                    </Link>
-                    <Link
-                      to="/register"
-                      onClick={closeMenus}
-                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#F8FAFC] transition-colors hover:bg-white/5"
-                    >
-                      <UserPlus className="h-4 w-4 text-[#2EC492]" />
-                      <span>Đăng ký</span>
-                    </Link>
-                  </div>
-                </>
               )}
-            </div>
+              <ChevronDown className="h-3.5 w-3.5 text-[#94A3B8]" />
+            </button>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Controls */}
           <div className="flex items-center gap-2 md:hidden">
             <div className="inline-flex items-center gap-1 rounded-full bg-[#1B202C] px-2.5 py-1 text-xs font-bold text-[#F45D32] ring-1 ring-white/5">
               <Flame className="h-3.5 w-3.5 fill-[#F45D32] text-[#F45D32]" />
               <span>5</span>
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setProfileModalOpen(true);
+              }}
+              aria-label="Hồ sơ học tập"
+              className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-[#3B82F6] text-white ring-1 ring-white/10"
+            >
+              {profile.avatarUrl ? (
+                <img
+                  src={profile.avatarUrl}
+                  alt={profile.displayName}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <User className="h-4 w-4" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -220,25 +253,6 @@ export function MainLayout() {
                 </NavLink>
               ))}
             </nav>
-
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/5 pt-3">
-              <Link
-                to="/login"
-                onClick={closeMenus}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-white/5 bg-[#0E1117] px-3 py-2 text-xs font-semibold text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-white"
-              >
-                <LogIn className="h-3.5 w-3.5" />
-                <span>Đăng nhập</span>
-              </Link>
-              <Link
-                to="/register"
-                onClick={closeMenus}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-white/5 bg-[#0E1117] px-3 py-2 text-xs font-semibold text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-white"
-              >
-                <UserPlus className="h-3.5 w-3.5" />
-                <span>Đăng ký</span>
-              </Link>
-            </div>
           </div>
         )}
       </header>
@@ -247,6 +261,18 @@ export function MainLayout() {
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
         <Outlet />
       </main>
+
+      {/* Profile Modal (Avatar, Display Name, Quick Links, Logout) */}
+      {profileModalOpen && (
+        <ProfileModal
+          open={profileModalOpen}
+          profile={profile}
+          onClose={() => setProfileModalOpen(false)}
+          onSaveProfile={handleSaveProfile}
+          onNavigate={handleNavigateFromModal}
+          onLogout={handleLogout}
+        />
+      )}
     </div>
   );
 }

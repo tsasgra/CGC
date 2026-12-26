@@ -1,0 +1,1073 @@
+/* Scoped styles for MiuLearn Dashboard module — strictly isolated under .miu-dashboard and .miu-dash-modal */
+
+.miu-dashboard {
+  --miu-dark: #1b202c;
+  --miu-dark-elevated: #1e2433;
+  --miu-subcard: #181c26;
+  --miu-row: #162028;
+  --miu-ink: #111827;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  color: #f8fafc;
+}
+
+.miu-dashboard button,
+.miu-dashboard select {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.miu-dashboard button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.miu-dashboard button:focus-visible,
+.miu-dashboard select:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.miu-dashboard svg {
+  flex-shrink: 0;
+}
+
+/* Flex helpers */
+.miu-daily-bar,
+.miu-dash-row,
+.miu-daily-btn,
+.miu-dash-cta,
+.miu-dash-select,
+.miu-goal-buttons,
+.miu-exam-cta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Top Welcome / Next Lesson Banner */
+.miu-daily-bar {
+  grid-column: 1 / -1;
+  gap: 15px;
+  border-radius: 20px;
+  background: var(--miu-dark);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 15px 22px;
+  margin-bottom: 2px;
+}
+
+.miu-daily-icon,
+.miu-dash-icon,
+.miu-goal-buttons button {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.miu-daily-icon {
+  width: 45px;
+  height: 45px;
+  background: #fcd34d;
+  color: var(--miu-ink);
+}
+
+.miu-daily-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.miu-daily-bar h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.miu-daily-bar p {
+  font-size: 14px;
+  color: #bfc9df;
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+.miu-daily-btn {
+  margin-left: auto;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 14px;
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.miu-daily-btn:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* Base Bento Card */
+.miu-dashboard > section {
+  padding: 20px;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 305px;
+  isolation: isolate;
+}
+
+.miu-dashboard > section h2 {
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.miu-dashboard > section > p {
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.miu-dash-row {
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.miu-dash-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+}
+
+.miu-dash-icon:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.miu-goal,
+.miu-sky,
+.miu-activity {
+  min-height: clamp(365px, 29vw, 415px);
+}
+
+.miu-goal,
+.miu-countdown {
+  grid-column: span 2;
+  color: var(--miu-ink);
+}
+
+/* Goal Card (Sunny Yellow) */
+.miu-goal {
+  background:
+    radial-gradient(circle at 95% 4%, #fde68a 0 25%, transparent 25.2%),
+    radial-gradient(circle at 42% 112%, #fcd34d 0 18%, transparent 18.2%),
+    linear-gradient(145deg, #fcd34d 0%, #fbbf24 100%);
+  padding: clamp(24px, 2.3vw, 34px);
+  align-items: flex-start;
+  justify-content: space-between;
+  container-type: inline-size;
+}
+
+.miu-goal-mascot {
+  width: 50%;
+  max-width: 320px;
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 8px rgba(180, 108, 16, 0.22));
+}
+
+.miu-dash-select {
+  position: relative;
+  max-width: 56%;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--miu-ink);
+}
+
+.miu-dash-select:hover {
+  background: #ffffff;
+}
+
+.miu-dash-select select {
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  padding: 9px 36px 9px 16px;
+  appearance: none;
+  text-overflow: ellipsis;
+}
+
+.miu-dash-select svg {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: var(--miu-ink);
+}
+
+.miu-goal-main {
+  margin: 18px 0;
+  max-width: 54%;
+}
+
+.miu-goal-main h2 {
+  font-size: clamp(22px, 5cqw, 33px);
+  letter-spacing: -0.04em;
+  color: var(--miu-ink);
+}
+
+.miu-dash-score {
+  font-weight: 800;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.12;
+  margin: 4px 0 12px;
+  color: var(--miu-ink);
+}
+
+.miu-dash-score output {
+  font-size: clamp(56px, 13.5cqw, 88px);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.miu-dash-score span {
+  font-size: clamp(17px, 3.6cqw, 25px);
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+.miu-goal-buttons button {
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--miu-ink);
+}
+
+.miu-goal-buttons button:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.miu-dash-cta {
+  background: var(--miu-ink);
+  color: #ffffff;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 14px;
+}
+
+.miu-dash-cta:hover {
+  background: #1f2937;
+  transform: translateY(-2px);
+}
+
+/* Streak Card (Royal Blue + 4 Orbiting Flying Cats) */
+.miu-sky {
+  background: linear-gradient(160deg, #4a78ff 0%, #3b6cf5 100%);
+  color: #ffffff;
+  overflow: clip;
+}
+
+.miu-sky > p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.miu-galaxy {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 206px;
+  container-type: size;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0 51%, transparent 51.5%);
+}
+
+.miu-galaxy::before,
+.miu-galaxy::after {
+  content: '✦';
+  position: absolute;
+  color: #ffdf73;
+  left: 6%;
+  top: 14%;
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.miu-galaxy::after {
+  left: 90%;
+  top: 76%;
+  font-size: 14px;
+}
+
+.miu-orbit {
+  width: min(89cqw, 118cqh);
+  aspect-ratio: 1;
+  position: absolute;
+  border: 2px dashed rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  transform: scaleY(0.76);
+  pointer-events: none;
+}
+
+.miu-orbit::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.34);
+}
+
+.miu-satellite {
+  position: absolute;
+  inset: -1px;
+  transform: rotate(var(--phase));
+  animation: miu-orbit-spin 20s linear infinite;
+}
+
+.miu-satellite > div {
+  width: 17%;
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin: -8.5%;
+  aspect-ratio: 1;
+  transform: rotate(calc(0deg - var(--phase)));
+  animation: miu-orbit-spin 20s linear infinite reverse;
+}
+
+.miu-satellite span {
+  display: block;
+  transform: scaleY(1.3158);
+}
+
+.miu-galaxy.paused .miu-satellite,
+.miu-galaxy.paused .miu-satellite > div {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miu-galaxy.paused .miu-satellite,
+  .miu-galaxy.paused .miu-satellite > div {
+    animation: none;
+  }
+}
+
+@keyframes miu-orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.miu-medal {
+  display: grid;
+  place-content: center;
+  width: min(36cqw, 46cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--miu-ink);
+  background: #ffffff;
+  border: 2px solid #18264d;
+  box-shadow:
+    0 0 0 6px #ffc534,
+    0 0 0 8px #18264d,
+    0 5px 0 8px rgba(26, 59, 160, 0.35);
+  font-size: clamp(8.5px, 3.1cqw, 11.5px);
+  line-height: 1.2;
+  font-weight: 700;
+  position: relative;
+  text-align: center;
+  padding: 4px;
+}
+
+.miu-medal:hover {
+  transform: scale(1.03);
+}
+
+.miu-medal b {
+  font-size: clamp(23px, 12.5cqw, 42px);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.miu-medal svg {
+  width: 0.72em;
+  height: 0.88em;
+}
+
+.miu-dash-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 3px;
+  border-radius: 16px;
+}
+
+.miu-dash-week span {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.miu-dash-week i {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+
+.miu-dash-week i.has-icon {
+  background: #ffffff;
+  color: #3269f1;
+  border-color: #ffffff;
+}
+
+.miu-dash-week span[aria-current='date'] {
+  color: var(--miu-ink);
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+/* Activity Calendar Card (Dark Surface) */
+.miu-activity {
+  background: var(--miu-dark);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.miu-activity-nav {
+  margin: 10px 0 12px;
+  font-size: 14px;
+  color: #ced7eb;
+}
+
+.miu-activity-month-btn {
+  font-weight: 600;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 2px 6px;
+  margin-left: -6px;
+}
+
+.miu-activity-month-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.miu-activity-arrows {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.miu-month-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  flex: 1;
+  align-items: center;
+  justify-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 3px;
+}
+
+.miu-month-days span {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.miu-month-days button {
+  border-radius: 9999px;
+  position: relative;
+  width: min(100%, 34px);
+  aspect-ratio: 1;
+  color: #e2e8f0;
+  display: grid;
+  place-items: center;
+}
+
+.miu-month-days button[data-active='true'] {
+  background: #354f87;
+  color: #dbeafe;
+}
+
+.miu-month-days button[data-exam='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fcd34d;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.miu-month-days button[aria-current='date'] {
+  outline: 1.5px solid #f97316;
+}
+
+.miu-month-days button:hover {
+  background: #334155;
+}
+
+.miu-month-days button[aria-pressed='true'] {
+  background: #f45d32;
+  color: #ffffff;
+}
+
+.miu-activity-status {
+  margin: 12px 0 0;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 9px 13px;
+  text-align: center;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mastery Stats Card (Purple) */
+.miu-mastery {
+  background: linear-gradient(155deg, #9b6bff 0%, #8b5cf6 100%);
+  color: #ffffff;
+}
+
+.miu-mastery > p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.miu-mastery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+  flex: 1;
+}
+
+.miu-mastery-tile {
+  background: var(--miu-subcard);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 12px 14px;
+  gap: 6px;
+}
+
+.miu-mastery-tile b {
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.miu-mastery-tile span {
+  font-size: 13px;
+  font-weight: 600;
+  grid-column: span 2;
+  color: #e2e8f0;
+}
+
+.miu-mastery-tile[data-tone='done'] svg {
+  color: #69e2bc;
+}
+
+.miu-mastery-tile[data-tone='todo'] svg {
+  color: #fcd34d;
+}
+
+.miu-mastery-tile[data-tone='review'] svg {
+  color: #ff8c70;
+}
+
+.miu-mastery-tile[data-tone='skipped'] svg {
+  color: #c6a5ff;
+}
+
+/* Exam Countdown Card (Peach Top + Coral Bottom) */
+.miu-countdown {
+  background: #ffd1b8;
+}
+
+.miu-countdown .miu-dash-icon {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--miu-ink);
+}
+
+.miu-countdown .miu-dash-icon:hover {
+  background: #ffffff;
+}
+
+.miu-exam-trip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  padding: 14px 0 18px;
+}
+
+.miu-exam-trip svg {
+  width: 46%;
+  max-width: 270px;
+}
+
+.miu-tear-off,
+.miu-days-left {
+  width: 94px;
+  aspect-ratio: 1;
+  border-radius: 19px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 7px 14px rgba(160, 70, 36, 0.14);
+  flex-shrink: 0;
+  text-align: center;
+  padding: 6px;
+}
+
+.miu-tear-off span {
+  color: #e9522f;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.miu-exam-trip b {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.miu-days-left {
+  background: #f45d32;
+  color: #ffffff;
+  border-radius: 9999px;
+}
+
+.miu-days-left-text {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.miu-exam-bottom {
+  margin: 0 -20px -20px;
+  padding: 22px 24px;
+  background: #f45d32;
+  color: #ffffff;
+}
+
+.miu-exam-bottom h2 {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.miu-exam-cta {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.miu-exam-cta:hover {
+  text-decoration: underline;
+}
+
+/* Course Progress Card (Mint Green) */
+.miu-courses {
+  background: #2ec492;
+  color: #ffffff;
+}
+
+.miu-courses-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.miu-course-row {
+  display: grid;
+  background: var(--miu-row);
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  border-radius: 16px;
+  text-align: left;
+  padding: 12px 14px;
+  gap: 6px 10px;
+  font-size: 13px;
+  color: #f8fafc;
+  width: 100%;
+}
+
+.miu-course-row:hover {
+  transform: translateY(-2px);
+  background: #1c2934;
+}
+
+.miu-course-row[data-selected='true'] {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+}
+
+.miu-course-row b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.miu-course-pct {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+}
+
+.miu-subject-icon {
+  grid-row: span 2;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: #e8f2ff;
+  color: #2578ec;
+  border-radius: 11px;
+  display: inline-grid;
+  place-items: center;
+  font: 700 22px/1 Georgia, serif;
+}
+
+.miu-subject-icon[data-variant='ds'] {
+  color: #9333ea;
+  background: #f3e8ff;
+  font-size: 19px;
+}
+
+.miu-subject-icon[data-variant='gt2'] {
+  color: #059669;
+  background: #d1fae5;
+  font-size: 21px;
+}
+
+.miu-course-bar {
+  grid-column: 2 / -1;
+  background: #334155;
+  height: 6px;
+  border-radius: 9999px;
+  overflow: hidden;
+  display: block;
+}
+
+.miu-course-bar > span {
+  display: block;
+  background: #55dfbd;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.miu-course-warn {
+  grid-column: 2 / -1;
+  color: #ffbd90;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.miu-empty-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(17, 24, 39, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.miu-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.miu-empty-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #111827;
+  color: #ffffff;
+}
+
+.miu-empty-btn:hover {
+  background: #1f2937;
+}
+
+.miu-empty-btn.secondary {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.miu-empty-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* Scoped Dark Modals */
+.miu-dash-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(7, 10, 16, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.miu-dash-modal {
+  width: min(100%, 440px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1b202c;
+  color: #f8fafc;
+  padding: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.miu-dash-modal button:focus-visible,
+.miu-dash-modal input:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .miu-dashboard {
+    gap: 12px;
+  }
+
+  .miu-dashboard > section:not(.miu-goal, .miu-countdown) {
+    padding: 15px;
+  }
+
+  .miu-dashboard > section > p,
+  .miu-mastery-tile span {
+    font-size: 12px;
+  }
+
+  .miu-mastery-tile {
+    padding: 10px 11px;
+  }
+
+  .miu-course-row {
+    padding: 10px 11px;
+  }
+}
+
+@media (max-width: 1010px) {
+  .miu-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .miu-goal {
+    min-height: 305px;
+  }
+
+  .miu-goal-mascot {
+    width: min(42%, 310px);
+    right: 6%;
+  }
+
+  .miu-goal-main h2 {
+    font-size: 30px;
+  }
+
+  .miu-dash-score output {
+    font-size: 68px;
+  }
+
+  .miu-countdown {
+    grid-row: 4;
+  }
+
+  .miu-dashboard > section h2:not(.miu-goal h2) {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .miu-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .miu-dashboard > section {
+    grid-column: 1 / -1 !important;
+    border-radius: 22px;
+  }
+
+  .miu-dashboard > section:not(.miu-goal, .miu-countdown) {
+    padding: 18px;
+  }
+
+  .miu-sky,
+  .miu-activity {
+    min-height: 380px;
+  }
+
+  .miu-daily-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 14px 16px;
+    margin: 0;
+  }
+
+  .miu-daily-icon {
+    display: none;
+  }
+
+  .miu-daily-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 5px;
+  }
+
+  .miu-daily-bar h1 {
+    font-size: 16px;
+  }
+
+  .miu-daily-bar p {
+    font-size: 12px;
+  }
+
+  .miu-goal {
+    padding: 20px;
+    min-height: 288px;
+  }
+
+  .miu-goal-main {
+    margin: 16px 0;
+    max-width: 58%;
+  }
+
+  .miu-goal-main h2 {
+    font-size: 21px;
+  }
+
+  .miu-goal-mascot {
+    width: 46%;
+    right: 1%;
+    top: 54%;
+  }
+
+  .miu-dash-score output {
+    font-size: 52px;
+  }
+
+  .miu-dash-cta {
+    padding: 11px 16px;
+  }
+
+  .miu-dash-select {
+    font-size: 13px;
+    max-width: 78%;
+  }
+
+  .miu-countdown {
+    grid-row: auto;
+  }
+
+  .miu-exam-trip svg {
+    width: 32%;
+  }
+
+  .miu-tear-off,
+  .miu-days-left {
+    width: 80px;
+  }
+
+  .miu-exam-trip b {
+    font-size: 28px;
+  }
+
+  .miu-exam-bottom {
+    padding: 18px 20px;
+  }
+
+  .miu-exam-cta {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 365px) {
+  .miu-goal-main h2 {
+    font-size: 18px;
+  }
+
+  .miu-goal-mascot {
+    width: 44%;
+  }
+
+  .miu-dashboard > section h2:not(.miu-goal h2) {
+    font-size: 18px;
+  }
+
+  .miu-tear-off,
+  .miu-days-left {
+    width: 72px;
+  }
+
+  .miu-exam-trip {
+    gap: 8px;
+  }
+}
