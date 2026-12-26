@@ -1,7 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* MiuLearn Dark Bento Tokens */
+  --color-canvas: #0E1117;
+  --color-surface: #1B202C;
+  --color-surface-elevated: #1E2433;
+  --color-bento-yellow: #FCD34D;
+  --color-bento-yellow-deep: #FBBF24;
+  --color-bento-blue: #4A78FF;
+  --color-bento-primary: #3B82F6;
+  --color-bento-purple: #9B6BFF;
+  --color-bento-peach: #FFD1B8;
+  --color-bento-coral: #F45D32;
+  --color-bento-mint: #2EC492;
+}
+
 @layer base {
   body {
-    @apply bg-[#0B0D14] text-[#F8FAFC] antialiased;
+    @apply bg-[#0E1117] font-sans text-[#F8FAFC] antialiased;
   }
 }
